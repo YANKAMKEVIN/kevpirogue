@@ -26,6 +26,20 @@ data class Area(
     fun contains(p: Pt): Boolean = p.x in x..(x + w) && p.y in y..(y + h)
 
     companion object {
+        /**
+         * La cible que vise un toucher en [p] quand des cibles se chevauchent (deux pirogues sur des cases
+         * voisines ont des cibles plus larges que l'écart entre elles) : parmi celles qui contiennent le
+         * point, celle dont le centre est le plus proche. `null` si aucune ne le contient.
+         */
+        fun <K> nearest(
+            p: Pt,
+            targets: List<Pair<K, Area>>,
+        ): K? =
+            targets
+                .filter { it.second.contains(p) }
+                .minByOrNull { (it.second.center - p).length }
+                ?.first
+
         fun around(
             c: Pt,
             side: Float,

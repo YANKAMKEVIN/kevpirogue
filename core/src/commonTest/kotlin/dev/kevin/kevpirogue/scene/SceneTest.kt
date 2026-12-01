@@ -147,6 +147,20 @@ class SceneTest {
     }
 
     @Test
+    fun `un toucher entre deux cibles qui se chevauchent va a la plus proche`() {
+        // Deux pirogues sur des cases voisines (défi 4) : le centre de l'une est dans la cible de l'autre.
+        val g = BoardGeometry(360f, 556f, minTarget = 46f)
+        val a = g.target(Pt(71.4f, 521.9f))
+        val b = g.target(Pt(48.5f, 507.5f))
+        val targets = listOf("a" to a, "b" to b, "de" to g.dieArea)
+        assertTrue(b.contains(a.center))
+        assertEquals("a", Area.nearest(a.center, targets))
+        assertEquals("b", Area.nearest(b.center, targets))
+        assertEquals("de", Area.nearest(g.center, targets))
+        assertNull(Area.nearest(Pt(0f, 0f), targets))
+    }
+
+    @Test
     fun `les pirogues posees ensemble s'ecartent`() {
         val g = BoardGeometry(400f, 600f)
         val b = g.loop(5f)

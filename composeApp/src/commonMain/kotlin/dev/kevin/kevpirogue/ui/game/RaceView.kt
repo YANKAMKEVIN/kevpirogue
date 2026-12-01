@@ -1,8 +1,7 @@
 package dev.kevin.kevpirogue.ui.game
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,13 +12,17 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.IntOffset
@@ -40,6 +43,7 @@ import dev.kevin.kevpirogue.resources.pirogue_label
 import dev.kevin.kevpirogue.scene.Area
 import dev.kevin.kevpirogue.scene.BoardGeometry
 import dev.kevin.kevpirogue.scene.FlashKind
+import dev.kevin.kevpirogue.scene.Pt
 import dev.kevin.kevpirogue.scene.RaceScene
 import dev.kevin.kevpirogue.ui.components.GhostHand
 import dev.kevin.kevpirogue.ui.components.LocalAnimated
@@ -90,8 +94,8 @@ fun RaceView(
             }
         Canvas(Modifier.fillMaxSize().testTag("fleuve")) { drawRace(g, state, scene, frame, paint) }
         if (state.overlay == Overlay.None) {
-            DieTarget(g, state, onEvent)
-            PirogueTargets(g, state, onEvent)
+            val targets = touchTargets(g, state)
+            targets.forEach { Target(it, targets, onEvent) }
             pointerArea(g, state)?.let { area ->
                 val hand = with(density) { Dimens.hand.toPx() }
                 GhostHand(
@@ -115,66 +119,80 @@ private fun pointerArea(
         null -> null
     }
 
+/** Une cible tactile du fleuve : sa zone, son nom pour les tests et le lecteur d'écran, et le geste qu'elle déclenche. */
+private class TouchTarget(
+    val area: Area,
+    val tag: String,
+    val label: String,
+    val event: GameEvent,
+)
+
+/**
+ * Le dé, puis les pirogues du joueur dont c'est le tour, une cible par case occupée (deux pirogues sur la
+ * même case jouent pareil). Toucher une pirogue qui ne peut pas avancer fait dire pourquoi.
+ */
 @Composable
-private fun DieTarget(
+private fun touchTargets(
     g: BoardGeometry,
     state: GameUiState,
-    onEvent: (GameEvent) -> Unit,
-) {
-    val roll = state.race.roll
-    val label =
+): List<TouchTarget> {
+    val race = state.race
+    val roll = race.roll
+    val dieLabel =
         when {
             state.canRoll -> stringResource(Res.string.die_roll)
             roll != null -> stringResource(Res.string.die_face, roll)
             else -> stringResource(Res.string.die_label)
         }
-    Target(g.dieArea, "de", label) { onEvent(GameEvent.DieTapped) }
-}
-
-/**
- * Les pirogues du joueur dont c'est le tour, une cible par case occupée (deux pirogues sur la même case
- * jouent pareil). Toucher une pirogue qui ne peut pas avancer fait dire pourquoi.
- */
-@Composable
-private fun PirogueTargets(
-    g: BoardGeometry,
-    state: GameUiState,
-    onEvent: (GameEvent) -> Unit,
-) {
-    if (!state.myTurn) return
-    val race = state.race
+    val targets = mutableListOf(TouchTarget(g.dieArea, "de", dieLabel, GameEvent.DieTapped))
+    if (!state.myTurn) return targets
     val seat = race.turn
     val camp = stringResource(race.camp(seat).label)
     val mine = race.positionsOf(seat)
     mine.indices.distinctBy { mine[it] }.forEach { i ->
         val pos = mine[i]
         val move = state.choices.firstOrNull { mine[it.pirogue] == pos }
-        val where = whereText(pos)
         val label =
-            stringResource(Res.string.pirogue_label, i + 1, camp) + ", " + where +
+            stringResource(Res.string.pirogue_label, i + 1, camp) + ", " + whereText(pos) +
                 (move?.let { ", " + stringResource(Res.string.move_to, whereText(it.to)) } ?: "")
-        Target(g.target(restBearing(g, race, seat, i).at), "pirogue-$seat-$i", label) {
-            onEvent(GameEvent.PirogueTapped(seat, i))
-        }
+        targets += TouchTarget(g.target(restBearing(g, race, seat, i).at), "pirogue-$seat-$i", label, GameEvent.PirogueTapped(seat, i))
     }
+    return targets
 }
 
+/**
+ * Une cible d'au moins 44 dp. Deux pirogues sur des cases voisines ont des cibles qui se chevauchent : un
+ * toucher va alors à la cible dont le centre est le plus proche, quelle que soit celle qui le reçoit. Le
+ * lecteur d'écran, lui, active toujours la cible elle-même.
+ */
 @Composable
 private fun Target(
-    area: Area,
-    tag: String,
-    label: String,
-    onClick: () -> Unit,
+    target: TouchTarget,
+    all: List<TouchTarget>,
+    onEvent: (GameEvent) -> Unit,
 ) {
     val density = LocalDensity.current
-    val interaction = remember { MutableInteractionSource() }
+    val targets by rememberUpdatedState(all)
+    val send by rememberUpdatedState(onEvent)
+    val area = target.area
     Box(
         Modifier
             .offset { IntOffset(area.x.roundToInt(), area.y.roundToInt()) }
             .size(with(density) { area.w.toDp() }, with(density) { area.h.toDp() })
-            .testTag(tag)
-            .semantics { contentDescription = label }
-            .clickable(interactionSource = interaction, indication = null, role = Role.Button) { onClick() },
+            .testTag(target.tag)
+            .semantics {
+                contentDescription = target.label
+                role = Role.Button
+                onClick {
+                    send(target.event)
+                    true
+                }
+            }.pointerInput(area) {
+                detectTapGestures { local ->
+                    val at = Pt(area.x.roundToInt() + local.x, area.y.roundToInt() + local.y)
+                    send(Area.nearest(at, targets.map { it.event to it.area }) ?: target.event)
+                }
+            },
     )
 }
 
