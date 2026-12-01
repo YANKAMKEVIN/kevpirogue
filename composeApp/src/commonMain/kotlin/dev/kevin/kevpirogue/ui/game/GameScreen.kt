@@ -3,6 +3,7 @@ package dev.kevin.kevpirogue.ui.game
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -13,8 +14,9 @@ import dev.kevin.kevpirogue.game.GameMode
 import dev.kevin.kevpirogue.game.GameUiState
 import dev.kevin.kevpirogue.game.Overlay
 import dev.kevin.kevpirogue.presentation.game.GameViewModel
-import dev.kevin.kevpirogue.scene.BoardScene
+import dev.kevin.kevpirogue.scene.RaceScene
 import dev.kevin.kevpirogue.ui.components.ScreenBackground
+import dev.kevin.kevpirogue.ui.theme.Spacing
 import dev.kevin.kit.ui.KeepScreenOn
 import dev.kevin.kit.ui.PlatformBackHandler
 import org.koin.compose.viewmodel.koinViewModel
@@ -28,18 +30,28 @@ fun GameScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     KeepScreenOn()
     PlatformBackHandler(enabled = true) { viewModel.onBack() }
-    GameScreenContent(state, viewModel.scene, viewModel::now, viewModel::onEvent, viewModel::starShown, viewModel::chestShown)
+    GameScreenContent(
+        state,
+        viewModel.scene,
+        viewModel::now,
+        viewModel.pattern,
+        viewModel::onEvent,
+        viewModel::starShown,
+        viewModel::chestShown,
+    )
 }
 
 /**
- * L'écran de jeu. De haut en bas, toujours au même endroit : la barre du niveau, le bandeau de
- * conseil (hauteur fixe : le plateau ne bouge jamais), le plateau, puis les trois outils sous le pouce.
+ * L'écran de course. De haut en bas, toujours au même endroit : la barre de la course, les camps en
+ * course, le bandeau de conseil (hauteur fixe : le fleuve ne bouge jamais), le fleuve, puis les outils
+ * sous le pouce. Les fenêtres (pause, journal des dés, issue) s'ouvrent par-dessus, sur un voile.
  */
 @Composable
 fun GameScreenContent(
     state: GameUiState,
-    scene: BoardScene,
+    scene: RaceScene,
     now: () -> Long,
+    pattern: Int,
     onEvent: (GameEvent) -> Unit,
     onStar: (Int) -> Unit = {},
     onChest: () -> Unit = {},
@@ -47,21 +59,24 @@ fun GameScreenContent(
     ScreenBackground(Modifier.testTag("ecran-partie")) {
         Column(Modifier.fillMaxSize()) {
             GameTopBar(state, onEvent)
+            SeatsRow(state)
             MessageStrip(state)
-            BoardView(
+            RaceView(
                 state = state,
                 scene = scene,
                 now = now,
-                onTap = { onEvent(GameEvent.BusTapped(it)) },
-                modifier = Modifier.weight(1f).fillMaxWidth(),
+                pattern = pattern,
+                onEvent = onEvent,
+                modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = Spacing.s),
             )
             GameToolBar(state, onEvent)
         }
         when (val overlay = state.overlay) {
             Overlay.None -> Unit
-            Overlay.Pause -> PauseSheet(onEvent)
-            is Overlay.Won -> WinOverlay(overlay, state.mode, onEvent, onStar, onChest)
-            is Overlay.Lost -> LostOverlay(overlay, state.canUndo, onEvent)
+            Overlay.Pause -> PauseSheet(state, onEvent)
+            Overlay.Journal -> JournalSheet(state, onEvent)
+            is Overlay.Won -> WinOverlay(overlay, state, onEvent, onStar, onChest)
+            is Overlay.Lost -> LostOverlay(overlay, onEvent)
         }
     }
 }

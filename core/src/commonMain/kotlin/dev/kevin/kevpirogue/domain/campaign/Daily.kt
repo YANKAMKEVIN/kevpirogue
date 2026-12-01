@@ -1,15 +1,34 @@
 package dev.kevin.kevpirogue.domain.campaign
 
-import dev.kevin.kevpirogue.domain.generator.GenParams
-import dev.kevin.kevpirogue.domain.generator.LevelGenerator
-import dev.kevin.kevpirogue.domain.model.Level
+import dev.kevin.kevpirogue.domain.model.Opponent
+import dev.kevin.kevpirogue.domain.model.RaceConfig
+import dev.kevin.kevpirogue.domain.model.Rule
+import dev.kevin.kevpirogue.domain.model.Seat
 
-/** Le départ du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
+/**
+ * La course du jour : la même pour tout le monde (la graine vient du jour), toutes les règles, deux
+ * pirogues par camp contre trois adversaires qui changent d'un jour à l'autre. Toujours gagnable :
+ * la graine retenue est la première, à partir de celle du jour, que le conseiller gagne.
+ */
 object Daily {
-    private val PARAMS =
-        GenParams(7, 7, buses = 13, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, jam = 4, minLayers = 3)
+    const val PIROGUES = 2
 
-    fun level(day: Long): Level = LevelGenerator.generate(PARAMS, DAY_SEED + day)
+    fun config(day: Long): RaceConfig {
+        val seed = Verifier.firstWinnable(DAY_SEED + day * DAY_STEP) { build(day, it) }
+        return build(day, seed)
+    }
+
+    /** Les adversaires du jour : Mami Adjoa toujours, et deux autres qui tournent. */
+    fun opponents(day: Long): List<Opponent> {
+        val others = listOf(Opponent.YAYA, Opponent.FATOU, Opponent.SEKOU)
+        val skip = (day % others.size).toInt().let { if (it < 0) it + others.size else it }
+        return others.filterIndexed { i, _ -> i != skip } + Opponent.ADJOA
+    }
+
+    private fun build(
+        day: Long,
+        seed: Long,
+    ) = RaceConfig(listOf<Seat>(Seat.Human()) + opponents(day).map { Seat.Bot(it) }, PIROGUES, Rule.entries.toSet(), seed)
 
     /** Série après une victoire le jour [day], sachant la dernière victoire [lastDay] et la série [streak]. */
     fun nextStreak(
@@ -31,4 +50,5 @@ object Daily {
     ): Int = if (day - lastDay <= 1) streak else 0
 
     private const val DAY_SEED = 500_000L
+    private const val DAY_STEP = 131L
 }

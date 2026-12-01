@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -24,33 +25,46 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.kevin.kevpirogue.domain.campaign.Campaign
-import dev.kevin.kevpirogue.domain.model.Dest
+import dev.kevin.kevpirogue.domain.campaign.FreeRace
+import dev.kevin.kevpirogue.domain.model.Camp
 import dev.kevin.kevpirogue.presentation.album.AlbumUiState
 import dev.kevin.kevpirogue.presentation.album.AlbumViewModel
 import dev.kevin.kevpirogue.presentation.album.StageCard
 import dev.kevin.kevpirogue.resources.Res
 import dev.kevin.kevpirogue.resources.album_best_streak
 import dev.kevin.kevpirogue.resources.album_beyond
+import dev.kevin.kevpirogue.resources.album_dice
+import dev.kevin.kevpirogue.resources.album_dice_text
+import dev.kevin.kevpirogue.resources.album_hull
+import dev.kevin.kevpirogue.resources.album_hull_locked
+import dev.kevin.kevpirogue.resources.album_hulls
+import dev.kevin.kevpirogue.resources.album_hulls_text
 import dev.kevin.kevpirogue.resources.album_locked
 import dev.kevin.kevpirogue.resources.album_progress
 import dev.kevin.kevpirogue.resources.album_stamp_done
 import dev.kevin.kevpirogue.resources.album_stamp_todo
 import dev.kevin.kevpirogue.resources.album_title
 import dev.kevin.kevpirogue.resources.back
+import dev.kevin.kevpirogue.resources.journal_count
+import dev.kevin.kevpirogue.resources.setup_score
 import dev.kevin.kevpirogue.resources.stars
-import dev.kevin.kevpirogue.ui.components.GareIcons
+import dev.kevin.kevpirogue.ui.components.FleuveIcons
 import dev.kevin.kevpirogue.ui.components.MenuScaffold
+import dev.kevin.kevpirogue.ui.components.Panel
 import dev.kevin.kevpirogue.ui.components.ProgressPill
-import dev.kevin.kevpirogue.ui.game.drawPictogram
+import dev.kevin.kevpirogue.ui.game.drawDieFace
+import dev.kevin.kevpirogue.ui.game.drawEmblem
+import dev.kevin.kevpirogue.ui.game.drawPirogue
 import dev.kevin.kevpirogue.ui.text.stageName
 import dev.kevin.kevpirogue.ui.theme.Dimens
-import dev.kevin.kevpirogue.ui.theme.GareColors
-import dev.kevin.kevpirogue.ui.theme.GareTheme
+import dev.kevin.kevpirogue.ui.theme.FleuveColors
+import dev.kevin.kevpirogue.ui.theme.FleuveTheme
 import dev.kevin.kevpirogue.ui.theme.Spacing
 import dev.kevin.kevpirogue.ui.theme.colors
 import org.jetbrains.compose.resources.pluralStringResource
@@ -60,14 +74,19 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun AlbumScreen(viewModel: AlbumViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    AlbumScreenContent(state, viewModel::onBack)
+    AlbumScreenContent(state, viewModel::onBack, { viewModel.onHullChosen(it) })
 }
 
-/** Le carnet de route : une page par gare, tamponnée quand ses dix niveaux sont gagnés. */
+/**
+ * Le carnet : une page par étape, tamponnée quand ses dix défis sont gagnés ; les motifs de coque
+ * ouverts par les coffres (on choisit le sien) ; le dé depuis toujours, la meilleure série de défis du
+ * jour et les courses libres.
+ */
 @Composable
 fun AlbumScreenContent(
     state: AlbumUiState,
     onBack: () -> Unit,
+    onChooseHull: (Int) -> Unit = {},
 ) {
     MenuScaffold(stringResource(Res.string.album_title), stringResource(Res.string.back), onBack, "ecran-carnet") {
         Column(
@@ -77,11 +96,16 @@ fun AlbumScreenContent(
             Text(
                 pluralStringResource(Res.plurals.stars, state.stars, state.stars) + " · " +
                     pluralStringResource(Res.plurals.album_best_streak, state.bestStreak, state.bestStreak),
-                style = GareTheme.type.bodyStrong,
+                style = FleuveTheme.type.bodyStrong,
             )
             state.stages.forEach { Stage(it) }
             if (state.beyond > 0) {
-                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = GareTheme.type.body)
+                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = FleuveTheme.type.body)
+            }
+            Hulls(state, onChooseHull)
+            DiceStats(state.faces)
+            if (state.racePlayed > 0) {
+                Text(stringResource(Res.string.setup_score, state.raceWins, state.racePlayed), style = FleuveTheme.type.body)
             }
         }
     }
@@ -95,46 +119,124 @@ private fun Stage(card: StageCard) {
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (reached) GareColors.Paper else GareColors.SandDeep)
-            .border(Dimens.border, if (card.current) GareColors.Action else GareColors.SandLine, shape)
+            .background(if (reached) FleuveColors.Paper else FleuveColors.SandDeep)
+            .border(Dimens.border, if (card.current) FleuveColors.Action else FleuveColors.SandLine, shape)
             .padding(Spacing.m)
-            .testTag("gare-${card.index}"),
+            .testTag("etape-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Stamp(card)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Text(stringResource(stageName(card.index)), style = GareTheme.type.heading)
+            Text(stringResource(stageName(card.index)), style = FleuveTheme.type.heading)
             if (reached) {
                 ProgressPill(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
                 Text(
                     stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),
-                    style = GareTheme.type.label,
+                    style = FleuveTheme.type.label,
                 )
             } else {
-                Text(stringResource(Res.string.album_locked, card.index * Campaign.STAGE + 1), style = GareTheme.type.label)
+                Text(stringResource(Res.string.album_locked, card.index * Campaign.STAGE + 1), style = FleuveTheme.type.label)
             }
         }
     }
 }
 
-/** Le tampon de la gare : à l'encre de sa couleur une fois gagné, en creux sinon. */
+/** Le tampon de l'étape : un emblème de camp à l'encre une fois gagnée, un cadenas sinon. */
 @Composable
 private fun Stamp(card: StageCard) {
-    val dest = Dest.entries[card.index % Dest.entries.size]
+    val camp = Camp.entries[card.index % Camp.entries.size]
     val label = stringResource(if (card.stamped) Res.string.album_stamp_done else Res.string.album_stamp_todo)
     Box(Modifier.size(Dimens.stamp).semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
         if (card.stamped) {
             Canvas(Modifier.size(Dimens.stamp).rotate(STAMP_TILT).clearAndSetSemantics {}) {
                 val r = size.minDimension / 2
                 val c = Offset(size.width / 2, size.height / 2)
-                drawCircle(dest.colors.dark, r * OUTER, c, style = Stroke(r * RING))
-                drawCircle(dest.colors.dark, r * INNER, c, style = Stroke(r * THIN))
-                drawPictogram(dest, c, r, dest.colors.dark)
+                drawCircle(camp.colors.dark, r * OUTER, c, style = Stroke(r * RING))
+                drawCircle(camp.colors.dark, r * INNER, c, style = Stroke(r * THIN))
+                drawEmblem(camp, c, r * SYMBOL, camp.colors.dark)
             }
         } else {
-            Icon(GareIcons.Lock, contentDescription = null, tint = GareColors.InkFaint, modifier = Modifier.size(Dimens.icon))
+            Icon(FleuveIcons.Lock, contentDescription = null, tint = FleuveColors.InkFaint, modifier = Modifier.size(Dimens.icon))
+        }
+    }
+}
+
+/** Les motifs de coque : l'uni de départ, un par coffre ouvert ; les autres restent sous cadenas. */
+@Composable
+private fun Hulls(
+    state: AlbumUiState,
+    onChoose: (Int) -> Unit,
+) {
+    Panel(Modifier.fillMaxWidth()) {
+        Text(stringResource(Res.string.album_hulls), style = FleuveTheme.type.heading)
+        Text(stringResource(Res.string.album_hulls_text), style = FleuveTheme.type.label)
+        List(FreeRace.HULLS) { it }.chunked(HULLS_PER_ROW).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                row.forEach { i -> HullSwatch(i, open = i < state.hullsOpen, chosen = i == state.hull) { onChoose(i) } }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HullSwatch(
+    index: Int,
+    open: Boolean,
+    chosen: Boolean,
+    onClick: () -> Unit,
+) {
+    val label =
+        if (open) stringResource(Res.string.album_hull, index + 1) else stringResource(Res.string.album_hull_locked, index + 1)
+    val shape = RoundedCornerShape(Dimens.chip / 2)
+    Box(
+        Modifier
+            .size(Dimens.hullSwatch)
+            .clip(shape)
+            .background(FleuveColors.Water)
+            .border(if (chosen) Dimens.border * 2 else Dimens.border, if (chosen) FleuveColors.Action else FleuveColors.SandLine, shape)
+            .selectable(chosen, enabled = open, role = Role.RadioButton, onClick = onClick)
+            .testTag("motif-$index")
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.size(Dimens.hullSwatch).clearAndSetSemantics {}) {
+            val c = Offset(size.width / 2, size.height / 2)
+            drawPirogue(Camp.ETOILE, c, -HULL_TILT, size.width * HULL_LENGTH, pattern = index, alpha = if (open) 1f else LOCKED_ALPHA)
+        }
+        if (!open) Icon(FleuveIcons.Lock, contentDescription = null, tint = FleuveColors.White, modifier = Modifier.size(Dimens.icon))
+        if (chosen) {
+            Icon(
+                FleuveIcons.Check,
+                contentDescription = null,
+                tint = FleuveColors.Action,
+                modifier = Modifier.align(Alignment.TopEnd).padding(Spacing.xxs).size(Dimens.icon * CHECK_SCALE),
+            )
+        }
+    }
+}
+
+/** Le dé depuis toujours : chaque face et le nombre de fois qu'elle est sortie dans les courses finies. */
+@Composable
+private fun DiceStats(faces: List<Long>) {
+    val counts = faces.map { it.toInt() }
+    val spoken = counts.mapIndexed { i, n -> stringResource(Res.string.journal_count, i + 1, n) }.joinToString(", ")
+    Panel(Modifier.fillMaxWidth()) {
+        Text(stringResource(Res.string.album_dice), style = FleuveTheme.type.heading)
+        Text(stringResource(Res.string.album_dice_text), style = FleuveTheme.type.label)
+        Row(
+            Modifier.fillMaxWidth().testTag("carnet-des").clearAndSetSemantics { contentDescription = spoken },
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            counts.forEachIndexed { i, n ->
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                    Canvas(Modifier.size(Dimens.journalFace)) {
+                        drawDieFace(Offset(size.width / 2, size.height / 2), size.minDimension * DIE_FILL, i + 1, FleuveColors.InkSoft)
+                    }
+                    Text(n.toString(), style = FleuveTheme.type.label)
+                }
+            }
         }
     }
 }
@@ -144,3 +246,10 @@ private const val OUTER = 0.9f
 private const val INNER = 0.72f
 private const val RING = 0.1f
 private const val THIN = 0.04f
+private const val SYMBOL = 0.42f
+private const val HULLS_PER_ROW = 4
+private const val HULL_TILT = 20f
+private const val HULL_LENGTH = 0.8f
+private const val LOCKED_ALPHA = 0.35f
+private const val CHECK_SCALE = 0.7f
+private const val DIE_FILL = 0.86f

@@ -1,113 +1,183 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Pirogues\ndu fleuve</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
-    <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
+    <string name="home_resume">Reprendre le défi %1$d</string>
+    <string name="home_daily_locked">Course du jour après %1$d défis</string>
+    <string name="home_daily_done">Course du jour gagnée</string>
+    <string name="upcoming">Bientôt : %1$s (défi %2$d)</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Coffre dans %1$d niveau</item>
-        <item quantity="other">Coffre dans %1$d niveaux</item>
+        <item quantity="one">Coffre dans %1$d défi</item>
+        <item quantity="other">Coffre dans %1$d défis</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d jour de suite</item>
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">Le petit bras</string>
+    <string name="stage_1">Le débarcadère</string>
+    <string name="stage_2">Les rapides</string>
+    <string name="stage_3">Les pontons du marché</string>
+    <string name="stage_4">La fête de l’eau</string>
+    <string name="stage_5">La grande régate</string>
 
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
-
-    <!-- Partie -->
-    <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
-    <string name="game_hard">Niveau corsé</string>
-    <string name="game_beyond">Au-delà de la route</string>
+    <!-- Barre de course -->
+    <string name="game_challenge">Défi %1$d</string>
+    <string name="game_daily">Course du jour</string>
+    <string name="game_free">Course libre</string>
+    <string name="game_duo">À deux</string>
+    <string name="game_hard">Défi corsé</string>
+    <string name="game_beyond">Au-delà de la régate</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
-    <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
+    <plurals name="game_pirogues">
+        <item quantity="one">%1$d pirogue par camp</item>
+        <item quantity="other">%1$d pirogues par camp</item>
     </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
-    <string name="tool_undo">Annuler</string>
+
+    <!-- Outils -->
     <string name="tool_hint">Indice</string>
-    <string name="tool_restart">Rejouer</string>
+    <string name="tool_journal">Journal des dés</string>
+    <string name="tool_restart">Recommencer</string>
+
+    <!-- Camps, joueurs, plateau -->
+    <string name="camp_etoile">étoile</string>
+    <string name="camp_lune">lune</string>
+    <string name="camp_poisson">poisson</string>
+    <string name="camp_losange">losange</string>
+    <string name="player_name">Joueur %1$d</string>
+    <string name="you">Toi</string>
+    <string name="seat_label">%1$s, camp %2$s : %3$d au village, %4$d arrivées</string>
+    <string name="seat_turn">à son tour</string>
+    <string name="die_label">Dé</string>
+    <string name="die_roll">Lancer le dé</string>
+    <string name="die_face">Le dé montre %1$d</string>
+    <string name="pirogue_label">Pirogue %1$d du camp %2$s</string>
+    <string name="where_home">au village</string>
+    <string name="where_loop">case %1$d</string>
+    <string name="where_channel">dans la remontée, %1$d cases du but</string>
+    <string name="where_finish">arrivée</string>
+    <string name="move_to">avancer jusqu’à : %1$s</string>
+    <string name="bubble_again">Encore !</string>
+    <string name="bubble_no_move">Pas de coup</string>
+    <string name="bubble_third_six">Trois 6 : la main passe</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_yaya">Yaya</string>
+    <string name="opponent_fatou">Fatou</string>
+    <string name="opponent_sekou">Tonton Sékou</string>
+    <string name="opponent_adjoa">Mami Adjoa</string>
+    <string name="opponent_yaya_text">Le petit pagayeur : il pagaie au petit bonheur.</string>
+    <string name="opponent_fatou_text">Toujours pressée : elle pousse sa pirogue de tête et oublie les autres.</string>
+    <string name="opponent_sekou_text">Prudent : il prend quand il peut et ne laisse rien traîner à portée.</string>
+    <string name="opponent_adjoa_text">La doyenne du fleuve : elle pèse chaque coup, comme l’indice.</string>
+
+    <!-- Règles -->
+    <string name="rule_sortie">La sortie sur 6</string>
+    <string name="rule_prise">Les prises</string>
+    <string name="rule_pontons">Les pontons</string>
+    <string name="rule_relance">La relance</string>
+    <string name="rule_sortie_text">Une pirogue ne quitte son village que sur un 6.</string>
+    <string name="rule_prise_text">Tomber pile sur une pirogue adverse la renvoie à son village.</string>
+    <string name="rule_pontons_text">Sur un ponton ou une case de départ, personne ne peut te prendre.</string>
+    <string name="rule_relance_text">Un 6 fait rejouer ; au troisième 6 de suite, la main passe.</string>
 
     <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
-    <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
-    <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <string name="lesson_roll">Touche le dé : ta pirogue avance d’autant de cases. Un 3 la fait arriver !</string>
+    <string name="lesson_choose">Deux pirogues : choisis celle qui avance. Fais arriver celle qui est presque au but.</string>
+    <string name="lesson_exact">Pour arriver, il faut le chiffre exact. Trop fort ? Avance plutôt l’autre pirogue.</string>
+    <string name="lesson_launch">Nouveau : il faut un 6 pour mettre une pirogue à l’eau. Lance, puis sors-la.</string>
+    <string name="lesson_capture">Nouveau : tombe pile sur une pirogue adverse pour la renvoyer à son village.</string>
+    <string name="lesson_shelter">Nouveau : sur un ponton, personne ne peut te prendre. Mets-toi à l’abri.</string>
+    <string name="lesson_again">Nouveau : un 6 fait rejouer. Sors une pirogue, puis relance !</string>
+    <string name="refused_already_rolled">Le dé est lancé : touche une pirogue pour avancer.</string>
+    <string name="refused_roll_first">Lance d’abord le dé.</string>
+    <string name="refused_needs_six">Il faut un 6 pour sortir du village.</string>
+    <string name="refused_overshoot">Trop fort : il faut le chiffre exact pour arriver.</string>
+    <string name="refused_arrived">Cette pirogue est déjà arrivée.</string>
+    <string name="refused_no_such">Cette pirogue n’est pas à toi.</string>
+    <string name="refused_not_your_turn">Attends ton tour.</string>
+    <string name="refused_game_over">La course est finie.</string>
+    <string name="status_roll">À toi : touche le dé.</string>
+    <string name="status_roll_player">%1$s : touche le dé.</string>
+    <string name="status_choose">Tu as fait %1$d : touche la pirogue qui avance.</string>
+    <string name="status_thinking">%1$s réfléchit…</string>
+    <string name="hint_roll">Touche le dé pour le lancer.</string>
+    <string name="hint_only">Un seul coup possible : il part tout seul.</string>
+    <string name="hint_arrive">Fais arriver la pirogue qui brille : une de moins à ramener.</string>
+    <string name="hint_capture">La pirogue qui brille tombe pile sur un adversaire et le renvoie au village.</string>
+    <string name="hint_escape">La pirogue qui brille est à portée d’un adversaire : éloigne-la.</string>
+    <string name="hint_shelter">La pirogue qui brille est menacée : mets-la à l’abri sur le ponton.</string>
+    <string name="hint_channel">Fais entrer la pirogue qui brille dans la remontée : plus personne ne pourra la prendre.</string>
+    <string name="hint_launch">Un 6 : sors une pirogue, tu auras plus de choix ensuite.</string>
+    <string name="hint_safe">Avance la pirogue qui brille : les autres coups la laisseraient à portée d’un adversaire.</string>
+    <string name="hint_advance">Rien ne presse : avance la pirogue qui brille, celle qui en a le plus besoin.</string>
 
-    <!-- Pause -->
+    <!-- Fenêtres -->
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ta partie est gardée, coup par coup.</string>
+    <string name="pause_saved">La course est gardée : tu la retrouveras telle quelle.</string>
+    <string name="pause_rules">Règles en jeu</string>
+    <string name="pause_base_rule">Lance le dé et avance une pirogue d’autant de cases. Le premier camp qui ramène toutes ses pirogues au débarcadère gagne.</string>
     <string name="pause_resume">Reprendre</string>
-    <string name="pause_restart">Recommencer</string>
+    <string name="pause_restart">Recommencer la course</string>
     <string name="pause_home">Accueil</string>
-
-    <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
-    <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
-    <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
-    <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
-    <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
-    <string name="win_unlock">Au prochain niveau : %1$s.</string>
-    <string name="win_continue">Continuer</string>
+    <string name="seed_line">Course n° %1$s · empreinte %2$s</string>
+    <string name="journal_title">Journal des dés</string>
+    <string name="journal_text">Le dé ne dépend que du numéro de la course : la même course redonne les mêmes dés, quoi que tu joues.</string>
+    <string name="journal_empty">Pas encore de lancer.</string>
+    <string name="journal_rolls">Lancers de la course</string>
+    <string name="journal_counts">Combien de fois chaque face est sortie</string>
+    <string name="journal_count">%1$d : %2$d fois</string>
+    <string name="journal_close">Fermer</string>
 
     <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
-    <string name="lost_undo">Annuler le dernier coup</string>
-    <string name="lost_restart">Recommencer</string>
+    <string name="lost_title">%1$s gagne cette course</string>
+    <string name="lost_replay">Rejouer la même course</string>
+    <string name="tip_shelter">À retenir : une pirogue menacée se met à l’abri sur un ponton.</string>
+    <string name="tip_capture">À retenir : seule, à six cases ou moins devant un adversaire, une pirogue peut être prise.</string>
+    <string name="tip_exact">À retenir : dans la remontée il faut le chiffre exact. Avance l’autre pirogue en attendant.</string>
+    <string name="tip_launch">À retenir : un 6 sert aussi à sortir une pirogue ; plus il y en a à l’eau, plus tu as de choix.</string>
+    <string name="tip_pace">À retenir : chaque lancer compte, avance la pirogue qui en a le plus besoin.</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">Belle course !</string>
+    <string name="win_title_1">Quelle pagaie !</string>
+    <string name="win_title_2">Premier au débarcadère !</string>
+    <string name="win_title_3">Le fleuve est à toi !</string>
+    <string name="win_title_4">Imbattable !</string>
+    <string name="win_title_5">Ça glisse !</string>
+    <string name="win_title_6">Bien mené !</string>
+    <string name="win_title_7">Champion du fleuve !</string>
+    <string name="win_praise_3">Sans indice et sans pirogue prise, en %1$d lancers : du grand art.</string>
+    <string name="win_praise_hints">Gagné en %1$d lancers. La prochaine, essaie sans indice.</string>
+    <string name="win_praise_lost">Gagné en %1$d lancers. Garde tes pirogues à l’abri pour la 3ᵉ étoile.</string>
+    <plurals name="win_taken">
+        <item quantity="one">%1$d pirogue adverse renvoyée au village</item>
+        <item quantity="other">%1$d pirogues adverses renvoyées au village</item>
+    </plurals>
+    <string name="win_continue">Continuer</string>
+    <string name="win_new_race">Nouvelle course</string>
+    <string name="win_duo">Bravo, joueur %1$d !</string>
+    <string name="win_chest_open">Coffre de l’étape « %1$s » ouvert : un nouveau motif de coque !</string>
+    <string name="win_unlock">Au prochain défi : %1$s</string>
+
+    <!-- Course libre -->
+    <string name="setup_duo_text">Deux joueurs sur le même téléphone : chacun son camp, on se le passe à chaque tour.</string>
+    <string name="setup_opponents">Sur le fleuve</string>
+    <string name="setup_length">Longueur de la course</string>
+    <string name="setup_short">Course courte : 2 pirogues par camp</string>
+    <string name="setup_long">Grande course : 4 pirogues par camp</string>
+    <string name="setup_rules">Toutes les règles sont en jeu : sortie sur 6, prises, pontons et relance.</string>
+    <string name="setup_play">Au départ !</string>
+    <string name="setup_resume">Reprendre la course en cours</string>
+    <string name="setup_score">Courses libres : %1$d gagnées sur %2$d</string>
 
     <!-- Réglages -->
     <string name="settings_title">Réglages</string>
@@ -115,27 +185,33 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
-    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
-    <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
+    <string name="how_1">Touche le dé, puis la pirogue qui avance. Fais le tour du fleuve, remonte ton bras de rivière et arrive au débarcadère, au chiffre exact.</string>
+    <string name="how_2">Les règles arrivent une à une : la sortie sur 6, les prises, les pontons, puis la relance.</string>
+    <string name="how_3">L’indice ne joue pas à ta place : il dit quel coup jouer et pourquoi.</string>
+    <string name="how_4">Chaque course a son numéro : le même numéro redonne exactement les mêmes dés. Le journal des dés les montre tous.</string>
+    <string name="settings_fair">Ici, pas de pub, pas d’achat, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet de route -->
-    <string name="album_title">Carnet de route</string>
-    <string name="album_progress">%1$d / %2$d niveaux</string>
-    <string name="album_locked">S’ouvre au niveau %1$d</string>
+    <!-- Carnet -->
+    <string name="album_title">Carnet</string>
+    <string name="album_progress">%1$d / %2$d défis</string>
+    <string name="album_locked">S’ouvre au défi %1$d</string>
     <string name="album_stamp_done">Tampon obtenu</string>
     <string name="album_stamp_todo">Tampon à gagner</string>
+    <string name="album_hulls">Motifs de coque</string>
+    <string name="album_hulls_text">Chaque coffre ouvre un nouveau motif pour tes pirogues. Touche celui que tu veux.</string>
+    <string name="album_hull">Motif n° %1$d</string>
+    <string name="album_hull_locked">Motif n° %1$d, encore fermé</string>
+    <string name="album_dice">Le dé depuis toujours</string>
+    <string name="album_dice_text">Chaque face sort à peu près une fois sur six : vérifie par toi-même.</string>
     <plurals name="album_best_streak">
         <item quantity="one">meilleure série : %1$d jour</item>
         <item quantity="other">meilleure série : %1$d jours</item>
     </plurals>
     <plurals name="album_beyond">
-        <item quantity="one">Et %1$d niveau gagné au-delà de la route.</item>
-        <item quantity="other">Et %1$d niveaux gagnés au-delà de la route.</item>
+        <item quantity="one">%1$d défi gagné au-delà de la régate</item>
+        <item quantity="other">%1$d défis gagnés au-delà de la régate</item>
     </plurals>
 </resources>

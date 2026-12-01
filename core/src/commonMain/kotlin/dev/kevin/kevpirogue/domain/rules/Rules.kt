@@ -1,168 +1,173 @@
 package dev.kevin.kevpirogue.domain.rules
 
-import dev.kevin.kevpirogue.domain.model.Blocker
-import dev.kevin.kevpirogue.domain.model.Bus
-import dev.kevin.kevpirogue.domain.model.Cell
-import dev.kevin.kevpirogue.domain.model.Dest
-import dev.kevin.kevpirogue.domain.model.Docked
-import dev.kevin.kevpirogue.domain.model.GameState
-import dev.kevin.kevpirogue.domain.model.Level
-import dev.kevin.kevpirogue.domain.model.LossReason
-import dev.kevin.kevpirogue.domain.model.MoveEvent
-import dev.kevin.kevpirogue.domain.model.MoveResult
+import dev.kevin.kevpirogue.domain.model.Action
+import dev.kevin.kevpirogue.domain.model.Outcome
+import dev.kevin.kevpirogue.domain.model.RaceConfig
+import dev.kevin.kevpirogue.domain.model.RaceEvent
+import dev.kevin.kevpirogue.domain.model.RaceState
+import dev.kevin.kevpirogue.domain.model.Refusal
+import dev.kevin.kevpirogue.domain.model.Rule
 import dev.kevin.kevpirogue.domain.model.Status
 
+/** Où une pirogue pourrait aller avec le dé, ou pourquoi elle ne peut pas. */
+sealed interface Reach {
+    data class To(
+        val position: Int,
+    ) : Reach
+
+    data class No(
+        val reason: Refusal,
+    ) : Reach
+}
+
 /**
- * Règles de la gare.
- *  - Un minibus sort s'il a la voie libre devant lui jusqu'au bord de la cour ; il se range à quai.
- *  - Le voyageur en tête de file monte dans un minibus à quai de sa destination (le plus rempli d'abord).
- *  - Un minibus plein s'en va et libère sa place.
- *  - Gagné quand la file est vide ; perdu quand le quai est plein et que personne ne peut monter.
+ * Les règles de la course, en fonctions pures. Un tour : lancer le dé, puis avancer une pirogue du
+ * chiffre sorti ; sans coup possible, la main passe. On gagne en amenant toutes ses pirogues au
+ * débarcadère, au chiffre exact. Les règles de [Rule] s'ajoutent une à une.
  */
 object Rules {
-    const val MAX_BUSES = 60
-
-    fun initial(level: Level): GameState {
-        require(level.buses.size <= MAX_BUSES) { "Trop de minibus" }
-        val yard = if (level.buses.isEmpty()) 0L else (1L shl level.buses.size) - 1
-        val start = GameState(level, yard, List(level.slots) { null }, 0, Status.PLAYING)
-        return if (level.queue.isEmpty()) start.copy(status = Status.WON) else start
+    /** La course au départ : pirogues au village, ou déjà à l'eau quand il n'est pas besoin d'un 6 pour sortir. */
+    fun initial(config: RaceConfig): RaceState {
+        require(config.players in RaceConfig.MIN_PLAYERS..RaceConfig.MAX_PLAYERS) { "2 à 4 joueurs" }
+        require(config.pirogues in 1..RaceConfig.MAX_PIROGUES) { "1 à 4 pirogues par camp" }
+        val fresh = if (Rule.SORTIE in config.rules) Track.HOME else 0
+        val positions =
+            config.start?.map { seat -> List(config.pirogues) { i -> seat.getOrElse(i) { fresh }.coerceIn(Track.HOME, Track.FINISH) } }
+                ?: List(config.players) { List(config.pirogues) { fresh } }
+        require(positions.size == config.players) { "Une liste de positions par place" }
+        return RaceState(config, positions)
     }
 
-    /** Ce qui bloque le minibus [busId], ou `null` s'il a la voie libre. */
-    fun blocker(
-        state: GameState,
-        busId: Int,
-    ): Blocker? {
-        val level = state.level
-        val bus = level.buses[busId]
-        val front = bus.front()
-        var x = front.x + bus.dir.dx
-        var y = front.y + bus.dir.dy
-        while (x in 0 until level.width && y in 0 until level.height) {
-            val cell = Cell(x, y)
-            if (cell in level.blocks) return Blocker.ByStall(cell)
-            val other = busAt(state, cell)
-            if (other != null) return Blocker.ByBus(other)
-            x += bus.dir.dx
-            y += bus.dir.dy
-        }
-        return null
-    }
-
-    fun canExit(
-        state: GameState,
-        busId: Int,
-    ): Boolean = state.inYard(busId) && blocker(state, busId) == null
-
-    /** Minibus de la cour qui peuvent sortir maintenant. */
-    fun exitable(state: GameState): List<Int> =
-        state.level.buses.indices
-            .filter { canExit(state, it) }
-
-    fun busAt(
-        state: GameState,
-        cell: Cell,
-    ): Int? =
-        state.level.buses
-            .firstOrNull { state.inYard(it.id) && covers(it, cell) }
-            ?.id
-
-    private fun covers(
-        bus: Bus,
-        cell: Cell,
-    ): Boolean =
-        if (bus.dir.horizontal) {
-            cell.y == bus.y && cell.x >= bus.x && cell.x < bus.x + bus.len
-        } else {
-            cell.x == bus.x && cell.y >= bus.y && cell.y < bus.y + bus.len
-        }
-
-    /** Le joueur touche le minibus [busId]. */
-    fun tap(
-        state: GameState,
-        busId: Int,
-    ): MoveResult {
-        if (state.status != Status.PLAYING || busId !in state.level.buses.indices || !state.inYard(busId)) return MoveResult.Ignored
-        blocker(state, busId)?.let { return MoveResult.Blocked(busId, it) }
-        val slot = state.quay.indexOfFirst { it == null }
-        if (slot < 0) return MoveResult.Ignored
-        val events = ArrayList<MoveEvent>()
-        val quay = state.quay.toMutableList()
-        quay[slot] = Docked(busId, 0)
-        events += MoveEvent.Exited(busId, slot)
-        val yard = state.yard and (1L shl busId).inv()
-        val served = board(state.level, quay, state.served, events)
-        val next = GameState(state.level, yard, quay, served, Status.PLAYING)
-        return MoveResult.Moved(conclude(next), events)
-    }
-
-    /** Fait monter les voyageurs tant que la tête de file trouve son minibus ; renvoie le nouveau compte. */
-    private fun board(
-        level: Level,
-        quay: MutableList<Docked?>,
-        from: Int,
-        events: MutableList<MoveEvent>,
-    ): Int {
-        var served = from
-        while (served < level.queue.size) {
-            val slot = boardingSlot(level, quay, level.queue[served])
-            if (slot < 0) break
-            val docked = quay[slot] ?: break
-            val bus = level.buses[docked.busId]
-            events += MoveEvent.Boarded(served, bus.id, docked.boarded)
-            served++
-            if (docked.boarded + 1 == bus.seats) {
-                quay[slot] = null
-                events += MoveEvent.Departed(bus.id, slot)
-            } else {
-                quay[slot] = docked.copy(boarded = docked.boarded + 1)
-            }
-        }
-        return served
-    }
-
-    /** Place du minibus à quai où monte un voyageur pour [dest] : le plus rempli, puis la place la plus à gauche. */
-    fun boardingSlot(
-        level: Level,
-        quay: List<Docked?>,
-        dest: Dest,
-    ): Int {
-        var best = -1
-        var bestBoarded = -1
-        quay.forEachIndexed { i, d ->
-            if (d != null && level.buses[d.busId].dest == dest && d.boarded > bestBoarded) {
-                best = i
-                bestBoarded = d.boarded
-            }
-        }
-        return best
-    }
-
-    private fun conclude(state: GameState): GameState =
-        when {
-            state.served == state.level.queue.size -> state.copy(status = Status.WON)
-            state.freeSlots == 0 -> state.copy(status = Status.LOST, loss = LossReason.QUAY_FULL)
-            exitable(state).isEmpty() -> state.copy(status = Status.LOST, loss = LossReason.STUCK)
-            else -> state
-        }
-
-    /** Un niveau est cohérent si chaque destination a autant de voyageurs que de places. */
-    fun validate(level: Level): String? {
-        val seats = level.buses.groupBy { it.dest }.mapValues { (_, b) -> b.sumOf { it.seats } }
-        val travelers = level.queue.groupingBy { it }.eachCount()
-        val occupied = HashSet<Cell>()
-        for (bus in level.buses) {
-            for (c in bus.cells()) {
-                if (c.x !in 0 until level.width || c.y !in 0 until level.height) return "Minibus ${bus.id} hors de la cour"
-                if (c in level.blocks || !occupied.add(c)) return "Case ${c.x},${c.y} occupée deux fois"
-            }
-        }
+    /** Où irait la pirogue [pirogue] de la place qui joue avec la face [face]. */
+    fun reach(
+        state: RaceState,
+        pirogue: Int,
+        face: Int,
+    ): Reach {
+        val pos = state.positionsOf(state.turn).getOrNull(pirogue) ?: return Reach.No(Refusal.NO_SUCH)
         return when {
-            level.buses.withIndex().any { (i, b) -> b.id != i } -> "Identifiants de minibus désordonnés"
-            seats != travelers -> "Places et voyageurs ne correspondent pas"
-            level.slots < 1 -> "Aucune place à quai"
-            else -> null
+            pos == Track.FINISH -> Reach.No(Refusal.ARRIVED)
+            pos == Track.HOME && Rule.SORTIE in state.config.rules && face != SIX -> Reach.No(Refusal.NEEDS_SIX)
+            pos == Track.HOME -> Reach.To(0)
+            pos + face > Track.FINISH -> Reach.No(Refusal.OVERSHOOT)
+            else -> Reach.To(pos + face)
         }
     }
+
+    /** Les pirogues de la place qui joue qui peuvent jouer le dé en attente. */
+    fun movable(state: RaceState): List<Int> {
+        val face = state.roll ?: return emptyList()
+        return state.positionsOf(state.turn).indices.filter { reach(state, it, face) is Reach.To }
+    }
+
+    /** Un seul vrai choix : toutes les pirogues jouables partent de la même case (et vont donc au même endroit). */
+    fun forced(state: RaceState): Int? {
+        val moves = movable(state)
+        val from = moves.map { state.positionsOf(state.turn)[it] }.distinct()
+        return if (from.size == 1) moves.first() else null
+    }
+
+    /** Case où l'on ne peut pas être pris (avec la règle des pontons). */
+    fun isSafe(
+        state: RaceState,
+        square: Int,
+    ): Boolean = Rule.PONTONS in state.config.rules && square in Track.PONTONS
+
+    /** Les pirogues adverses qu'on prendrait en arrivant à la position [to] (place qui joue). */
+    fun victims(
+        state: RaceState,
+        to: Int,
+    ): List<Pair<Int, Int>> {
+        if (Rule.PRISE !in state.config.rules) return emptyList()
+        val square = Track.square(state.camp(state.turn), to) ?: return emptyList()
+        if (isSafe(state, square)) return emptyList()
+        val list = ArrayList<Pair<Int, Int>>()
+        state.positions.forEachIndexed { seat, pirogues ->
+            if (seat == state.turn) return@forEachIndexed
+            pirogues.forEachIndexed { i, p -> if (Track.square(state.camp(seat), p) == square) list += seat to i }
+        }
+        return list
+    }
+
+    fun apply(
+        state: RaceState,
+        action: Action,
+    ): Outcome {
+        if (state.status == Status.OVER) return Outcome.Refused(Refusal.GAME_OVER)
+        return when (action) {
+            Action.Roll -> if (state.roll != null) Outcome.Refused(Refusal.ALREADY_ROLLED) else roll(state)
+            is Action.Move -> {
+                val face = state.roll ?: return Outcome.Refused(Refusal.ROLL_FIRST)
+                when (val reach = reach(state, action.pirogue, face)) {
+                    is Reach.No -> Outcome.Refused(reach.reason)
+                    is Reach.To -> move(state, action.pirogue, reach.position)
+                }
+            }
+        }
+    }
+
+    private fun roll(state: RaceState): Outcome.Done {
+        val seat = state.turn
+        val face = Dice.face(state.config.seed, state.rolls)
+        val relance = Rule.RELANCE in state.config.rules
+        val sixes = if (face == SIX && relance) state.sixes + 1 else 0
+        val events = arrayListOf<RaceEvent>(RaceEvent.Rolled(seat, face, state.rolls))
+        val rolled = state.copy(roll = face, rolls = state.rolls + 1, sixes = sixes)
+        if (sixes >= MAX_SIXES) {
+            events += RaceEvent.ThirdSix(seat)
+            return Outcome.Done(pass(rolled), events)
+        }
+        if (movable(rolled).isEmpty()) {
+            events += RaceEvent.NoMove(seat, face)
+            return Outcome.Done(endTurn(rolled, face, events), events)
+        }
+        return Outcome.Done(rolled, events)
+    }
+
+    private fun move(
+        state: RaceState,
+        pirogue: Int,
+        to: Int,
+    ): Outcome.Done {
+        val seat = state.turn
+        val from = state.positionsOf(seat)[pirogue]
+        val events = arrayListOf<RaceEvent>(RaceEvent.Moved(seat, pirogue, from, to))
+        val taken = victims(state, to)
+        val positions =
+            state.positions.mapIndexed { s, list ->
+                list.mapIndexed { i, p ->
+                    when {
+                        s == seat && i == pirogue -> to
+                        (s to i) in taken -> Track.HOME
+                        else -> p
+                    }
+                }
+            }
+        taken.forEach { (s, i) -> events += RaceEvent.Captured(s, i, state.positions[s][i], seat) }
+        if (to == Track.FINISH) events += RaceEvent.Arrived(seat, pirogue)
+        val moved = state.copy(positions = positions)
+        if (positions[seat].all { it == Track.FINISH }) {
+            events += RaceEvent.Won(seat)
+            return Outcome.Done(moved.copy(roll = null, winner = seat), events)
+        }
+        return Outcome.Done(endTurn(moved, state.roll ?: 0, events), events)
+    }
+
+    /** Après un coup (ou faute de coup) : un 6 avec la relance fait rejouer, sinon la main passe. */
+    private fun endTurn(
+        state: RaceState,
+        face: Int,
+        events: MutableList<RaceEvent>,
+    ): RaceState =
+        if (face == SIX && Rule.RELANCE in state.config.rules) {
+            events += RaceEvent.Again(state.turn)
+            state.copy(roll = null)
+        } else {
+            pass(state)
+        }
+
+    private fun pass(state: RaceState): RaceState = state.copy(turn = (state.turn + 1) % state.config.players, roll = null, sixes = 0)
+
+    const val SIX = 6
+    const val MAX_SIXES = 3
 }

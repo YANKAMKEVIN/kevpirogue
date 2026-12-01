@@ -1,13 +1,15 @@
 package dev.kevin.kevpirogue
 
-import dev.kevin.kevpirogue.domain.model.Bus
-import dev.kevin.kevpirogue.domain.model.Dest
-import dev.kevin.kevpirogue.domain.model.Dir
-import dev.kevin.kevpirogue.domain.model.GameState
-import dev.kevin.kevpirogue.domain.model.Level
-import dev.kevin.kevpirogue.domain.model.MoveResult
+import dev.kevin.kevpirogue.domain.model.Action
+import dev.kevin.kevpirogue.domain.model.Opponent
+import dev.kevin.kevpirogue.domain.model.Outcome
 import dev.kevin.kevpirogue.domain.model.Progress
+import dev.kevin.kevpirogue.domain.model.RaceConfig
+import dev.kevin.kevpirogue.domain.model.RaceState
+import dev.kevin.kevpirogue.domain.model.Rule
+import dev.kevin.kevpirogue.domain.model.Seat
 import dev.kevin.kevpirogue.domain.repository.ProgressRepository
+import dev.kevin.kevpirogue.domain.rules.Dice
 import dev.kevin.kevpirogue.domain.rules.Rules
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,35 +32,29 @@ class FakeProgressRepository(
     }
 }
 
-fun bus(
-    id: Int,
-    x: Int,
-    y: Int,
-    dir: Dir,
-    dest: Dest,
-    len: Int = 2,
-) = Bus(id, x, y, len, dir, dest)
+val ALL_RULES: Set<Rule> = Rule.entries.toSet()
 
-fun travelers(vararg groups: Pair<Dest, Int>): List<Dest> = groups.flatMap { (d, n) -> List(n) { d } }
+/**
+ * Une course arrangée : positions imposées (place par place), et une graine dont les premiers dés sont
+ * [dice] (cherchée à partir de 1). Le joueur est en place 0, les autres sont des adversaires.
+ */
+fun race(
+    positions: List<List<Int>>,
+    rules: Set<Rule> = ALL_RULES,
+    dice: List<Int> = emptyList(),
+    bots: List<Opponent> = List(positions.size - 1) { Opponent.YAYA },
+    seed: Long? = null,
+): RaceState {
+    val seats = listOf<Seat>(Seat.Human()) + bots.map { Seat.Bot(it) }
+    val chosen = seed ?: Dice.seedStartingWith(dice)
+    return Rules.initial(RaceConfig(seats, positions.first().size, rules, chosen, positions))
+}
 
-/** Deux minibus : le 0 (Plage) est barré par le 1 (Marché). */
-val BLOCKED_PAIR =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
+fun RaceState.done(action: Action): Outcome.Done = Rules.apply(this, action) as Outcome.Done
 
-/** Trois minibus libres, deux places à quai : il faut suivre la file. */
-val THREE_FREE =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
+fun RaceState.then(action: Action): RaceState = done(action).state
 
-fun GameState.play(vararg ids: Int): GameState = ids.fold(this) { s, id -> (Rules.tap(s, id) as MoveResult.Moved).state }
+/** L'état avec le dé [face] déjà lancé par la place qui joue (sans passer par la graine). */
+fun RaceState.rolled(face: Int): RaceState = copy(roll = face)
+
+fun move(pirogue: Int) = Action.Move(pirogue)

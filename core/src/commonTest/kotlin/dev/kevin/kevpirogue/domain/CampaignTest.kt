@@ -2,12 +2,15 @@ package dev.kevin.kevpirogue.domain
 
 import dev.kevin.kevpirogue.domain.campaign.Campaign
 import dev.kevin.kevpirogue.domain.campaign.Daily
-import dev.kevin.kevpirogue.domain.campaign.Feature
+import dev.kevin.kevpirogue.domain.campaign.Difficulty
+import dev.kevin.kevpirogue.domain.campaign.FreeRace
 import dev.kevin.kevpirogue.domain.campaign.Lesson
-import dev.kevin.kevpirogue.domain.generator.Difficulty
-import dev.kevin.kevpirogue.domain.rules.Rules
-import dev.kevin.kevpirogue.domain.solver.Solver
-import dev.kevin.kevpirogue.domain.solver.Verdict
+import dev.kevin.kevpirogue.domain.campaign.Verifier
+import dev.kevin.kevpirogue.domain.model.Opponent
+import dev.kevin.kevpirogue.domain.model.RaceSetup
+import dev.kevin.kevpirogue.domain.model.Rule
+import dev.kevin.kevpirogue.domain.model.Seat
+import dev.kevin.kevpirogue.domain.rules.Dice
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -17,114 +20,175 @@ import kotlin.test.assertTrue
 
 class CampaignTest {
     @Test
-    fun `les soixante niveaux sont coherents et gagnables`() {
-        for (number in 1..Campaign.LEVELS) {
-            val level = Campaign.level(number)
-            assertNull(Rules.validate(level), "niveau $number")
-            assertEquals(Verdict.WINNABLE, Solver.solve(Rules.initial(level)).verdict, "niveau $number")
-            // Cibles de jeu d'au moins 44 dp sur un écran de 360 dp : sept colonnes au plus.
-            assertTrue(level.width <= 7 && level.height <= 8, "niveau $number")
-            assertTrue(level.slots in 2..6, "niveau $number")
+    fun `chacun des soixante defis se gagne et suit la courbe de difficulte`() {
+        for (n in 1..Campaign.LEVELS) {
+            val challenge = Campaign.challenge(n)
+            assertTrue(Verifier.humanWins(challenge.config), "défi $n")
+            assertTrue(Difficulty.fits(n, challenge.config.seed), "défi $n hors de sa bande")
         }
     }
 
     @Test
-    fun `le premier niveau se gagne en un geste`() {
-        val level = Campaign.level(1)
-        assertEquals(1, level.buses.size)
-        assertEquals(Lesson.TAP, Campaign.lesson(1))
-        assertEquals(listOf(0), Solver.solve(Rules.initial(level)).moves)
+    fun `la difficulte baisse d'etape en etape et aux defis corses`() {
+        assertEquals(0.55, Difficulty.band(1).first, 1e-9)
+        assertEquals(1.0, Difficulty.band(1).second, 1e-9)
+        assertTrue(Difficulty.band(15).second < Difficulty.band(14).second)
+        assertTrue(Difficulty.band(21).second < Difficulty.band(11).second)
+        assertEquals(0.3, Difficulty.band(60).second, 1e-9)
+        assertEquals(0.0, Difficulty.band(60).first, 1e-9)
+        // Un tutoriel exige ses premiers dés.
+        assertFalse(Difficulty.fits(1, Dice.seedStartingWith(listOf(4))))
     }
 
     @Test
-    fun `chaque lecon arrive une fois dans l'ordre`() {
-        assertEquals(listOf(Lesson.TAP, Lesson.BLOCKED, Lesson.QUEUE, Lesson.UNDO, null), (1..5).map(Campaign::lesson))
-    }
-
-    @Test
-    fun `la difficulte monte de gare en gare`() {
-        val byStage =
-            (0 until Campaign.STAGES).map { stage ->
-                (1..Campaign.STAGE)
-                    .map { Difficulty.randomWinRate(Campaign.level(stage * Campaign.STAGE + it), 200, 11) }
-                    .average()
-            }
-        for (i in 1 until byStage.size) assertTrue(byStage[i] < byStage[i - 1], "gares ${i - 1} et $i : $byStage")
-        assertTrue(byStage.first() > 0.7 && byStage.last() < 0.1, "$byStage")
-    }
-
-    @Test
-    fun `les niveaux corses sont plus durs que leur voisin`() {
-        var harder = 0
-        val hard = (1..Campaign.LEVELS).filter(Campaign::isHard)
-        for (number in hard) {
-            val rate = Difficulty.randomWinRate(Campaign.level(number), 300, 5)
-            val before = Difficulty.randomWinRate(Campaign.level(number - 1), 300, 5)
-            if (rate < before) harder++
+    fun `les tutoriels partent de leur course arrangee`() {
+        for (lesson in Lesson.entries) {
+            val c = Campaign.challenge(lesson.number)
+            assertEquals(lesson, c.lesson)
+            assertEquals(lesson.start, c.config.start)
+            assertEquals(lesson.firstRolls, Dice.faces(c.config.seed, lesson.firstRolls.size))
+            assertEquals(lesson.opponents.map { Seat.Bot(it) }, c.config.seats.drop(1))
         }
-        assertEquals(11, hard.size)
-        assertTrue(harder >= hard.size - 2, "$harder sur ${hard.size}")
+        assertNull(Lesson.at(4))
+        assertNull(Campaign.challenge(4).lesson)
     }
 
     @Test
-    fun `les nouveautes apparaissent au niveau annonce`() {
-        assertTrue((1 until Feature.LONG_BUS.level).all { n -> Campaign.level(n).buses.all { it.len == 2 } })
-        assertTrue((1 until Feature.STALLS.level).all { Campaign.level(it).blocks.isEmpty() })
-        assertTrue((1 until Feature.MYSTERY.level).none { Campaign.level(it).mystery })
-        assertTrue(Campaign.level(Feature.LONG_BUS.level).buses.any { it.len == 3 })
-        assertTrue(Campaign.level(Feature.STALLS.level).blocks.isNotEmpty())
-        assertTrue(Campaign.level(Feature.MYSTERY.level).mystery)
-        assertEquals(Feature.STALLS, Campaign.unlockedAt(21))
-        assertNull(Campaign.unlockedAt(22))
+    fun `une regle de plus a chaque etape - annoncee a l'avance`() {
+        assertEquals(emptySet(), Campaign.rulesAt(10))
+        assertEquals(setOf(Rule.SORTIE), Campaign.rulesAt(11))
+        assertEquals(Rule.entries.toSet(), Campaign.rulesAt(60))
+        assertEquals(listOf(11, 21, 31, 41), Rule.entries.map { Campaign.introducedAt(it) })
+        assertEquals(Rule.PRISE, Campaign.newRuleAt(21))
+        assertNull(Campaign.newRuleAt(22))
+        assertEquals(Rule.SORTIE, Campaign.upcoming(1))
+        assertEquals(Rule.RELANCE, Campaign.upcoming(40))
+        assertNull(Campaign.upcoming(41))
+        for (rule in Rule.entries) assertTrue(Lesson.entries.any { it.number == Campaign.introducedAt(rule) })
     }
 
     @Test
-    fun `gares coffres et niveaux corses`() {
+    fun `etapes - defis corses et coffres`() {
         assertEquals(0, Campaign.stage(1))
-        assertEquals(0, Campaign.stage(10))
-        assertEquals(1, Campaign.stage(11))
         assertEquals(5, Campaign.stage(60))
-        assertEquals(5, Campaign.stage(75))
-        assertFalse(Campaign.isHard(5))
-        assertTrue(Campaign.isHard(10))
-        assertTrue(Campaign.isHard(15))
-        assertFalse(Campaign.isHard(16))
-        assertEquals(9, Campaign.toNextChest(1))
+        assertEquals(5, Campaign.stage(200))
+        assertEquals(listOf(10, 15, 20), (1..20).filter { Campaign.isHard(it) })
+        assertEquals(10, Campaign.toNextChest(0))
         assertEquals(1, Campaign.toNextChest(9))
         assertEquals(10, Campaign.toNextChest(10))
         assertEquals(0, Campaign.chests(9))
         assertEquals(1, Campaign.chests(10))
-        assertEquals(6, Campaign.chests(200))
+        assertEquals(Campaign.STAGES, Campaign.chests(500))
+        assertFailsWith<IllegalArgumentException> { Campaign.challenge(0) }
     }
 
     @Test
-    fun `la route continue apres le dernier niveau`() {
-        for (number in listOf(61, 62, 100, 365)) {
-            val level = Campaign.level(number)
-            assertNull(Rules.validate(level))
-            assertEquals(Verdict.WINNABLE, Solver.solve(Rules.initial(level)).verdict, "niveau $number")
+    fun `les adversaires se durcissent et restent au plus trois`() {
+        val strongest =
+            (1..Campaign.LEVELS).map { n ->
+                Campaign
+                    .challenge(n)
+                    .config.seats
+                    .filterIsInstance<Seat.Bot>()
+            }
+        assertTrue(strongest.all { it.size in 1..Campaign.MAX_OPPONENTS })
+        assertEquals(listOf(Seat.Bot(Opponent.YAYA)), strongest[3])
+        assertTrue(strongest[Campaign.LEVELS - 2].any { it.opponent == Opponent.ADJOA })
+        assertEquals(4, Campaign.challenge(52).config.pirogues)
+        assertEquals(3, Campaign.challenge(32).config.pirogues)
+        assertEquals(2, Campaign.challenge(45).config.pirogues)
+        assertEquals(2, Campaign.challenge(55).config.pirogues)
+        assertEquals(2, Campaign.challenge(12).config.pirogues)
+        assertEquals(
+            2,
+            Campaign
+                .challenge(42)
+                .config.seats.size - 1,
+        )
+    }
+
+    @Test
+    fun `apres la campagne viennent des defis sans fin gagnables`() {
+        val endless = Campaign.challenge(Campaign.LEVELS + 1)
+        assertTrue(Verifier.humanWins(endless.config))
+        assertEquals(Rule.entries.toSet(), endless.config.rules)
+        assertEquals(3, endless.config.seats.size - 1)
+        assertEquals(Campaign.seed(Campaign.LEVELS + 1), endless.config.seed)
+    }
+
+    @Test
+    fun `la course du jour est la meme pour tous et se gagne`() {
+        val today = Daily.config(20_000)
+        assertEquals(today, Daily.config(20_000))
+        assertTrue(Verifier.humanWins(today))
+        assertEquals(Daily.PIROGUES, today.pirogues)
+        assertEquals(Rule.entries.toSet(), today.rules)
+        for (day in listOf(-4L, 0L, 1L, 2L)) {
+            val o = Daily.opponents(day)
+            assertEquals(3, o.size)
+            assertEquals(o.distinct(), o)
+            assertEquals(Opponent.ADJOA, o.last())
         }
-        assertFailsWith<IllegalArgumentException> { Campaign.level(0) }
+        assertTrue(Daily.opponents(0) != Daily.opponents(1))
     }
 
     @Test
-    fun `le depart du jour est le meme pour tous et gagnable chaque jour`() {
-        assertEquals(Daily.level(20_800), Daily.level(20_800))
-        for (day in 20_800L until 20_860L) {
-            val level = Daily.level(day)
-            assertNull(Rules.validate(level), "jour $day")
-            assertEquals(Verdict.WINNABLE, Solver.solve(Rules.initial(level)).verdict, "jour $day")
-        }
+    fun `la serie du jour avance - tient ou retombe`() {
+        assertEquals(4, Daily.nextStreak(10, 10, 4))
+        assertEquals(5, Daily.nextStreak(11, 10, 4))
+        assertEquals(1, Daily.nextStreak(13, 10, 4))
+        assertEquals(4, Daily.liveStreak(11, 10, 4))
+        assertEquals(0, Daily.liveStreak(12, 10, 4))
     }
 
     @Test
-    fun `la serie avance d'un jour sur l'autre et tombe apres un jour saute`() {
-        assertEquals(1, Daily.nextStreak(100, -1, 0))
-        assertEquals(4, Daily.nextStreak(100, 99, 3))
-        assertEquals(3, Daily.nextStreak(100, 100, 3))
-        assertEquals(1, Daily.nextStreak(100, 97, 3))
-        assertEquals(3, Daily.liveStreak(100, 99, 3))
-        assertEquals(3, Daily.liveStreak(100, 100, 3))
-        assertEquals(0, Daily.liveStreak(101, 99, 3))
+    fun `le verificateur trouve une graine gagnable ou rend celle de depart`() {
+        val build = { seed: Long -> Daily.config(1).copy(seed = seed) }
+        val seed = Verifier.firstWinnable(77, build = build)
+        assertTrue(seed >= 77)
+        assertTrue(Verifier.humanWins(build(seed)))
+        assertEquals(77L, Verifier.firstWinnable(77, tries = 0, build = build))
+        val rate = Verifier.naiveRate(Campaign.challenge(9).config, tries = 4)
+        assertTrue(rate in 0.0..1.0)
+    }
+
+    @Test
+    fun `la course libre place les humains d'abord et garde ses limites`() {
+        val duo = FreeRace.config(RaceSetup(listOf(Opponent.SEKOU), duo = true, pirogues = 4), 9)
+        assertEquals(listOf(Seat.Human(0), Seat.Human(1), Seat.Bot(Opponent.SEKOU)), duo.seats)
+        assertEquals(4, duo.pirogues)
+        assertEquals(9L, duo.seed)
+        val clean =
+            FreeRace.normalize(
+                RaceSetup(listOf(Opponent.ADJOA, Opponent.YAYA, Opponent.YAYA, Opponent.SEKOU, Opponent.FATOU), pirogues = 3),
+            )
+        assertEquals(listOf(Opponent.YAYA, Opponent.FATOU, Opponent.SEKOU), clean.opponents)
+        assertEquals(RaceSetup.SHORT, clean.pirogues)
+        assertEquals(listOf(Opponent.YAYA), FreeRace.normalize(RaceSetup(emptyList())).opponents)
+        assertEquals(emptyList(), FreeRace.normalize(RaceSetup.DUO).opponents)
+        assertEquals(2, RaceSetup.DUO.players)
+    }
+
+    @Test
+    fun `ajouter ou retirer un adversaire reste dans les limites`() {
+        val solo = RaceSetup(listOf(Opponent.YAYA))
+        assertEquals(solo, FreeRace.toggle(solo, Opponent.YAYA))
+        val two = FreeRace.toggle(solo, Opponent.ADJOA)
+        assertEquals(listOf(Opponent.YAYA, Opponent.ADJOA), two.opponents)
+        val three = FreeRace.toggle(two, Opponent.FATOU)
+        assertEquals(three, FreeRace.toggle(three, Opponent.SEKOU))
+        assertEquals(listOf(Opponent.FATOU, Opponent.ADJOA), FreeRace.toggle(three, Opponent.YAYA).opponents)
+        val duo = FreeRace.toggle(FreeRace.toggle(RaceSetup.DUO, Opponent.YAYA), Opponent.SEKOU)
+        assertEquals(duo, FreeRace.toggle(duo, Opponent.ADJOA))
+        assertEquals(listOf(Opponent.SEKOU), FreeRace.toggle(duo, Opponent.YAYA).opponents)
+    }
+
+    @Test
+    fun `graines libres et motifs de coque`() {
+        assertEquals(123L, FreeRace.freshSeed(123))
+        assertTrue(FreeRace.freshSeed(-5_000_000_123) >= 0)
+        assertEquals(1, FreeRace.hullsOpen(0))
+        assertEquals(2, FreeRace.hullsOpen(10))
+        assertEquals(FreeRace.HULLS, FreeRace.hullsOpen(10_000))
     }
 }

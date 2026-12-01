@@ -1,213 +1,198 @@
 package dev.kevin.kevpirogue.domain.campaign
 
-import dev.kevin.kevpirogue.domain.generator.GenParams
-import dev.kevin.kevpirogue.domain.generator.LevelGenerator
-import dev.kevin.kevpirogue.domain.model.Bus
-import dev.kevin.kevpirogue.domain.model.Dest
-import dev.kevin.kevpirogue.domain.model.Dir
-import dev.kevin.kevpirogue.domain.model.Level
+import dev.kevin.kevpirogue.domain.model.Opponent
+import dev.kevin.kevpirogue.domain.model.RaceConfig
+import dev.kevin.kevpirogue.domain.model.Rule
+import dev.kevin.kevpirogue.domain.model.Seat
 
-/** Une nouveauté de la route, annoncée à l'avance puis débloquée à son niveau. */
-enum class Feature(
-    val level: Int,
-) {
-    LONG_BUS(11),
-    STALLS(21),
-    MYSTERY(31),
-}
-
-/** Ce que le premier passage d'un niveau apprend au joueur (une règle à la fois, par l'action). */
-enum class Lesson { TAP, BLOCKED, QUEUE, UNDO }
+/** Un défi de la campagne : sa course, et la leçon qu'il apprend s'il en apprend une. */
+data class Challenge(
+    val number: Int,
+    val config: RaceConfig,
+    val lesson: Lesson? = null,
+)
 
 /**
- * La route : 60 niveaux en 6 gares de 10. Les quatre premiers sont faits main (ils apprennent les
- * règles), les autres sortent du générateur avec une graine choisie pour suivre la courbe de difficulté.
- * Après le niveau 60, la route continue sans fin avec des niveaux générés : pas de mur.
+ * La campagne : 60 défis en 6 étapes de 10, sur le fleuve. Chaque étape ajoute une règle, annoncée à
+ * l'avance et apprise par un défi-tutoriel d'un seul geste guidé ; les adversaires se durcissent d'étape
+ * en étape. Les graines sont figées (choisies par `outils/ChoisirGraines` pour suivre la courbe de
+ * difficulté) et chaque défi est vérifié gagnable dans les tests. Après le 60e, des défis sans fin.
  */
 object Campaign {
     const val LEVELS = 60
     const val STAGE = 10
     const val STAGES = LEVELS / STAGE
+    const val MAX_OPPONENTS = 3
 
-    fun level(number: Int): Level {
-        require(number >= 1) { "Les niveaux commencent à 1" }
-        HANDMADE.getOrNull(number - 1)?.let { return it }
-        return LevelGenerator.generate(params(number), seed(number))
+    fun challenge(number: Int): Challenge {
+        require(number >= 1) { "Les défis commencent à 1" }
+        val lesson = Lesson.at(number)
+        return Challenge(number, config(number, seed(number)), lesson)
     }
 
-    fun lesson(number: Int): Lesson? = Lesson.entries.getOrNull(number - 1)
+    /** La course du défi [number] avec la graine [seed] (sert aussi à choisir les graines). */
+    fun config(
+        number: Int,
+        seed: Long,
+    ): RaceConfig {
+        val lesson = Lesson.at(number)
+        val stage = stage(number)
+        val hard = isHard(number) || number > LEVELS
+        val opponents = lesson?.opponents ?: opponents(stage, hard, number)
+        return RaceConfig(
+            seats = listOf<Seat>(Seat.Human()) + opponents.map { Seat.Bot(it) },
+            pirogues = lesson?.start?.first()?.size ?: pirogues(stage, hard, opponents.size),
+            rules = rulesAt(number),
+            seed = seed,
+            start = lesson?.start,
+        )
+    }
 
-    /** Gare (0..5) du niveau ; au-delà de la route, la dernière. */
+    /** Étape (0..5) du défi ; au-delà de la campagne, la dernière. */
     fun stage(number: Int): Int = ((number - 1) / STAGE).coerceIn(0, STAGES - 1)
 
-    /** Niveaux corsés : le 5e et le 10e de chaque gare. */
+    /** Défis corsés : le 5e et le 10e de chaque étape (sauf le 5e de la première, qui reste une mise en jambes). */
     fun isHard(number: Int): Boolean = number > STAGE / 2 && number % (STAGE / 2) == 0
 
-    /** Nouveauté qui apparaît exactement à ce niveau. */
-    fun unlockedAt(number: Int): Feature? = Feature.entries.firstOrNull { it.level == number }
+    /** Les règles en jeu au défi [number] : une de plus à chaque étape à partir de la deuxième. */
+    fun rulesAt(number: Int): Set<Rule> = Rule.entries.filter { introducedAt(it) <= number }.toSet()
 
-    /** Niveaux qu'il reste à gagner avant le prochain coffre, une fois [won] niveaux gagnés (1..10). */
+    /** Le défi qui introduit la règle [rule] (le premier de son étape). */
+    fun introducedAt(rule: Rule): Int = (rule.ordinal + 1) * STAGE + 1
+
+    /** Règle qui apparaît exactement au défi [number]. */
+    fun newRuleAt(number: Int): Rule? = Rule.entries.firstOrNull { introducedAt(it) == number }
+
+    /** Prochaine règle à venir après le défi [number] (annoncée à l'avance). */
+    fun upcoming(number: Int): Rule? = Rule.entries.firstOrNull { introducedAt(it) > number }
+
+    /** Défis qu'il reste à gagner avant le prochain coffre, une fois [won] défis gagnés (1..10). */
     fun toNextChest(won: Int): Int = STAGE - won % STAGE
 
-    /** Coffres ouverts après [won] niveaux gagnés. */
+    /** Coffres ouverts après [won] défis gagnés. */
     fun chests(won: Int): Int = (won / STAGE).coerceAtMost(STAGES)
 
-    fun seed(number: Int): Long = if (number <= LEVELS) SEEDS[number - 1] else ENDLESS_SEED + number
+    fun seed(number: Int): Long =
+        if (number <= LEVELS) {
+            SEEDS[number - 1]
+        } else {
+            Verifier.firstWinnable(ENDLESS_SEED + number * ENDLESS_STEP) { config(number, it) }
+        }
 
-    /** Paramètres du générateur : la cour grandit de gare en gare, avec un répit après chaque niveau corsé. */
-    fun params(number: Int): GenParams {
-        val stage = stage(number)
-        val step = if (number > LEVELS) STAGE - 1 else (number - 1) % STAGE
-        val hard = isHard(number) || number > LEVELS
-        val base = STAGE_PARAMS[stage]
-        val extra = (step / GROWTH) + if (hard) 1 else 0
-        return base.copy(
-            buses = base.buses + extra,
-            window = if (hard) base.slots else base.window,
-            jam = base.jam + if (hard) 2 else 0,
-            minLayers = base.minLayers + if (hard) 1 else 0,
-        )
+    /** Les adversaires d'un défi : de Yaya seul au début jusqu'aux trois plus forts à la fin. */
+    private fun opponents(
+        stage: Int,
+        hard: Boolean,
+        number: Int,
+    ): List<Opponent> {
+        val second = number % STAGE > STAGE / 2 || number % STAGE == 0
+        val line = LINEUPS[stage]
+        return when {
+            hard -> line.hard
+            second -> line.second
+            else -> line.first
+        }
     }
 
-    private const val GROWTH = 4
-    private const val ENDLESS_SEED = 7_000L
+    /** Les adversaires d'une étape : première moitié, seconde moitié, défis corsés. */
+    private class Lineup(
+        val first: List<Opponent>,
+        val second: List<Opponent>,
+        val hard: List<Opponent>,
+    )
 
-    private val STAGE_PARAMS =
+    private val LINEUPS: List<Lineup> =
         listOf(
-            GenParams(5, 5, buses = 4, dests = 3, slots = 3, window = 2, jam = 2),
-            GenParams(6, 6, buses = 7, dests = 3, slots = 4, window = 3, longRatio = 0.25, jam = 3, minLayers = 2),
-            GenParams(6, 7, buses = 9, dests = 4, slots = 4, window = 3, longRatio = 0.25, stalls = 2, jam = 3, minLayers = 3),
-            GenParams(7, 7, buses = 11, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, mystery = true, minLayers = 3),
-            GenParams(
-                7,
-                7,
-                buses = 13,
-                dests = 5,
-                slots = 5,
-                window = 4,
-                longRatio = 0.3,
-                stalls = 3,
-                mystery = true,
-                jam = 4,
-                minLayers = 4,
+            Lineup(listOf(Opponent.YAYA), listOf(Opponent.YAYA), listOf(Opponent.YAYA, Opponent.YAYA)),
+            Lineup(listOf(Opponent.YAYA), listOf(Opponent.FATOU), listOf(Opponent.YAYA, Opponent.FATOU)),
+            Lineup(listOf(Opponent.FATOU), listOf(Opponent.FATOU), listOf(Opponent.FATOU, Opponent.FATOU)),
+            Lineup(listOf(Opponent.FATOU), listOf(Opponent.SEKOU), listOf(Opponent.FATOU, Opponent.SEKOU)),
+            Lineup(
+                listOf(Opponent.SEKOU, Opponent.FATOU),
+                listOf(Opponent.SEKOU, Opponent.FATOU),
+                listOf(Opponent.YAYA, Opponent.FATOU, Opponent.SEKOU),
             ),
-            GenParams(
-                7,
-                8,
-                buses = 15,
-                dests = 6,
-                slots = 5,
-                window = 4,
-                longRatio = 0.3,
-                stalls = 3,
-                mystery = true,
-                jam = 4,
-                minLayers = 4,
-            ),
+            Lineup(listOf(Opponent.ADJOA), listOf(Opponent.SEKOU, Opponent.ADJOA), listOf(Opponent.FATOU, Opponent.SEKOU, Opponent.ADJOA)),
         )
 
-    private fun bus(
-        id: Int,
-        x: Int,
-        y: Int,
-        dir: Dir,
-        dest: Dest,
-    ) = Bus(id, x, y, 2, dir, dest)
+    /** Pirogues par camp : deux au début, quatre pour les duels de la dernière étape. */
+    private fun pirogues(
+        stage: Int,
+        hard: Boolean,
+        opponents: Int,
+    ): Int =
+        when {
+            stage < 3 -> 2
+            stage == STAGES - 1 && opponents == 1 -> 4
+            hard || opponents > 2 -> 2
+            else -> 3
+        }
 
-    /** Niveaux faits main : un geste, un blocage, la file, puis le retour en arrière. */
-    private val HANDMADE: List<Level> =
-        listOf(
-            Level(4, 4, listOf(bus(0, 1, 1, Dir.E, Dest.MARCHE)), List(4) { Dest.MARCHE }, slots = 3),
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.PLAGE)),
-                List(8) { Dest.PLAGE },
-                slots = 3,
-            ),
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-                List(4) { Dest.MARCHE } + List(4) { Dest.VILLAGE } + List(4) { Dest.PLAGE },
-                slots = 2,
-            ),
-            Level(
-                5,
-                4,
-                listOf(
-                    bus(0, 0, 0, Dir.E, Dest.MARCHE),
-                    bus(1, 3, 0, Dir.S, Dest.PLAGE),
-                    bus(2, 0, 2, Dir.N, Dest.VILLAGE),
-                    bus(3, 1, 3, Dir.E, Dest.PLAGE),
-                ),
-                List(4) { Dest.PLAGE } + List(4) { Dest.MARCHE } + List(4) { Dest.PLAGE } + List(4) { Dest.VILLAGE },
-                slots = 2,
-            ),
-        )
+    private const val ENDLESS_SEED = 900_000L
+    private const val ENDLESS_STEP = 97L
 
-    /** Graines retenues par `outils/ChoisirGraines` (une par niveau, les quatre premières inutilisées). */
+    /** Graines retenues par `outils/ChoisirGraines` (une par défi). */
     private val SEEDS: LongArray =
         longArrayOf(
-            0,
-            0,
-            0,
-            0,
+            1002,
+            2002,
+            3005,
+            4000,
             5000,
-            6000,
+            6001,
             7001,
-            8002,
+            8000,
             9000,
-            10008,
-            11000,
-            12004,
-            13011,
-            14002,
-            15005,
-            16003,
-            17006,
-            18000,
-            19001,
-            20004,
+            10001,
+            11018,
+            12000,
+            13002,
+            14004,
+            15000,
+            16001,
+            17008,
+            18009,
+            19028,
+            20001,
             21001,
-            22001,
-            23006,
-            24001,
+            22003,
+            23005,
+            24000,
             25001,
             26000,
-            27004,
-            28000,
-            29000,
-            30004,
-            31002,
+            27003,
+            28003,
+            29009,
+            30002,
+            31009,
             32001,
-            33003,
-            34000,
-            35000,
+            33000,
+            34002,
+            35003,
             36002,
-            37004,
-            38004,
-            39001,
+            37000,
+            38000,
+            39000,
             40000,
-            41000,
-            42001,
-            43002,
-            44006,
-            45001,
-            46001,
-            47009,
-            48004,
-            49006,
-            50008,
-            51000,
+            41153,
+            42002,
+            43003,
+            44000,
+            45006,
+            46000,
+            47012,
+            48001,
+            49000,
+            50006,
+            51007,
             52000,
-            53010,
-            54005,
-            55002,
-            56009,
+            53004,
+            54002,
+            55003,
+            56000,
             57000,
-            58014,
-            59001,
-            60003,
+            58000,
+            59013,
+            60002,
         )
 }
