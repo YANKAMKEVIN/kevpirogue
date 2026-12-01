@@ -1,163 +1,220 @@
 package dev.kevin.kevpirogue.domain
 
-import dev.kevin.kevpirogue.BLOCKED_PAIR
-import dev.kevin.kevpirogue.THREE_FREE
-import dev.kevin.kevpirogue.bus
-import dev.kevin.kevpirogue.domain.model.Blocker
-import dev.kevin.kevpirogue.domain.model.Cell
-import dev.kevin.kevpirogue.domain.model.Dest
-import dev.kevin.kevpirogue.domain.model.Dir
-import dev.kevin.kevpirogue.domain.model.Docked
-import dev.kevin.kevpirogue.domain.model.Level
-import dev.kevin.kevpirogue.domain.model.LossReason
-import dev.kevin.kevpirogue.domain.model.MoveEvent
-import dev.kevin.kevpirogue.domain.model.MoveResult
+import dev.kevin.kevpirogue.domain.model.Action
+import dev.kevin.kevpirogue.domain.model.Camp
+import dev.kevin.kevpirogue.domain.model.Opponent
+import dev.kevin.kevpirogue.domain.model.Outcome
+import dev.kevin.kevpirogue.domain.model.RaceConfig
+import dev.kevin.kevpirogue.domain.model.RaceEvent
+import dev.kevin.kevpirogue.domain.model.Refusal
+import dev.kevin.kevpirogue.domain.model.Rule
+import dev.kevin.kevpirogue.domain.model.Seat
 import dev.kevin.kevpirogue.domain.model.Status
+import dev.kevin.kevpirogue.domain.rules.Reach
 import dev.kevin.kevpirogue.domain.rules.Rules
-import dev.kevin.kevpirogue.play
-import dev.kevin.kevpirogue.travelers
+import dev.kevin.kevpirogue.domain.rules.Track
+import dev.kevin.kevpirogue.done
+import dev.kevin.kevpirogue.move
+import dev.kevin.kevpirogue.race
+import dev.kevin.kevpirogue.rolled
+import dev.kevin.kevpirogue.then
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
-import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class RulesTest {
+    private val two = listOf<Seat>(Seat.Human(), Seat.Bot(Opponent.YAYA))
+
+    private fun refused(
+        outcome: Outcome,
+        reason: Refusal,
+    ) = assertEquals(reason, assertIs<Outcome.Refused>(outcome).reason)
+
     @Test
-    fun `au depart tous les minibus sont dans la cour et le quai est vide`() {
-        val s = Rules.initial(BLOCKED_PAIR)
-        assertTrue(s.inYard(0) && s.inYard(1))
-        assertEquals(listOf(null, null), s.quay)
-        assertEquals(8, s.remaining)
-        assertEquals(Status.PLAYING, s.status)
+    fun `au depart les pirogues sont au village - ou deja a l'eau sans la regle de sortie`() {
+        val home = Rules.initial(RaceConfig(two, 4, setOf(Rule.SORTIE), 1))
+        assertTrue(home.positions.flatten().all { it == Track.HOME })
+        val water = Rules.initial(RaceConfig(two, 2, emptySet(), 1))
+        assertEquals(listOf(listOf(0, 0), listOf(0, 0)), water.positions)
+        assertEquals(0, water.turn)
+        assertNull(water.roll)
+        assertEquals(Status.PLAYING, water.status)
     }
 
     @Test
-    fun `un niveau sans voyageur est deja gagne`() {
-        assertEquals(Status.WON, Rules.initial(Level(3, 3, emptyList(), emptyList(), 2)).status)
+    fun `les positions imposees sont bornees et completees`() {
+        val s = Rules.initial(RaceConfig(two, 2, setOf(Rule.SORTIE), 1, listOf(listOf(50, -5), listOf(3))))
+        assertEquals(listOf(listOf(Track.FINISH, Track.HOME), listOf(3, Track.HOME)), s.positions)
     }
 
     @Test
-    fun `un minibus occupe ses cases et son avant suit son sens de marche`() {
-        assertEquals(listOf(Cell(1, 0), Cell(2, 0), Cell(3, 0)), bus(0, 1, 0, Dir.E, Dest.PLAGE, len = 3).cells())
-        assertEquals(Cell(3, 0), bus(0, 1, 0, Dir.E, Dest.PLAGE, len = 3).front())
-        assertEquals(Cell(1, 0), bus(0, 1, 0, Dir.W, Dest.PLAGE, len = 3).front())
-        assertEquals(Cell(2, 3), bus(0, 2, 2, Dir.S, Dest.PLAGE).front())
-        assertEquals(Cell(2, 2), bus(0, 2, 2, Dir.N, Dest.PLAGE).front())
-        assertEquals(6, bus(0, 0, 0, Dir.E, Dest.PLAGE, len = 3).seats)
+    fun `une course mal formee est refusee`() {
+        assertFailsWith<IllegalArgumentException> { Rules.initial(RaceConfig(listOf(Seat.Human()), 2, emptySet(), 1)) }
+        assertFailsWith<IllegalArgumentException> { Rules.initial(RaceConfig(two, 5, emptySet(), 1)) }
+        assertFailsWith<IllegalArgumentException> { Rules.initial(RaceConfig(two, 2, emptySet(), 1, listOf(listOf(1)))) }
     }
 
     @Test
-    fun `un minibus barre par un autre ne sort pas et on sait par qui`() {
-        val s = Rules.initial(BLOCKED_PAIR)
-        assertEquals(Blocker.ByBus(1), Rules.blocker(s, 0))
-        assertNull(Rules.blocker(s, 1))
-        assertEquals(MoveResult.Blocked(0, Blocker.ByBus(1)), Rules.tap(s, 0))
-        assertEquals(listOf(1), Rules.exitable(s))
+    fun `les camps se font face a deux et se suivent a trois ou quatre`() {
+        assertEquals(listOf(Camp.ETOILE, Camp.POISSON), RaceConfig(two, 2, emptySet(), 1).camps)
+        val three = two + Seat.Bot(Opponent.FATOU)
+        assertEquals(listOf(Camp.ETOILE, Camp.LUNE, Camp.POISSON), RaceConfig(three, 2, emptySet(), 1).camps)
+        assertEquals(Camp.entries, RaceConfig(three + Seat.Bot(Opponent.SEKOU), 2, emptySet(), 1).camps)
     }
 
     @Test
-    fun `un etal bloque comme un minibus`() {
-        val level = BLOCKED_PAIR.copy(blocks = setOf(Cell(3, 0)))
-        assertEquals(Blocker.ByStall(Cell(3, 0)), Rules.blocker(Rules.initial(level), 1))
+    fun `ou va une pirogue - sortie - accostage exact - deja arrivee`() {
+        val s = race(listOf(listOf(Track.HOME, 42, Track.FINISH), listOf(0, 0, 0)), setOf(Rule.SORTIE))
+        assertEquals(Reach.No(Refusal.NEEDS_SIX), Rules.reach(s, 0, 3))
+        assertEquals(Reach.To(0), Rules.reach(s, 0, 6))
+        assertEquals(Reach.To(Track.FINISH), Rules.reach(s, 1, 2))
+        assertEquals(Reach.No(Refusal.OVERSHOOT), Rules.reach(s, 1, 3))
+        assertEquals(Reach.No(Refusal.ARRIVED), Rules.reach(s, 2, 1))
+        assertEquals(Reach.No(Refusal.NO_SUCH), Rules.reach(s, 7, 1))
+        val free = race(listOf(listOf(Track.HOME), listOf(0)), emptySet())
+        assertEquals(Reach.To(0), Rules.reach(free, 0, 3))
     }
 
     @Test
-    fun `le minibus sorti se range a la premiere place et les voyageurs montent`() {
-        val moved = assertIs<MoveResult.Moved>(Rules.tap(Rules.initial(BLOCKED_PAIR), 1))
-        assertEquals(MoveEvent.Exited(1, 0), moved.events.first())
-        assertEquals(4, moved.events.count { it is MoveEvent.Boarded })
-        assertEquals(MoveEvent.Departed(1, 0), moved.events.last())
-        assertEquals(4, moved.state.served)
-        assertFalse(moved.state.inYard(1))
-        assertEquals(listOf(null, null), moved.state.quay)
-        assertNull(Rules.blocker(moved.state, 0))
+    fun `lancer puis avancer - la main passe a l'adversaire`() {
+        val s = race(listOf(listOf(10), listOf(30)), emptySet(), dice = listOf(4))
+        val rolled = s.done(Action.Roll)
+        assertEquals(listOf<RaceEvent>(RaceEvent.Rolled(0, 4, 0)), rolled.events)
+        assertEquals(4, rolled.state.roll)
+        assertEquals(1, rolled.state.rolls)
+        refused(Rules.apply(rolled.state, Action.Roll), Refusal.ALREADY_ROLLED)
+        val moved = rolled.state.done(move(0))
+        assertEquals(listOf<RaceEvent>(RaceEvent.Moved(0, 0, 10, 14)), moved.events)
+        assertEquals(14, moved.state.positions[0][0])
+        assertEquals(1, moved.state.turn)
+        assertNull(moved.state.roll)
+        refused(Rules.apply(moved.state, move(0)), Refusal.ROLL_FIRST)
+        refused(Rules.apply(rolled.state, move(3)), Refusal.NO_SUCH)
     }
 
     @Test
-    fun `la partie est gagnee quand la file est vide`() {
-        val end = Rules.initial(BLOCKED_PAIR).play(1, 0)
-        assertEquals(Status.WON, end.status)
-        assertEquals(0, end.remaining)
-        assertEquals(MoveResult.Ignored, Rules.tap(end, 0))
+    fun `sans coup possible la main passe toute seule`() {
+        val s = race(listOf(listOf(Track.HOME), listOf(Track.HOME)), setOf(Rule.SORTIE), dice = listOf(3))
+        val d = s.done(Action.Roll)
+        assertEquals(listOf(RaceEvent.Rolled(0, 3, 0), RaceEvent.NoMove(0, 3)), d.events)
+        assertEquals(1, d.state.turn)
+        assertNull(d.state.roll)
     }
 
     @Test
-    fun `quai plein sans personne qui monte la partie est perdue`() {
-        val end = Rules.initial(THREE_FREE).play(0, 1)
-        assertEquals(Status.LOST, end.status)
-        assertEquals(LossReason.QUAY_FULL, end.loss)
-        assertEquals(listOf(Docked(0, 0), Docked(1, 0)), end.quay)
+    fun `un 6 sort une pirogue et fait relancer avec la relance`() {
+        val s = race(listOf(listOf(Track.HOME, Track.HOME), listOf(0, 0)), setOf(Rule.SORTIE, Rule.RELANCE), dice = listOf(6))
+        val rolled = s.then(Action.Roll)
+        assertEquals(1, rolled.sixes)
+        val d = rolled.done(move(1))
+        assertEquals(listOf(RaceEvent.Moved(0, 1, Track.HOME, 0), RaceEvent.Again(0)), d.events)
+        assertEquals(0, d.state.turn)
+        assertNull(d.state.roll)
+        assertEquals(1, d.state.sixes)
     }
 
     @Test
-    fun `suivre la file gagne avec deux places`() {
-        assertEquals(Status.WON, Rules.initial(THREE_FREE).play(2, 1, 0).status)
+    fun `un 6 sans coup possible fait quand meme relancer`() {
+        val s = race(listOf(listOf(43), listOf(0)), setOf(Rule.RELANCE), dice = listOf(6))
+        val d = s.done(Action.Roll)
+        assertEquals(listOf(RaceEvent.Rolled(0, 6, 0), RaceEvent.NoMove(0, 6), RaceEvent.Again(0)), d.events)
+        assertEquals(0, d.state.turn)
     }
 
     @Test
-    fun `le voyageur monte dans le minibus le plus rempli de sa destination`() {
-        val level =
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 0, 1, Dir.W, Dest.MARCHE), bus(2, 0, 2, Dir.W, Dest.PLAGE)),
-                travelers(Dest.PLAGE to 2, Dest.MARCHE to 4, Dest.PLAGE to 6),
-                slots = 3,
-            )
-        val s = Rules.initial(level).play(0, 2)
-        assertEquals(listOf(Docked(0, 2), Docked(2, 0), null), s.quay)
-        val moved = assertIs<MoveResult.Moved>(Rules.tap(s, 1))
-        // Les Plage suivants finissent d'abord le minibus 0 (déjà à moitié plein), puis remplissent le 2.
-        val boarded = moved.events.filterIsInstance<MoveEvent.Boarded>().map { it.busId }
-        assertEquals(listOf(1, 1, 1, 1, 0, 0, 2, 2, 2, 2), boarded)
-        assertEquals(Status.WON, moved.state.status)
+    fun `trois 6 d'affilee font passer la main sans jouer`() {
+        val s = race(listOf(listOf(0), listOf(0)), setOf(Rule.RELANCE), dice = listOf(6, 6, 6))
+        val third =
+            s
+                .then(Action.Roll)
+                .then(move(0))
+                .then(Action.Roll)
+                .then(move(0))
+                .done(Action.Roll)
+        assertEquals(listOf(RaceEvent.Rolled(0, 6, 2), RaceEvent.ThirdSix(0)), third.events)
+        assertEquals(12, third.state.positions[0][0])
+        assertEquals(1, third.state.turn)
+        assertEquals(0, third.state.sixes)
+        assertNull(third.state.roll)
     }
 
     @Test
-    fun `toucher un minibus deja sorti ou inconnu est ignore`() {
-        val s = Rules.initial(BLOCKED_PAIR).play(1)
-        assertEquals(MoveResult.Ignored, Rules.tap(s, 1))
-        assertEquals(MoveResult.Ignored, Rules.tap(s, 9))
-        assertEquals(MoveResult.Ignored, Rules.tap(s, -1))
+    fun `sans la relance un 6 ne fait pas rejouer`() {
+        val s = race(listOf(listOf(0), listOf(0)), emptySet(), dice = listOf(6))
+        val d = s.then(Action.Roll).done(move(0))
+        assertEquals(1, d.state.turn)
+        assertEquals(0, d.state.sixes)
     }
 
     @Test
-    fun `une cour ou plus rien ne peut sortir est perdue`() {
-        // Deux minibus face à face, un troisième libre qui ne sert pas la tête de file.
-        val level =
-            Level(
-                4,
-                3,
-                listOf(bus(0, 0, 0, Dir.E, Dest.PLAGE), bus(1, 2, 0, Dir.W, Dest.PLAGE), bus(2, 0, 2, Dir.W, Dest.MARCHE)),
-                travelers(Dest.PLAGE to 8, Dest.MARCHE to 4),
-                slots = 3,
-            )
-        val end = Rules.initial(level).play(2)
-        assertEquals(Status.LOST, end.status)
-        assertEquals(LossReason.STUCK, end.loss)
+    fun `tomber sur une pirogue adverse la renvoie au village`() {
+        // L'adversaire (camp du poisson, départ case 20) est à sa position 29 : case 9 de la boucle.
+        val s = race(listOf(listOf(5, Track.HOME), listOf(29, 29)), setOf(Rule.PRISE), dice = listOf(4))
+        val d = s.then(Action.Roll).done(move(0))
+        assertEquals(
+            listOf(
+                RaceEvent.Moved(0, 0, 5, 9),
+                RaceEvent.Captured(1, 0, 29, 0),
+                RaceEvent.Captured(1, 1, 29, 0),
+            ),
+            d.events,
+        )
+        assertEquals(listOf(Track.HOME, Track.HOME), d.state.positions[1])
     }
 
     @Test
-    fun `la validation refuse les niveaux incoherents`() {
-        assertNull(Rules.validate(BLOCKED_PAIR))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(queue = travelers(Dest.PLAGE to 4))))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(slots = 0)))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(width = 3)))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(blocks = setOf(Cell(0, 2)))))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(buses = BLOCKED_PAIR.buses.reversed())))
-        val overlap = BLOCKED_PAIR.copy(buses = listOf(BLOCKED_PAIR.buses[0], bus(1, 1, 2, Dir.N, Dest.MARCHE)))
-        assertNotNull(Rules.validate(overlap))
+    fun `sans la regle des prises on partage la case`() {
+        val s = race(listOf(listOf(5), listOf(29)), emptySet(), dice = listOf(4))
+        val d = s.then(Action.Roll).done(move(0))
+        assertEquals(29, d.state.positions[1][0])
+        assertTrue(Rules.victims(s.rolled(4), 9).isEmpty())
     }
 
     @Test
-    fun `busAt retrouve le minibus d'une case tant qu'il est dans la cour`() {
-        val s = Rules.initial(BLOCKED_PAIR)
-        assertEquals(0, Rules.busAt(s, Cell(1, 2)))
-        assertEquals(1, Rules.busAt(s, Cell(3, 2)))
-        assertNull(Rules.busAt(s, Cell(2, 2)))
-        assertNull(Rules.busAt(s.play(1), Cell(3, 2)))
+    fun `sur un ponton ou a un depart personne n'est pris`() {
+        val ponton = race(listOf(listOf(4), listOf(28)), setOf(Rule.PRISE, Rule.PONTONS), dice = listOf(4))
+        assertEquals(28, ponton.then(Action.Roll).then(move(0)).positions[1][0])
+        // L'adversaire attend sur la case de départ du joueur : avec les pontons, on y sort sans le prendre.
+        val start = race(listOf(listOf(Track.HOME), listOf(20)), setOf(Rule.SORTIE, Rule.PRISE, Rule.PONTONS), dice = listOf(6))
+        assertEquals(20, start.then(Action.Roll).then(move(0)).positions[1][0])
+        val open = race(listOf(listOf(Track.HOME), listOf(20)), setOf(Rule.SORTIE, Rule.PRISE), dice = listOf(6))
+        assertEquals(Track.HOME, open.then(Action.Roll).then(move(0)).positions[1][0])
+        assertFalse(Rules.isSafe(open, 0))
+        assertTrue(Rules.isSafe(start, 8))
+    }
+
+    @Test
+    fun `accoster toutes ses pirogues gagne la course`() {
+        val s = race(listOf(listOf(43, Track.FINISH), listOf(0, 0)), emptySet(), dice = listOf(1))
+        val d = s.then(Action.Roll).done(move(0))
+        assertEquals(listOf(RaceEvent.Moved(0, 0, 43, 44), RaceEvent.Arrived(0, 0), RaceEvent.Won(0)), d.events)
+        assertEquals(0, d.state.winner)
+        assertEquals(Status.OVER, d.state.status)
+        refused(Rules.apply(d.state, Action.Roll), Refusal.GAME_OVER)
+    }
+
+    @Test
+    fun `une pirogue qui accoste sans finir la course passe la main`() {
+        val s = race(listOf(listOf(43, 10), listOf(0, 0)), emptySet(), dice = listOf(1))
+        val d = s.then(Action.Roll).done(move(0))
+        assertEquals(listOf(RaceEvent.Moved(0, 0, 43, 44), RaceEvent.Arrived(0, 0)), d.events)
+        assertNull(d.state.winner)
+        assertEquals(1, d.state.turn)
+    }
+
+    @Test
+    fun `un seul vrai choix quand toutes les pirogues jouables partent de la meme case`() {
+        val same = race(listOf(listOf(10, 10), listOf(0, 0)), emptySet()).rolled(3)
+        assertEquals(0, Rules.forced(same))
+        val two = race(listOf(listOf(10, 20), listOf(0, 0)), emptySet()).rolled(3)
+        assertNull(Rules.forced(two))
+        assertEquals(listOf(0, 1), Rules.movable(two))
+        val none = race(listOf(listOf(Track.HOME), listOf(0)), setOf(Rule.SORTIE)).rolled(3)
+        assertNull(Rules.forced(none))
+        assertTrue(Rules.movable(race(listOf(listOf(1), listOf(1)), emptySet())).isEmpty())
     }
 }

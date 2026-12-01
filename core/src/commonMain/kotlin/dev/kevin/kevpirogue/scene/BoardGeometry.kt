@@ -1,194 +1,270 @@
 package dev.kevin.kevpirogue.scene
 
-import dev.kevin.kevpirogue.domain.model.Bus
-import dev.kevin.kevpirogue.domain.model.Dir
-import dev.kevin.kevpirogue.domain.model.Level
+import dev.kevin.kevpirogue.domain.model.Camp
+import dev.kevin.kevpirogue.domain.rules.Track
 import kotlin.math.PI
 import kotlin.math.floor
 import kotlin.math.min
-import kotlin.math.sin
 
-data class Pt(
-    val x: Float,
-    val y: Float,
-)
-
-/** Où et comment dessiner un minibus : centre, cap (degrés, 0 = nez en haut), taille d'une case, opacité. */
+/** Où et comment dessiner une pirogue : centre, cap (degrés, 0 = proue vers la droite), échelle et opacité. */
 data class Placement(
+    val at: Pt,
+    val heading: Float,
+    val scale: Float = 1f,
+    val alpha: Float = 1f,
+)
+
+/** Une zone rectangulaire de l'écran (cibles tactiles). */
+data class Area(
     val x: Float,
     val y: Float,
-    val angle: Float,
-    val cell: Float,
-    val alpha: Float,
-)
+    val w: Float,
+    val h: Float,
+) {
+    val center: Pt get() = Pt(x + w / 2, y + h / 2)
+
+    fun contains(p: Pt): Boolean = p.x in x..(x + w) && p.y in y..(y + h)
+
+    companion object {
+        fun around(
+            c: Pt,
+            side: Float,
+        ) = Area(c.x - side / 2, c.y - side / 2, side, side)
+    }
+}
 
 /**
- * Géométrie du plateau pour une surface de [width] x [height] pixels. De haut en bas, toujours au même
- * endroit : le quai (les minibus y entrent par le haut, nez vers la file), la file des voyageurs en
- * serpentin sur deux rangs, puis la cour.
+ * Géométrie du plateau pour une surface de [width] x [height] pixels, toujours la même disposition : le
+ * fleuve fait une boucle aux coins arrondis le long des bords ; chaque camp entre à l'eau à un coin (le
+ * joueur en bas à gauche), et remonte son bras de rivière en diagonale jusqu'à l'île du débarcadère, au
+ * centre, où l'on lance le dé. Les villages sont au milieu des bords, côté terre.
  */
 class BoardGeometry(
     val width: Float,
     val height: Float,
-    private val level: Level,
+    /** Cible tactile minimale, en pixels. */
+    private val minTarget: Float = 0f,
 ) {
-    private val margin = width * MARGIN
-    val quayHeight: Float = height * QUAY_SHARE
-    val queueHeight: Float = height * QUEUE_SHARE
+    private val short = min(width, height)
+    private val margin = short * MARGIN
 
-    /** Taille d'une case de minibus à quai. */
-    val quayCell: Float = min(width / (level.slots * BAY_PITCH + 0.5f), quayHeight / (MAX_LEN + 0.15f))
+    /** Largeur du fleuve. */
+    val river: Float = short * RIVER
+    private val radius = river * CORNER
 
-    /** Diamètre d'un voyageur. */
-    val token: Float = min(width / TOKENS_ACROSS, queueHeight / (QUEUE_ROWS + 0.3f))
-    private val tokenPitch = token * TOKEN_PITCH
-    val perRow: Int = floor((width - 2 * margin) / tokenPitch).toInt().coerceAtLeast(1)
+    val left: Float = margin + river / 2
+    val right: Float = width - margin - river / 2
+    val top: Float = margin + river / 2
+    val bottom: Float = height - margin - river / 2
+    val center: Pt = Pt(width / 2, height / 2)
 
-    /** Voyageurs de la file dessinés (les suivants sont comptés). */
-    val visible: Int = perRow * QUEUE_ROWS
+    /** Rayon de l'île du débarcadère. */
+    val island: Float = min(right - left, bottom - top) * ISLAND
 
-    val yardTopLimit: Float = quayHeight + queueHeight
-
-    /** Taille d'une case de la cour. */
-    val cell: Float =
-        min(
-            min((width - 2 * margin) / level.width, (height - yardTopLimit - margin) / level.height),
-            width * MAX_CELL,
+    private val corners =
+        listOf(
+            Pt(left + radius, bottom - radius),
+            Pt(right - radius, bottom - radius),
+            Pt(right - radius, top + radius),
+            Pt(left + radius, top + radius),
         )
-    val yardWidth: Float = cell * level.width
-    val yardHeight: Float = cell * level.height
-    val yardLeft: Float = (width - yardWidth) / 2
-    val yardTop: Float = yardTopLimit + (height - yardTopLimit - margin - yardHeight) / 2
 
-    fun slotX(slot: Int): Float {
-        val pitch = quayCell * BAY_PITCH
-        return width / 2 + (slot - (level.slots - 1) / 2f) * pitch
+    /** Les quatre quarts de la boucle, de coin de départ en coin de départ (dans le sens de la course). */
+    private val quarters: List<Polyline> =
+        listOf(
+            Polyline(
+                listOf(
+                    Segment.Arc(corners[0], radius, APEX_BL, DOWN),
+                    Segment.Line(Pt(left + radius, bottom), Pt(right - radius, bottom)),
+                    Segment.Arc(corners[1], radius, DOWN, APEX_BR),
+                ),
+            ),
+            Polyline(
+                listOf(
+                    Segment.Arc(corners[1], radius, APEX_BR, 0.0),
+                    Segment.Line(Pt(right, bottom - radius), Pt(right, top + radius)),
+                    Segment.Arc(corners[2], radius, 0.0, APEX_TR),
+                ),
+            ),
+            Polyline(
+                listOf(
+                    Segment.Arc(corners[2], radius, APEX_TR, UP),
+                    Segment.Line(Pt(right - radius, top), Pt(left + radius, top)),
+                    Segment.Arc(corners[3], radius, UP, APEX_TL),
+                ),
+            ),
+            Polyline(
+                listOf(
+                    Segment.Arc(corners[3], radius, APEX_TL, -PI),
+                    Segment.Line(Pt(left, top + radius), Pt(left, bottom - radius)),
+                    Segment.Arc(corners[0], radius, PI, APEX_BL),
+                ),
+            ),
+        )
+
+    /** Écart le plus court entre deux cases de la boucle (sur les bords courts). */
+    val step: Float = quarters.minOf { it.length } / Track.CAMP_SPACING
+
+    /** Longueur d'une pirogue dessinée. */
+    val pirogue: Float = min(step * PIROGUE_FILL, river * PIROGUE_MAX)
+
+    /** Taille du dé, au centre de l'île. */
+    val die: Float = island * DIE
+
+    /** Point (fractionnaire) de la boucle : la case [square] de 0 à 40, interpolée entre deux cases. */
+    fun loop(square: Float): Bearing {
+        val s = ((square % Track.LOOP) + Track.LOOP) % Track.LOOP
+        val q = floor(s / Track.CAMP_SPACING).toInt().coerceIn(0, 3)
+        val f = (s - q * Track.CAMP_SPACING) / Track.CAMP_SPACING
+        return quarters[q].at(f * quarters[q].length)
     }
 
-    /** Centre du minibus [bus] garé dans la cour. */
-    fun yardCenter(bus: Bus): Pt {
-        val w = if (bus.dir.horizontal) bus.len else 1
-        val h = if (bus.dir.horizontal) 1 else bus.len
-        return Pt(yardLeft + (bus.x + w / 2f) * cell, yardTop + (bus.y + h / 2f) * cell)
+    /** Le coin où le camp [camp] entre à l'eau (sa case de départ). */
+    fun startCorner(camp: Camp): Pt = loop(Track.startSquare(camp).toFloat()).at
+
+    /** Case [k] (1 à 5) du bras de rivière du camp [camp], du coin vers l'île. */
+    fun channel(
+        camp: Camp,
+        k: Int,
+    ): Bearing {
+        val from = startCorner(camp)
+        val way = center - from
+        val inset = river * CHANNEL_INSET / way.length
+        val end = 1f - (island + pirogue * CHANNEL_END) / way.length
+        val t = inset + (end - inset) * (k - 1) / (Track.CHANNEL - 1).toFloat()
+        return Bearing(Pt.lerp(from, center, t), Pt.heading(way))
     }
 
-    private fun dockedY(bus: Bus): Float = quayCell * QUAY_PAD + bus.len * quayCell / 2
-
-    fun placement(
-        bus: Bus,
-        pose: BusPose,
-    ): Placement =
-        when (pose.phase) {
-            BusPhase.YARD -> parked(bus, if (pose.bump < 0) 0f else sin(pose.bump * PI.toFloat()) * BUMP * cell)
-            BusPhase.EXITING ->
-                if (pose.progress < EXIT_SPLIT) {
-                    val t = easeIn(pose.progress / EXIT_SPLIT)
-                    parked(bus, t * exitDistance(bus)).copy(alpha = (1f - (t - FADE_FROM) / (1f - FADE_FROM)).coerceIn(0f, 1f))
-                } else {
-                    val t = easeOut((pose.progress - EXIT_SPLIT) / (1f - EXIT_SPLIT))
-                    val from = -bus.len * quayCell
-                    Placement(slotX(pose.slot), from + (dockedY(bus) - from) * t, NOSE_DOWN, quayCell, (t * 3).coerceAtMost(1f))
-                }
-            BusPhase.DOCKED -> Placement(slotX(pose.slot), dockedY(bus), NOSE_DOWN, quayCell, 1f)
-            BusPhase.LEAVING -> {
-                val t = easeIn(pose.progress)
-                val to = -bus.len * quayCell
-                Placement(slotX(pose.slot), dockedY(bus) + (to - dockedY(bus)) * t, NOSE_DOWN, quayCell, 1f)
-            }
-            BusPhase.GONE -> Placement(slotX(pose.slot), -bus.len * quayCell, NOSE_DOWN, quayCell, 0f)
+    /** Milieu du bord de la terre d'un camp (son village est entre ce bord et l'île). */
+    private fun edgeMiddle(camp: Camp): Pt =
+        when (camp) {
+            Camp.ETOILE -> Pt(center.x, bottom)
+            Camp.LUNE -> Pt(right, center.y)
+            Camp.POISSON -> Pt(center.x, top)
+            Camp.LOSANGE -> Pt(left, center.y)
         }
 
-    private fun parked(
-        bus: Bus,
-        forward: Float,
-    ): Placement {
-        val c = yardCenter(bus)
-        return Placement(c.x + bus.dir.dx * forward, c.y + bus.dir.dy * forward, angleOf(bus.dir), cell, 1f)
-    }
+    /** Cap des pirogues au village : dans le sens de la course sur le bord du camp. */
+    private fun villageHeading(camp: Camp): Float = HEADINGS[camp.ordinal]
 
-    /** Distance pour sortir entièrement de la cour. */
-    private fun exitDistance(bus: Bus): Float {
-        val front = bus.front()
-        val cells =
-            when (bus.dir) {
-                Dir.N -> front.y
-                Dir.S -> level.height - 1 - front.y
-                Dir.W -> front.x
-                Dir.E -> level.width - 1 - front.x
-            }
-        return (cells + bus.len) * cell
-    }
+    /** Centre du village du camp [camp]. */
+    fun village(camp: Camp): Pt = Pt.lerp(edgeMiddle(camp), center, VILLAGE_AT)
 
-    /** Position du voyageur de rang [k] dans la file (0 = tête), fractionnaire pendant que la file avance. */
-    fun queuePoint(k: Float): Pt {
-        val clamped = k.coerceAtLeast(0f)
-        val i = floor(clamped).toInt()
-        val a = queueSlot(i)
-        val b = queueSlot(i + 1)
-        val t = clamped - i
-        return Pt(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
-    }
-
-    private fun queueSlot(i: Int): Pt {
-        val row = i / perRow
-        val col = i % perRow
-        val span = (perRow - 1) * tokenPitch
-        val left = (width - span) / 2
-        val x = if (row % 2 == 0) left + col * tokenPitch else left + span - col * tokenPitch
-        return Pt(x, quayHeight + token * QUEUE_PAD + row * token * ROW_PITCH)
-    }
-
-    /** Position à l'écran du siège [seat] d'un minibus à quai (il y est garé nez en bas : l'arrière est en haut). */
-    fun seat(
-        bus: Bus,
+    /** Place [slot] (0 à 3) au village du camp [camp]. */
+    fun villageSlot(
+        camp: Camp,
         slot: Int,
-        seat: Int,
-    ): Pt {
-        val local = seatLocal(bus.len, seat, quayCell)
-        return Pt(slotX(slot) - local.x, dockedY(bus) - local.y)
+        count: Int,
+    ): Bearing {
+        val heading = villageHeading(camp)
+        val along = headingVector(heading)
+        val spacing = pirogue * VILLAGE_SPACING
+        val offset = along.normal() * ((slot - (count - 1) / 2f) * spacing)
+        return Bearing(village(camp) + offset, heading)
     }
+
+    /** Place [slot] des pirogues arrivées du camp [camp], au bord de l'île, du côté de son bras. */
+    fun finishSlot(
+        camp: Camp,
+        slot: Int,
+        count: Int,
+    ): Bearing {
+        val toCorner = (startCorner(camp) - center).unit()
+        val base = center + toCorner * (island * FINISH_RING)
+        val side = toCorner.normal() * ((slot - (count - 1) / 2f) * pirogue * FINISH_SPACING)
+        return Bearing(base + side, Pt.heading(toCorner * -1f))
+    }
+
+    /**
+     * Où se trouve, au repos ou en route, une pirogue du camp [camp] à la position fractionnaire [pos] de son
+     * parcours (de 0, sa case de départ, au débarcadère). [slot] et [count] placent les pirogues arrivées.
+     */
+    fun path(
+        camp: Camp,
+        pos: Float,
+        slot: Int = 0,
+        count: Int = 1,
+    ): Bearing {
+        val start = Track.startSquare(camp).toFloat()
+        val lastLoop = Track.LAST_LOOP.toFloat()
+        return when {
+            pos <= lastLoop -> loop(start + pos.coerceAtLeast(0f))
+            pos >= Track.FINISH -> finishSlot(camp, slot, count)
+            else -> {
+                val i = floor(pos).toInt()
+                val a = fixed(camp, i, slot, count)
+                val b = fixed(camp, i + 1, slot, count)
+                val t = pos - i
+                Bearing(Pt.lerp(a.at, b.at, t), if (t < HALF) a.heading else b.heading)
+            }
+        }
+    }
+
+    /** Une position entière du parcours (hors village). */
+    private fun fixed(
+        camp: Camp,
+        pos: Int,
+        slot: Int,
+        count: Int,
+    ): Bearing =
+        when {
+            pos <= Track.LAST_LOOP -> loop((Track.startSquare(camp) + pos).toFloat())
+            pos >= Track.FINISH -> finishSlot(camp, slot, count)
+            else -> channel(camp, pos - Track.LAST_LOOP)
+        }
+
+    /** Décale la [index]-ième de [count] pirogues posées au même endroit, en travers du courant. */
+    fun spread(
+        b: Bearing,
+        index: Int,
+        count: Int,
+    ): Bearing {
+        if (count <= 1) return b
+        val across = headingVector(b.heading).normal() * ((index - (count - 1) / 2f) * pirogue * SPREAD)
+        return b.copy(at = b.at + across)
+    }
+
+    /** Cible tactile d'une pirogue posée en [at] : jamais moins que la cible minimale. */
+    fun target(at: Pt): Area = Area.around(at, maxOf(minTarget, pirogue * TARGET))
+
+    /** Cible tactile du dé. */
+    val dieArea: Area get() = Area.around(center, maxOf(minTarget, die * DIE_TARGET))
 
     companion object {
-        const val NOSE_DOWN = 180f
-        const val QUEUE_ROWS = 2
         private const val MARGIN = 0.035f
-        private const val QUAY_SHARE = 0.2f
-        private const val QUEUE_SHARE = 0.165f
-        private const val BAY_PITCH = 1.3f
-        private const val MAX_LEN = 3
-        private const val TOKENS_ACROSS = 9.6f
-        private const val TOKEN_PITCH = 1.06f
-        private const val ROW_PITCH = 1.04f
-        private const val QUEUE_PAD = 0.68f
-        private const val QUAY_PAD = 0.08f
-        private const val MAX_CELL = 0.19f
-        private const val BUMP = 0.16f
-        private const val EXIT_SPLIT = 0.5f
-        private const val FADE_FROM = 0.55f
-        private const val SEAT_SPREAD = 0.42f
-        private const val SEAT_FIRST = 0.36f
-        private const val SEAT_PITCH = 0.5f
+        private const val RIVER = 0.1f
+        private const val CORNER = 1.7f
+        private const val ISLAND = 0.2f
+        private const val DIE = 0.8f
+        private const val DIE_TARGET = 1.15f
+        private const val PIROGUE_FILL = 0.92f
+        private const val PIROGUE_MAX = 0.95f
+        private const val CHANNEL_INSET = 0.85f
+        private const val CHANNEL_END = 0.9f
+        private const val VILLAGE_AT = 0.42f
+        private const val VILLAGE_SPACING = 0.55f
+        private const val FINISH_RING = 0.95f
+        private const val FINISH_SPACING = 0.45f
+        private const val TARGET = 1.25f
+        private const val SPREAD = 0.3f
+        private const val HALF = 0.5f
+        private const val DOWN = PI / 2
+        private const val UP = -PI / 2
+        private const val APEX_BL = 3 * PI / 4
+        private const val APEX_BR = PI / 4
+        private const val APEX_TR = -PI / 4
+        private const val APEX_TL = -3 * PI / 4
 
-        /**
-         * Siège [seat] dans le repère du minibus (centre à l'origine, nez vers le haut, [cell] par case) :
-         * deux sièges par rang, en partant de l'arrière.
-         */
-        fun seatLocal(
-            len: Int,
-            seat: Int,
-            cell: Float,
-        ): Pt = Pt((0.5f - seat % 2) * SEAT_SPREAD * cell, len * cell / 2 - (SEAT_FIRST + (seat / 2) * SEAT_PITCH) * cell)
+        /** Caps des pirogues au village, camp par camp (vers la droite, le haut, la gauche, le bas). */
+        private val HEADINGS = listOf(0f, -90f, 180f, 90f)
 
-        fun angleOf(dir: Dir): Float =
-            when (dir) {
-                Dir.N -> 0f
-                Dir.E -> 90f
-                Dir.S -> 180f
-                Dir.W -> 270f
-            }
-
-        fun easeIn(t: Float): Float = t * t
+        fun headingVector(degrees: Float): Pt {
+            val r = degrees / 180.0 * PI
+            return Pt(kotlin.math.cos(r).toFloat(), kotlin.math.sin(r).toFloat())
+        }
 
         fun easeOut(t: Float): Float = 1f - (1f - t) * (1f - t)
+
+        fun easeInOut(t: Float): Float = if (t < HALF) 2 * t * t else 1 - (-2 * t + 2) * (-2 * t + 2) / 2
     }
 }
