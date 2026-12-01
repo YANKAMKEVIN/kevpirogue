@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Icône, écran de démarrage et visuels de Course de pirogues, dessinés en SVG puis rendus par Chromium.
+"""Icône, écran de démarrage et visuels de Pirogues du fleuve, dessinés en SVG puis rendus par Chromium.
 
     python3 outils/icone.py     # régénère les icônes Android et iOS (déterministe)
 
-L'icône est le visage de Zémi, le minibus mascotte (le même dessin que dans le jeu, voir
-ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` ajoute la variante de fin d'année.
+L'icône est Bouba, le lamantin mascotte au bob en wax (le même dessin que dans le jeu, voir
+ui/components/Mascot.kt), sur l'eau turquoise du fleuve : pas de texte, lisible à 48 px. La variante
+de saison (fin d'année) lui met un bob rouge à pois blancs et une guirlande.
 """
 import json
 import pathlib
@@ -20,61 +21,71 @@ IOS = ROOT / "iosApp/iosApp/Assets.xcassets"
 VITRINE = ROOT / "vitrine"
 
 INK = "#4A2B1A"
-GLASS = "#23344A"
-BODY = "#FFC62E"
-BODY_DARK = "#C98A06"
-ACTION = "#0E9384"
-ACTION_LIGHT = "#3CC9B8"
-SAND = "#F7EAD2"
+BODY = "#93A9BA"
+BODY_DARK = "#5E7487"
+BELLY = "#D3DEE5"
+MUZZLE = "#B9C8D3"
+HAT = "#F28A2E"
+HAT_DARK = "#C0611A"
+HAT_DOT = "#FFF1D6"
+WHISTLE = "#FFC53D"
+WHISTLE_DARK = "#B57A00"
+CORD = "#D2452C"
+ACTION = "#3F8E99"
+ACTION_LIGHT = "#9ED6DA"
+SAND = "#FBF0DC"
 
 
-def zemi(saison: bool = False) -> str:
-    """Zémi dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
-    bundles = (
-        '<rect x="24" y="9" width="20" height="15" rx="5" fill="#45ADF7"/>'
-        '<rect x="42" y="4" width="22" height="20" rx="6" fill="#F06BB0"/>'
-        '<rect x="62" y="11" width="15" height="13" rx="5" fill="#1E9450"/>'
-        f'<path d="M26 16H42M53 5V23" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
-    )
-    if saison:
-        bundles = (
-            '<rect x="24" y="9" width="20" height="15" rx="3" fill="#AE1D24"/>'
-            '<rect x="42" y="4" width="22" height="20" rx="3" fill="#1E9450"/>'
-            '<rect x="62" y="11" width="15" height="13" rx="3" fill="#F06BB0"/>'
-            '<path d="M34 9V24M24 16H44M53 4V24M42 13H64M69.500 11V24M62 17H77" stroke="#FFF3C4" stroke-width="2.200"/>'
-            '<path d="M49 4c-3-5-9-1-4 1.500M57 4c3-5 9-1 4 1.500" stroke="#FFF3C4" stroke-width="2" fill="none" stroke-linecap="round"/>'
-        )
+def oval(color: str, x: float, y: float, w: float, h: float, extra: str = "") -> str:
+    """Même convention que Mascot.kt : coin haut-gauche, largeur, hauteur."""
+    return f'<ellipse cx="{x + w / 2}" cy="{y + h / 2}" rx="{w / 2}" ry="{h / 2}" fill="{color}"{extra}/>'
+
+
+def bouba(saison: bool = False) -> str:
+    """Bouba dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
+    hat, hat_dark, dot = ("#C8202B", "#8E1219", "#FFFFFF") if saison else (HAT, HAT_DARK, HAT_DOT)
+    whiskers = "".join(f'<circle cx="{x}" cy="43" r=".9" fill="{BODY_DARK}"/>' for x in (40, 46, 54, 60))
     eyes = "".join(
-        f'<circle cx="{x}" cy="67" r="9.500" fill="{BODY_DARK}"/><circle cx="{x}" cy="67" r="8" fill="#fff"/>'
-        f'<circle cx="{x}" cy="67" r="4.200" fill="{INK}"/><circle cx="{x - 1.6}" cy="65.200" r="1.500" fill="#fff"/>'
-        for x in (30, 70)
+        f'<circle cx="{x}" cy="28" r="6.5" fill="#fff"/><circle cx="{x}" cy="28" r="4" fill="{INK}"/>'
+        f'<circle cx="{x - 1.4}" cy="26.6" r="1.3" fill="#fff"/>'
+        for x in (37, 63)
     )
+    dots = "".join(f'<circle cx="{37 + i * 8.5}" cy="{12 + (2 if i % 2 == 0 else 0)}" r="1.8" fill="{dot}"/>' for i in range(4))
     garland = ""
     if saison:
-        garland = "".join(
-            f'<circle cx="{22 + i * 8}" cy="{55.8 + (1.6 if i % 2 else 0)}" r="1.700" fill="{c}"/>'
-            for i, c in enumerate(("#F06BB0", "#FFF3C4", "#45ADF7", "#FFF3C4", "#F07A1C", "#FFF3C4", "#3CC9B8", "#FFF3C4"))
+        garland = '<path d="M30 56Q50 66 70 56" stroke="#1E8050" stroke-width="1.6" fill="none"/>' + "".join(
+            f'<circle cx="{32 + i * 6}" cy="{57.6 + 3.2 * (1 - ((i - 3) / 3.5) ** 2)}" r="1.9" fill="{c}"/>'
+            for i, c in enumerate(("#FFC53D", "#C8202B", "#FFFFFF", "#2F5BC4", "#FFC53D", "#C8202B", "#FFFFFF"))
         )
     return (
-        '<ellipse cx="50" cy="92.500" rx="36" ry="4.500" fill="#301808" opacity=".2"/>'
-        f'<rect x="20" y="78" width="14" height="13" rx="4" fill="{GLASS}"/><rect x="66" y="78" width="14" height="13" rx="4" fill="{GLASS}"/>'
-        + bundles
-        + f'<rect x="18" y="22" width="64" height="5" rx="2.500" fill="{INK}"/>'
-        f'<rect x="12" y="25" width="76" height="62" rx="16" fill="{BODY_DARK}"/>'
-        f'<rect x="14.500" y="27.500" width="71" height="55" rx="14" fill="{BODY}"/>'
-        '<rect x="19" y="30.500" width="30" height="3" rx="1.500" fill="#fff" opacity=".35"/>'
-        f'<rect x="20" y="34" width="60" height="21" rx="8" fill="{GLASS}"/>'
-        '<path d="M29 51L40 38" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".3"/>'
-        '<path d="M37 51L46 40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".2"/>'
+        oval("#301808", 16, 90, 68, 8, ' opacity=".2"')
+        + f'<path d="M70 80Q96 70 95 86Q92 96 70 90Z" fill="{BODY_DARK}"/>'
+        + oval(BODY_DARK, 16, 42, 68, 52)
+        + oval(BODY, 18, 43.5, 64, 48)
+        + oval(BELLY, 32, 58, 36, 32)
+        + f'<path d="M24 62L12 66M76 62L88 66" stroke="{BODY_DARK}" stroke-width="10" stroke-linecap="round"/>'
+        + f'<path d="M36 50Q50 70 64 50" stroke="{CORD}" stroke-width="1.8" fill="none"/>'
+        + f'<rect x="45" y="63" width="12" height="8" rx="3" fill="{WHISTLE_DARK}"/>'
+        + f'<rect x="46" y="64" width="10" height="6" rx="2.5" fill="{WHISTLE}"/>'
+        + f'<circle cx="53" cy="67" r="1.4" fill="{WHISTLE_DARK}"/>'
         + garland
+        + oval(BODY_DARK, 20, 14, 60, 44)
+        + oval(BODY, 22, 15.5, 56, 40)
+        + oval("#E0705B", 22, 36, 10, 6, ' opacity=".4"')
+        + oval("#E0705B", 68, 36, 10, 6, ' opacity=".4"')
+        + oval(MUZZLE, 33, 33, 34, 20)
+        + whiskers
+        + f'<circle cx="45" cy="37" r="1.5" fill="{BODY_DARK}"/><circle cx="55" cy="37" r="1.5" fill="{BODY_DARK}"/>'
         + eyes
-        + f'<path d="M43 68Q50 76 57 68" stroke="{INK}" stroke-width="2.800" fill="none" stroke-linecap="round"/>'
-        f'<rect x="15" y="80" width="70" height="6.500" rx="3.200" fill="{INK}"/>'
+        + f'<path d="M43 47Q50 52 57 47" stroke="{INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+        + oval(hat_dark, 22, 12, 56, 12)
+        + f'<path d="M30 18Q50 -4 70 18Z" fill="{hat}"/>'
+        + dots
     )
 
 
 def fond(shape: str) -> str:
-    """Fond turquoise en dégradé, avec un halo clair derrière Zémi."""
+    """L'eau turquoise du fleuve en dégradé, avec un halo clair derrière Bouba."""
     return (
         '<defs><radialGradient id="g" cx="50%" cy="42%" r="70%">'
         f'<stop offset="0" stop-color="{ACTION_LIGHT}"/><stop offset="1" stop-color="{ACTION}"/></radialGradient></defs>'
@@ -87,9 +98,9 @@ def svg(inner: str) -> str:
 
 
 def pose(scale: float, saison: bool = False, dy: float = 0.0) -> str:
-    """Zémi centré, à l'échelle [scale] du canevas."""
+    """Bouba centré, à l'échelle [scale] du canevas."""
     off = 50 * (1 - scale)
-    return f'<g transform="translate({off} {off + dy}) scale({scale})">{zemi(saison)}</g>'
+    return f'<g transform="translate({off} {off + dy}) scale({scale})">{bouba(saison)}</g>'
 
 
 def icone(saison: bool = False) -> str:
@@ -97,7 +108,7 @@ def icone(saison: bool = False) -> str:
 
 
 def premier_plan() -> str:
-    """Icône adaptative : Zémi dans la zone sûre (66 % du canevas), fond fourni par le système."""
+    """Icône adaptative : Bouba dans la zone sûre (66 % du canevas), fond fourni par le système."""
     return svg(pose(0.56, dy=0.8))
 
 
@@ -106,7 +117,7 @@ def arriere_plan() -> str:
 
 
 def demarrage() -> str:
-    """Écran de démarrage du système : Zémi seul, dans le disque central du canevas."""
+    """Écran de démarrage du système : Bouba seul, dans le disque central du canevas."""
     return svg(pose(0.5, dy=0.8))
 
 

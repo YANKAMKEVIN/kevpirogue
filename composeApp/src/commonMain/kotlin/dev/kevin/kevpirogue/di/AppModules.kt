@@ -2,18 +2,27 @@ package dev.kevin.kevpirogue.di
 
 import dev.kevin.kevpirogue.data.repository.ProgressRepositoryImpl
 import dev.kevin.kevpirogue.data.time.SystemCalendar
+import dev.kevin.kevpirogue.data.time.SystemWallClock
 import dev.kevin.kevpirogue.domain.repository.Calendar
 import dev.kevin.kevpirogue.domain.repository.ProgressRepository
+import dev.kevin.kevpirogue.domain.repository.WallClock
+import dev.kevin.kevpirogue.domain.usecase.ChooseHullUseCase
+import dev.kevin.kevpirogue.domain.usecase.NewSeedUseCase
 import dev.kevin.kevpirogue.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevpirogue.domain.usecase.RecordDailyWinUseCase
+import dev.kevin.kevpirogue.domain.usecase.RecordDiceUseCase
+import dev.kevin.kevpirogue.domain.usecase.RecordRaceUseCase
 import dev.kevin.kevpirogue.domain.usecase.RecordWinUseCase
 import dev.kevin.kevpirogue.domain.usecase.ResetProgressUseCase
 import dev.kevin.kevpirogue.domain.usecase.SaveDailyRunUseCase
+import dev.kevin.kevpirogue.domain.usecase.SaveRaceUseCase
 import dev.kevin.kevpirogue.domain.usecase.SaveRunUseCase
+import dev.kevin.kevpirogue.domain.usecase.SaveSetupUseCase
 import dev.kevin.kevpirogue.domain.usecase.TodayUseCase
 import dev.kevin.kevpirogue.domain.usecase.UpdateSettingsUseCase
 import dev.kevin.kevpirogue.game.GameDeps
 import dev.kevin.kevpirogue.game.GameMode
+import dev.kevin.kevpirogue.game.GameStore
 import dev.kevin.kevpirogue.presentation.AppConfig
 import dev.kevin.kevpirogue.presentation.AppController
 import dev.kevin.kevpirogue.presentation.GameClock
@@ -23,9 +32,9 @@ import dev.kevin.kevpirogue.presentation.game.GameViewModel
 import dev.kevin.kevpirogue.presentation.home.HomeViewModel
 import dev.kevin.kevpirogue.presentation.navigation.AppNavigator
 import dev.kevin.kevpirogue.presentation.settings.SettingsViewModel
+import dev.kevin.kevpirogue.presentation.setup.SetupViewModel
 import dev.kevin.kevpirogue.scene.Timing
 import dev.kevin.kit.ui.PlatformServices
-import kotlinx.coroutines.Dispatchers
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -47,6 +56,7 @@ val dataModule: Module =
     module {
         single<ProgressRepository> { ProgressRepositoryImpl(get()) }
         single<Calendar> { SystemCalendar() }
+        single<WallClock> { SystemWallClock() }
     }
 
 val domainModule: Module =
@@ -54,8 +64,14 @@ val domainModule: Module =
         factory { ObserveProgressUseCase(get()) }
         factory { SaveRunUseCase(get()) }
         factory { SaveDailyRunUseCase(get()) }
+        factory { SaveRaceUseCase(get()) }
         factory { RecordWinUseCase(get()) }
         factory { RecordDailyWinUseCase(get()) }
+        factory { RecordRaceUseCase(get()) }
+        factory { RecordDiceUseCase(get()) }
+        factory { SaveSetupUseCase(get()) }
+        factory { ChooseHullUseCase(get()) }
+        factory { NewSeedUseCase(get()) }
         factory { UpdateSettingsUseCase(get()) }
         factory { ResetProgressUseCase(get()) }
         factory { TodayUseCase(get()) }
@@ -73,21 +89,27 @@ val presentationModule: Module =
         factory {
             val clock = get<GameClock>()
             GameDeps(
-                observeProgress = get(),
-                saveRun = get(),
-                saveDailyRun = get(),
-                recordWin = get(),
-                recordDailyWin = get(),
+                store =
+                    GameStore(
+                        observeProgress = get(),
+                        saveRun = get(),
+                        saveDailyRun = get(),
+                        saveRace = get(),
+                        recordWin = get(),
+                        recordDailyWin = get(),
+                        recordRace = get(),
+                        recordDice = get(),
+                    ),
                 feedback = get<GameFeedback>(),
                 timing = if (get<AppConfig>().fast) Timing.INSTANT else Timing(),
                 clock = clock::now,
-                solver = Dispatchers.Default,
             )
         }
         viewModel { HomeViewModel(get(), get(), get(), get()) }
         viewModel { SettingsViewModel(get(), get(), get(), get(), get()) }
-        viewModel { AlbumViewModel(get(), get()) }
-        viewModel { (mode: GameMode) -> GameViewModel(mode, get(), get(), get(), get()) }
+        viewModel { AlbumViewModel(get(), get(), get()) }
+        viewModel { (duo: Boolean) -> SetupViewModel(duo, get(), get(), get(), get()) }
+        viewModel { (mode: GameMode) -> GameViewModel(mode, get(), get(), get(), get(), get()) }
     }
 
 /** Tous les modules de l'appli. */

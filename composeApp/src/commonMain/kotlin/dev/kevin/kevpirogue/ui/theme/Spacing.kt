@@ -44,4 +44,16 @@ object Dimens {
     val titleOutline = 6.dp
     val logoOutline = 8.dp
     val chip = 36.dp
+
+    /** Cible tactile minimale d'une pirogue ou du dé sur le fleuve. */
+    val minTarget = 46.dp
+    val portrait = 64.dp
+    val portraitSmall = 52.dp
+    val hullSwatch = 64.dp
+    val modeIcon = 60.dp
+    val seatsRow = 52.dp
+    val seatPortrait = 36.dp
+    val seatEmblem = 18.dp
+    val seatName = 64.dp
+    val journalFace = 28.dp
 }

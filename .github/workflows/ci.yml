@@ -1,6 +1,6 @@
 name: CI
 
-# Course de pirogues (Kotlin Multiplatform + Compose Multiplatform) : style, analyse et tests (JVM, bureau),
+# Pirogues du fleuve (Kotlin Multiplatform + Compose Multiplatform) : style, analyse et tests (JVM, bureau),
 # APK Android signé puis testé sur émulateur, appli iOS sur simulateur.
 # À chaque fusion dans main, l'APK est publié :
 # https://github.com/YANKAMKEVIN/kevpirogue/releases/latest/download/kevpirogue.apk
@@ -197,9 +197,9 @@ jobs:
           V: ${{ needs.apk.outputs.version }}
         run: |
           TAG="v$V"
-          NOTES="Course de pirogues $V pour Android. Sur le téléphone : ouvrir ce lien, télécharger kevpirogue.apk, puis l'ouvrir et autoriser l'installation."
+          NOTES="Pirogues du fleuve $V pour Android. Sur le téléphone : ouvrir ce lien, télécharger kevpirogue.apk, puis l'ouvrir et autoriser l'installation."
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" kevpirogue.apk --clobber
           else
-            gh release create "$TAG" kevpirogue.apk --target "$GITHUB_SHA" --title "Course de pirogues $V (Android)" --notes "$NOTES" --latest
+            gh release create "$TAG" kevpirogue.apk --target "$GITHUB_SHA" --title "Pirogues du fleuve $V (Android)" --notes "$NOTES" --latest
           fi

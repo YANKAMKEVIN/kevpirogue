@@ -2,6 +2,7 @@ package dev.kevin.kevpirogue.presentation
 
 import dev.kevin.kevpirogue.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevpirogue.presentation.feedback.Sounds
+import dev.kevin.kevpirogue.scene.CueKind
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -28,7 +29,7 @@ class AppControllerTest {
             }
             assertTrue(controller.isLoaded)
             assertEquals(Sounds.ALL.size - 1, sounds.loaded.size)
-            assertEquals("files/sons/sortie.wav", sounds.loaded[Sounds.EXIT]?.decodeToString())
+            assertEquals("files/sons/de.wav", sounds.loaded[Sounds.ROLL]?.decodeToString())
         }
 
     @Test
@@ -54,45 +55,43 @@ class AppControllerTest {
     }
 
     @Test
-    fun `chaque evenement du plateau a son bruit et sa vibration`() {
-        feedback.exit()
-        feedback.hop(2)
-        feedback.hop(99)
-        feedback.depart()
-        feedback.blocked()
-        feedback.undo()
+    fun `chaque temps fort de la course a son bruit - et presque tous leur vibration`() {
+        CueKind.entries.forEach { feedback.cue(it, 0) }
+        feedback.refused()
         feedback.hint()
+        feedback.turn()
         feedback.win()
         feedback.lose()
         feedback.star(1)
         feedback.chest()
         assertEquals(
-            listOf(
-                Sounds.EXIT,
-                Sounds.hop(2),
-                Sounds.hop(Sounds.HOP_STEPS - 1),
-                Sounds.DEPART,
-                Sounds.BLOCKED,
-                Sounds.UNDO,
-                Sounds.HINT,
-                Sounds.VICTORY,
-                Sounds.DEFEAT,
-                Sounds.star(1),
-                Sounds.CHEST,
-            ),
+            CueKind.entries.map { Sounds.of(it) } +
+                listOf(Sounds.REFUSED, Sounds.HINT, Sounds.TURN, Sounds.VICTORY, Sounds.DEFEAT, Sounds.star(1), Sounds.CHEST),
             sounds.played,
         )
-        assertEquals(sounds.played.size, haptics.calls.size)
+        // Le changement de tour ne vibre pas : tout le reste, si.
+        assertEquals(sounds.played.size - 1, haptics.calls.size)
+        assertTrue(CueKind.entries.all { Sounds.of(it) in Sounds.ALL })
     }
 
     @Test
     fun `sans vibrations seuls les sons restent`() {
         repo.update { it.copy(settings = it.settings.copy(haptics = false)) }
-        feedback.exit()
+        feedback.cue(CueKind.LAUNCH, 0)
         feedback.win()
         feedback.ui()
         assertEquals(3, sounds.played.size)
         assertTrue(haptics.calls.isEmpty())
+    }
+
+    @Test
+    fun `chaque coup de pagaie d'une glissade monte d'une note - puis reste en haut`() {
+        (0..Sounds.PADDLE_STEPS + 2).forEach { feedback.cue(CueKind.STEP, it) }
+        assertEquals(
+            (0 until Sounds.PADDLE_STEPS).map(Sounds::paddle) + List(3) { Sounds.paddle(Sounds.PADDLE_STEPS - 1) },
+            sounds.played,
+        )
+        assertTrue(sounds.played.all { it in Sounds.ALL })
     }
 
     @Test

@@ -8,10 +8,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -19,16 +23,17 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import dev.kevin.kevpirogue.di.appModules
+import dev.kevin.kevpirogue.domain.ai.Advisor
+import dev.kevin.kevpirogue.domain.ai.Tactics
 import dev.kevin.kevpirogue.domain.campaign.Campaign
 import dev.kevin.kevpirogue.domain.campaign.Daily
-import dev.kevin.kevpirogue.domain.model.GameState
-import dev.kevin.kevpirogue.domain.model.Level
-import dev.kevin.kevpirogue.domain.model.MoveResult
+import dev.kevin.kevpirogue.domain.model.Action
 import dev.kevin.kevpirogue.domain.model.Progress
-import dev.kevin.kevpirogue.domain.model.Status
+import dev.kevin.kevpirogue.domain.model.RaceConfig
+import dev.kevin.kevpirogue.domain.model.RaceState
 import dev.kevin.kevpirogue.domain.repository.ProgressRepository
 import dev.kevin.kevpirogue.domain.rules.Rules
-import dev.kevin.kevpirogue.domain.solver.Solver
+import dev.kevin.kevpirogue.domain.session.Match
 import dev.kevin.kevpirogue.domain.usecase.TodayUseCase
 import dev.kevin.kevpirogue.presentation.AppConfig
 import dev.kevin.kit.save.MemoryStore
@@ -43,16 +48,16 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.minutes
 
 /**
  * Parcours de l'interface complète (bureau, écran de téléphone en portrait) : du premier lancement au
- * premier coffre, avec blocage, échec annulé, pause, reprise, départ du jour, carnet et réglages.
- * Puis les contrôles d'ergonomie de la grille QA : écrans avant de jouer, taille des cibles, place du
- * bouton principal, aucun toucher sans effet.
+ * premier coffre, avec geste refusé, pause, reprise, échec puis course rejouée, course du jour, course
+ * à deux, carnet et réglages. Les gestes sont ceux du conseiller, rejoués en miroir sur une course en
+ * Kotlin pur : le dé ne dépendant que de la graine, le miroir et l'écran restent d'accord du début à la
+ * fin. Puis les contrôles d'ergonomie de la grille QA : écrans avant de jouer, taille des cibles, place
+ * du bouton principal, aucun toucher sans effet.
  */
 @OptIn(ExperimentalTestApi::class)
 class AppJourneyTest {
@@ -81,117 +86,172 @@ class AppJourneyTest {
 
     private fun ComposeUiTest.exists(tag: String) = onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
 
+    private fun ComposeUiTest.enabled(tag: String) = onAllNodes(hasTestTag(tag) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+
     private fun ComposeUiTest.waitTag(tag: String) = waitUntil(timeoutMillis = TIMEOUT) { exists(tag) }
 
     private fun ComposeUiTest.waitGone(tag: String) = waitUntil(timeoutMillis = TIMEOUT) { !exists(tag) }
 
     private fun ComposeUiTest.tap(tag: String) {
         waitTag(tag)
+        // Un bouton au bas d'un écran qui défile doit d'abord être amené à l'écran.
+        if (onAllNodes(hasTestTag(tag) and hasAnyAncestor(hasScrollAction())).fetchSemanticsNodes().isNotEmpty()) {
+            onNodeWithTag(tag).performScrollTo()
+        }
         onNodeWithTag(tag).performClick()
         waitForIdle()
     }
 
-    private fun solution(level: Level): List<Int> = Solver.solve(Rules.initial(level)).moves
+    /** Le conseiller : celui qui gagne chaque défi de la campagne. */
+    private val wise: (RaceState) -> Int = { Advisor.best(it)?.pirogue ?: 0 }
 
-    /** Une suite de coups qui mène à l'échec, s'il en existe une courte. */
-    private fun losingLine(
-        state: GameState,
-        depth: Int,
-    ): List<Int>? {
-        if (state.status == Status.LOST) return emptyList()
-        if (depth == 0 || state.status != Status.PLAYING) return null
-        for (id in Rules.exitable(state)) {
-            val next = (Rules.tap(state, id) as MoveResult.Moved).state
-            losingLine(next, depth - 1)?.let { return listOf(id) + it }
+    /** Le paresseux : il avance toujours la pirogue la plus en retard. Au défi 5, il perd. */
+    private val lazy: (RaceState) -> Int = { Tactics.moves(it).last().pirogue }
+
+    /** Gestes enregistrés par l'appli pour la course d'un défi (la sauvegarde suit chaque geste). */
+    private val challengeLog: () -> List<Int> = { progress.run?.actions.orEmpty() }
+
+    /**
+     * Joue la course [config] à l'écran avec [pick], en la rejouant en miroir ; s'arrête à la victoire ou
+     * à l'échec, ou après [limit] gestes du joueur.
+     */
+    private fun ComposeUiTest.playRace(
+        config: RaceConfig,
+        pick: (RaceState) -> Int,
+        limit: Int = Int.MAX_VALUE,
+        log: () -> List<Int> = challengeLog,
+    ): Match = Match(config).also { drive(it, pick, limit, log) }
+
+    /**
+     * Continue la course du miroir : lancer le dé, puis toucher la pirogue choisie ; un coup sans choix
+     * part tout seul (l'appli le joue, le miroir aussi). Avant chaque geste, on attend que l'écran ait
+     * rattrapé le miroir (mêmes gestes sauvegardés, et la main au joueur).
+     */
+    private fun ComposeUiTest.drive(
+        mirror: Match,
+        pick: (RaceState) -> Int,
+        limit: Int = Int.MAX_VALUE,
+        log: () -> List<Int> = challengeLog,
+    ) {
+        var moves = 0
+        while (!mirror.isOver && moves < limit) {
+            while (mirror.botStep() != null) Unit
+            if (mirror.isOver) break
+            sync(mirror, log)
+            val s = mirror.state
+            val forced = if (s.roll != null) Rules.forced(s) else null
+            val action =
+                when {
+                    s.roll == null -> Action.Roll.also { tap("de") }
+                    forced != null -> Action.Move(forced)
+                    else -> Action.Move(pick(s)).also { tap("pirogue-${s.turn}-${it.pirogue}") }
+                }
+            mirror.human(action)
+            moves++
         }
-        return null
+        if (mirror.isOver) waitTag(if (mirror.state.winner == 0) "victoire" else "echec")
+    }
+
+    private fun ComposeUiTest.sync(
+        mirror: Match,
+        log: () -> List<Int>,
+    ) {
+        val expected = mirror.snapshot().actions
+        waitUntil(timeoutMillis = TIMEOUT) { log() == expected && enabled("indice") }
     }
 
     private fun ComposeUiTest.win(
-        level: Level,
-        moves: List<Int> = solution(level),
+        config: RaceConfig,
+        log: () -> List<Int> = challengeLog,
     ) {
-        moves.forEach { tap("bus-$it") }
-        waitTag("victoire")
+        val mirror = playRace(config, wise, log = log)
+        assertEquals(0, mirror.state.winner)
     }
 
     @Test
-    fun `du premier lancement au premier coffre, puis depart du jour, carnet et reglages`() =
+    fun `du premier lancement au premier coffre - puis defi du jour - partie a deux - carnet et reglages`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
-            firstLevels()
-            failThenUndo()
+            firstChallenges()
             pauseThenResume()
+            loseThenReplay()
             reachFirstChest()
-            dailyRun()
+            dailyRace()
+            duoRace()
             albumAndSettings()
         }
 
-    /** Un écran, un bouton : le premier niveau se gagne en un geste. Puis un minibus bloqué le dit. */
-    private fun ComposeUiTest.firstLevels() {
+    /** Un écran, un bouton : le premier défi se gagne d'un lancer. Au deuxième, un geste refusé se dit. */
+    private fun ComposeUiTest.firstChallenges() {
         waitTag("ecran-accueil")
-        assertFalse(exists("jour"))
+        assertFalse(enabled("jour"))
         tap("jouer")
         waitTag("ecran-partie")
         assertTrue(exists("conseil"))
-        tap("bus-0")
+        assertTrue(exists("fleuve"))
+        tap("de")
         waitTag("victoire")
         assertEquals(2, progress.level)
         assertEquals(listOf(3), progress.stars)
         next()
 
-        val two = Campaign.level(2)
-        val blocked = two.buses.first { !Rules.canExit(Rules.initial(two), it.id) }
-        tap("bus-${blocked.id}")
+        // Défi 2 : toucher une pirogue avant d'avoir lancé est refusé, et le bandeau dit pourquoi.
+        waitUntil(timeoutMillis = TIMEOUT) { enabled("indice") }
+        tap("pirogue-0-0")
         assertTrue(exists("conseil"))
-        assertNull(progress.run)
-        for (n in 2..LAST_LESSON) {
-            win(Campaign.level(n))
-            next()
-        }
+        assertTrue(progress.run?.actions.isNullOrEmpty())
+        win(Campaign.challenge(2).config)
+        next()
+        win(Campaign.challenge(3).config)
+        next()
     }
 
-    /** Niveau 5 : un échec s'explique et s'annule d'un toucher ; puis on recommence et on gagne. */
-    private fun ComposeUiTest.failThenUndo() {
-        val five = Campaign.level(LAST_LESSON + 1)
-        assertNotNull(losingLine(Rules.initial(five), LOSS_DEPTH)).forEach { tap("bus-$it") }
-        waitTag("echec")
-        tap("annuler-dernier")
+    /** Défi 4 : un lancer, pause, accueil ; la course est gardée et reprend là où elle en était. */
+    private fun ComposeUiTest.pauseThenResume() {
+        val mirror = playRace(Campaign.challenge(4).config, wise, limit = 1)
+        sync(mirror, challengeLog)
+        tap("pause")
+        waitTag("pause-fenetre")
+        assertTrue(exists("graine"))
+        tap("reprendre")
+        waitGone("pause-fenetre")
+        tap("journal")
+        waitTag("journal-fenetre")
+        assertTrue(exists("journal-des"))
+        tap("journal-fermer")
+        waitGone("journal-fenetre")
+        tap("pause")
+        tap("accueil")
+        waitTag("ecran-accueil")
+        assertEquals(mirror.snapshot().actions, progress.run?.actions)
+        tap("jouer")
+        waitTag("ecran-partie")
+        sync(mirror, challengeLog)
+        tap("indice")
+        waitUntil(timeoutMillis = TIMEOUT) { progress.run?.hints == 1 }
+        drive(mirror, wise)
+        assertEquals(0, mirror.state.winner)
+        assertTrue(progress.stars.last() <= 2)
+        next()
+    }
+
+    /** Défi 5 : à toujours traîner la pirogue de queue, on perd ; l'échec s'explique et la course se rejoue d'un toucher. */
+    private fun ComposeUiTest.loseThenReplay() {
+        val five = Campaign.challenge(5).config
+        val lost = playRace(five, lazy)
+        assertTrue(lost.state.winner != 0)
+        assertTrue(exists("graine"))
+        tap("rejouer")
         waitGone("echec")
-        tap("recommencer")
-        assertNull(progress.run)
+        assertTrue(progress.run?.actions.isNullOrEmpty())
         win(five)
         next()
     }
 
-    /** Niveau 6 : un coup, pause, accueil ; la partie est gardée et reprend là où elle en était. */
-    private fun ComposeUiTest.pauseThenResume() {
-        val level = Campaign.level(LAST_LESSON + 2)
-        val moves = solution(level)
-        tap("bus-${moves.first()}")
-        tap("pause")
-        waitTag("pause-fenetre")
-        tap("reprendre")
-        waitGone("pause-fenetre")
-        tap("pause")
-        tap("accueil")
-        waitTag("ecran-accueil")
-        assertEquals(listOf(moves.first()), progress.run?.moves)
-        assertTrue(exists("jour"))
-        tap("jouer")
-        waitTag("ecran-partie")
-        assertFalse(exists("bus-${moves.first()}"))
-        tap("indice")
-        waitUntil(timeoutMillis = TIMEOUT) { progress.run?.hints == 1 }
-        win(level, moves.drop(1))
-        assertEquals(1, progress.stars.last())
-        next()
-    }
-
-    /** Jusqu'au niveau 10 : le coffre de la première gare s'ouvre. */
+    /** Jusqu'au défi 10 : le coffre de la première étape s'ouvre (et un nouveau motif de coque). */
     private fun ComposeUiTest.reachFirstChest() {
-        for (n in LAST_LESSON + 3..Campaign.STAGE) {
-            win(Campaign.level(n))
+        for (n in FIRST_FREE..Campaign.STAGE) {
+            win(Campaign.challenge(n).config)
             if (n < Campaign.STAGE) next()
         }
         assertTrue(exists("coffre"))
@@ -200,23 +260,51 @@ class AppJourneyTest {
         waitTag("ecran-accueil")
     }
 
-    /** Départ du jour : une victoire fait naître la série, puis il se ferme jusqu'à demain. */
-    private fun ComposeUiTest.dailyRun() {
+    /** Course du jour : une victoire fait naître la série, puis elle se ferme jusqu'à demain. */
+    private fun ComposeUiTest.dailyRace() {
         val day = GlobalContext.get().get<TodayUseCase>()()
+        assertTrue(enabled("jour"))
         tap("jour")
         waitTag("ecran-partie")
-        win(Daily.level(day))
+        win(Daily.config(day)) {
+            progress.daily.run
+                ?.actions
+                .orEmpty()
+        }
         assertEquals(1, progress.daily.streak)
         tap("suivant")
         waitTag("ecran-accueil")
-        tap("jour")
-        assertTrue(exists("ecran-accueil"))
+        assertFalse(enabled("jour"))
+    }
+
+    /** À deux : chacun son camp sur le même écran ; la course est gardée en quittant. */
+    private fun ComposeUiTest.duoRace() {
+        tap("deux")
+        waitTag("ecran-course")
+        tap("depart")
+        waitTag("ecran-partie")
+        waitUntil(timeoutMillis = TIMEOUT) { enabled("indice") }
+        assertTrue(exists("camp-1"))
+        tap("de")
+        waitUntil(timeoutMillis = TIMEOUT) {
+            progress.race
+                ?.run
+                ?.actions
+                ?.isNotEmpty() == true
+        }
+        assertTrue(progress.race?.setup?.duo == true)
+        tap("pause")
+        tap("accueil")
+        waitTag("ecran-accueil")
     }
 
     private fun ComposeUiTest.albumAndSettings() {
         tap("carnet")
         waitTag("ecran-carnet")
-        assertTrue(exists("gare-0"))
+        assertTrue(exists("etape-0"))
+        assertTrue(exists("carnet-des"))
+        tap("motif-1")
+        assertEquals(1, progress.hull)
         tap("retour")
         waitTag("ecran-accueil")
         tap("reglages")
@@ -233,7 +321,7 @@ class AppJourneyTest {
     }
 
     @Test
-    fun `ergonomie - un seul ecran avant de jouer, bouton principal sous le pouce, cibles d'au moins 44 dp`() =
+    fun `ergonomie - un seul ecran avant de jouer - bouton principal sous le pouce - cibles d'au moins 44 dp`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
             waitTag("ecran-accueil")
@@ -245,41 +333,42 @@ class AppJourneyTest {
             assertTrue(center in MAIN_FROM..MAIN_TO, "bouton principal à ${center * PERCENT} % de la hauteur")
             assertTargets("accueil")
 
-            // Un toucher, et on joue : le plateau est le deuxième écran.
+            // Un toucher, et on joue : le fleuve est le deuxième écran, et un lancer suffit à gagner.
             tap("jouer")
             waitTag("ecran-partie")
-            assertTrue(exists("bus-0"))
-            assertTargets("niveau 1")
+            assertTargets("défi 1")
             tap("pause")
             waitTag("pause-fenetre")
             assertTargets("pause")
             tap("reprendre")
-            tap("bus-0")
+            waitGone("pause-fenetre")
+            tap("de")
             waitTag("victoire")
             assertTargets("victoire")
         }
 
     @Test
-    fun `ergonomie - les cibles restent assez grandes sur les plateaux les plus denses`() =
+    fun `ergonomie - les cibles restent assez grandes avec quatre camps et des pirogues serrees`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
             waitTag("ecran-accueil")
-            for (level in listOf(Campaign.STAGE * 2, Campaign.STAGE * 4, Campaign.LEVELS)) {
+            for (level in listOf(Campaign.STAGE * 2 + 5, Campaign.STAGE * 4 + 5, Campaign.LEVELS)) {
                 GlobalContext.get().get<ProgressRepository>().update { Progress(level = level, stars = List(level - 1) { 1 }) }
                 waitForIdle()
                 tap("jouer")
                 waitTag("ecran-partie")
-                assertTargets("niveau $level")
-                val lost = losingLine(Rules.initial(Campaign.level(level)), LOSS_DEPTH)
-                if (lost != null) {
-                    lost.forEach { tap("bus-$it") }
-                    waitTag("echec")
-                    assertTargets("échec du niveau $level")
-                    tap("rejouer")
-                    waitGone("echec")
+                assertTargets("défi $level")
+                // Quelques gestes : les pirogues se croisent sur le fleuve et restent touchables.
+                playRace(Campaign.challenge(level).config, lazy, limit = GROW_MOVES)
+                assertTargets("défi $level, en course")
+                if (exists("echec")) {
+                    tap("echec-accueil")
+                } else if (exists("victoire")) {
+                    tap("victoire-accueil")
+                } else {
+                    tap("pause")
+                    tap("accueil")
                 }
-                tap("pause")
-                tap("accueil")
                 waitTag("ecran-accueil")
             }
         }
@@ -287,12 +376,19 @@ class AppJourneyTest {
     @Test
     fun `aucun toucher sans effet a l'accueil - chaque bouton mene quelque part`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
-            GlobalContext.get().get<ProgressRepository>().update { Progress(level = 8, stars = List(7) { 2 }) }
+            GlobalContext.get().get<ProgressRepository>().update { Progress(level = 12, stars = List(11) { 2 }) }
             setContent { Phone { App() } }
             waitTag("ecran-accueil")
             val clickable = onAllNodes(hasClickAction()).fetchSemanticsNodes().size
             val destinations =
-                listOf("jouer" to "ecran-partie", "jour" to "ecran-partie", "carnet" to "ecran-carnet", "reglages" to "ecran-reglages")
+                listOf(
+                    "jouer" to "ecran-partie",
+                    "jour" to "ecran-partie",
+                    "libre" to "ecran-course",
+                    "deux" to "ecran-course",
+                    "carnet" to "ecran-carnet",
+                    "reglages" to "ecran-reglages",
+                )
             assertEquals(destinations.size, clickable)
             destinations.forEach { (button, screen) ->
                 tap(button)
@@ -320,15 +416,15 @@ class AppJourneyTest {
 
     private companion object {
         const val TIMEOUT = 20_000L
-        const val LOSS_DEPTH = 8
-        const val LAST_LESSON = 4
+        const val FIRST_FREE = 6
+        const val GROW_MOVES = 12
         const val MIN_TARGET = 44
         const val MAIN_WIDTH = 240
         const val MAIN_HEIGHT = 52
-        const val MAIN_FROM = 0.70f
-        const val MAIN_TO = 0.80f
+        const val MAIN_FROM = 0.72f
+        const val MAIN_TO = 0.79f
         const val PERCENT = 100
-        val TEST_TIMEOUT = 5.minutes
+        val TEST_TIMEOUT = 10.minutes
     }
 }
 

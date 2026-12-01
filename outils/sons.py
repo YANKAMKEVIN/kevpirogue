@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Banque de sons de Course de pirogues, synthétisée hors ligne (déterministe).
+"""Banque de sons de Pirogues du fleuve, synthétisée hors ligne (déterministe).
 
     python3 outils/sons.py      # régénère composeApp/src/commonMain/composeResources/files/sons/*.wav
 
 Le jeu lit ces fichiers avec les lecteurs du système (SoundPool, AVAudioEngine) : aucune synthèse en
 direct, donc aucun coût processeur pendant la partie. Tout est en gamme pentatonique de do : les sons
-du plateau tombent juste sur la musique.
+du fleuve tombent juste sur la musique.
 """
 import pathlib
 import wave
@@ -78,49 +78,97 @@ def ecrire(name: str, samples: np.ndarray, peak: float = 0.85, rate: int = RATE)
 PENTA = [72, 74, 76, 79, 81, 84]  # do ré mi sol la do
 
 
-def monte() -> None:
-    """Un voyageur s'assoit : six notes qui montent, une par voyageur du même minibus."""
+def clapotis(seconds: float, alpha: float = 0.08) -> np.ndarray:
+    """Eau remuée : bruit filtré, en cloche."""
+    x = t(seconds)
+    return passe_bas(bruit(seconds), alpha) * np.sin(np.pi * x / seconds) ** 2
+
+
+def pagaie() -> None:
+    """Un coup de pagaie par case : un « plouf » d'eau et une note qui monte d'un cran à chaque case."""
     for i, midi in enumerate(PENTA):
-        ecrire(f"monte_{i}", lamelle(midi, 0.32), 0.7)
+        mix = np.zeros(int(0.3 * RATE))
+        pose(mix, clapotis(0.12, 0.18), 0.0, 0.7)
+        pose(mix, lamelle(midi, 0.26), 0.02, 0.8)
+        ecrire(f"pagaie_{i}", mix, 0.7)
+
+
+def de() -> None:
+    """Le dé roule sur une calebasse : quatre petits chocs de bois qui ralentissent."""
+    mix = np.zeros(int(0.45 * RATE))
+    for i, at in enumerate((0.0, 0.09, 0.2, 0.33)):
+        x = t(0.05)
+        f = 900 + 180 * (i % 2)
+        toc = np.sin(2 * np.pi * f * x) * np.exp(-x * 90) + 0.4 * passe_bas(bruit(0.05), 0.5) * np.exp(-x * 140)
+        pose(mix, toc, at, 1.0 - i * 0.18)
+    ecrire("de", mix, 0.6)
 
 
 def sortie() -> None:
-    """Un minibus démarre : petit ronflement de moteur qui monte, et un souffle."""
-    x = t(0.42)
-    f = 70 + 90 * (x / 0.42) ** 0.7
-    phase = 2 * np.pi * np.cumsum(f) / RATE
-    moteur = (np.sign(np.sin(phase)) * 0.35 + np.sin(phase) * 0.65) * np.exp(-x * 3)
-    souffle = passe_bas(bruit(0.42), 0.12) * np.sin(np.pi * x / 0.42) ** 2
-    ecrire("sortie", passe_bas(moteur, 0.25) + 0.8 * souffle, 0.6)
+    """Une pirogue quitte le village : glissement d'eau et deux notes qui s'élancent."""
+    mix = np.zeros(int(0.5 * RATE))
+    pose(mix, clapotis(0.4, 0.1), 0.0, 0.6)
+    pose(mix, lamelle(72, 0.3), 0.05, 0.7)
+    pose(mix, lamelle(79, 0.4), 0.14, 0.8)
+    ecrire("sortie", mix, 0.65)
 
 
-def depart() -> None:
-    """Un minibus plein s'en va : deux coups de klaxon joyeux, puis le souffle du départ."""
-    mix = np.zeros(int(0.62 * RATE))
-    for at, midi in ((0.0, 76), (0.13, 79)):
-        x = t(0.11)
-        f = hz(midi)
-        ton = (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 2 * x) + 0.25 * np.sin(2 * np.pi * f * 3 * x))
-        pose(mix, ton * np.minimum(1, x * 300) * np.minimum(1, (0.11 - x) * 200), at, 0.6)
-    x = t(0.36)
-    pose(mix, passe_bas(bruit(0.36), 0.2) * np.sin(np.pi * x / 0.36) ** 2 * np.linspace(0.3, 1, len(x)), 0.26, 0.5)
-    ecrire("depart", mix, 0.7)
+def prise() -> None:
+    """Une pirogue prise retourne au village : grosse éclaboussure et une note qui chute, sans cruauté."""
+    x = t(0.5)
+    f = hz(67) * np.exp(-x * 2.2)
+    chute = np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-x * 5)
+    mix = np.zeros(int(0.5 * RATE))
+    pose(mix, clapotis(0.3, 0.3), 0.0, 1.0)
+    pose(mix, chute, 0.04, 0.7)
+    ecrire("prise", mix, 0.7)
 
 
-def bloque() -> None:
-    """Minibus bloqué : un « bong » sourd et court, sans agressivité."""
+def arrivee() -> None:
+    """Une pirogue arrive : tambour d'aisselle (un « dum » qui glisse) et accord clair."""
+    mix = np.zeros(int(0.8 * RATE))
+    x = t(0.35)
+    f = 140 * (1 + 0.5 * np.exp(-x * 12))
+    pose(mix, np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-x * 9), 0.0, 0.9)
+    for midi in (72, 76, 79):
+        pose(mix, lamelle(midi, 0.6), 0.08, 0.5)
+    ecrire("arrivee", mix, 0.75)
+
+
+def relance() -> None:
+    """Un 6 : on relance. Deux notes vives, comme un « encore ! »."""
+    mix = np.zeros(int(0.4 * RATE))
+    pose(mix, lamelle(79, 0.25), 0.0)
+    pose(mix, lamelle(84, 0.32), 0.09)
+    ecrire("relance", mix, 0.6)
+
+
+def rate() -> None:
+    """Aucune pirogue ne peut avancer : un « bloup » d'eau mou."""
+    x = t(0.25)
+    f = 260 * np.exp(-x * 6) + 90
+    ecrire("rate", np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-x * 14) + 0.2 * clapotis(0.25, 0.1), 0.55)
+
+
+def troisieme_six() -> None:
+    """Trois 6 de suite : le tour passe. Trois notes qui retombent."""
+    mix = np.zeros(int(0.6 * RATE))
+    for i, midi in enumerate((79, 76, 72)):
+        pose(mix, lamelle(midi, 0.3), i * 0.1)
+    ecrire("troisieme_six", mix, 0.6)
+
+
+def refus() -> None:
+    """Geste refusé : un « bong » sourd et court, sans agressivité."""
     x = t(0.22)
     f = 150 * np.exp(-x * 9) + 70
     phase = 2 * np.pi * np.cumsum(f) / RATE
-    ecrire("bloque", np.sin(phase) * np.exp(-x * 16) + 0.2 * passe_bas(bruit(0.22), 0.3) * np.exp(-x * 60), 0.7)
+    ecrire("refus", np.sin(phase) * np.exp(-x * 16) + 0.2 * passe_bas(bruit(0.22), 0.3) * np.exp(-x * 60), 0.7)
 
 
-def annuler() -> None:
-    """Retour en arrière : deux notes qui redescendent."""
-    mix = np.zeros(int(0.34 * RATE))
-    pose(mix, lamelle(76, 0.2), 0.0)
-    pose(mix, lamelle(72, 0.26), 0.08)
-    ecrire("annuler", mix, 0.6)
+def tour() -> None:
+    """C'est à toi : une seule note douce."""
+    ecrire("tour", lamelle(76, 0.35), 0.4)
 
 
 def indice() -> None:
@@ -212,6 +260,8 @@ def musique() -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for build in (monte, sortie, depart, bloque, annuler, indice, interface, victoire, echec, coffre, etoiles, musique):
+    for old in OUT.glob("*.wav"):
+        old.unlink()
+    for build in (pagaie, de, sortie, prise, arrivee, relance, rate, troisieme_six, refus, tour, indice, interface, victoire, echec, coffre, etoiles, musique):
         build()
     print(f"{len(list(OUT.glob('*.wav')))} sons écrits dans {OUT}")
