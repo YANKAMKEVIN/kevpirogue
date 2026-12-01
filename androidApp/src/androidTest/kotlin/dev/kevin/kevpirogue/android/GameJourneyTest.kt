@@ -3,6 +3,7 @@ package dev.kevin.kevpirogue.android
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.SystemClock
+import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasTestTag
@@ -102,9 +103,9 @@ class GameJourneyTest {
             .orEmpty()
 
     /**
-     * Joue à l'écran sur [mirror] : lancer le dé, puis toucher la pirogue que [pick] choisit (un coup sans
-     * choix part tout seul) ; jusqu'à la fin ou [limit] gestes. Avant chaque geste, l'écran doit avoir
-     * rattrapé le miroir.
+     * Joue à l'écran sur [mirror] : lancer le dé, puis toucher la pirogue que [pick] choisit ; jusqu'à la
+     * fin ou [limit] gestes. Avant chaque geste, le miroir rattrape l'appli (adversaires, coup sans choix
+     * joué tout seul) et l'écran doit en être au même point.
      */
     private fun play(
         mirror: Match,
@@ -113,22 +114,39 @@ class GameJourneyTest {
     ) {
         var moves = 0
         while (!mirror.isOver && moves < limit) {
-            while (mirror.botStep() != null) Unit
+            mirror.catchUp()
             if (mirror.isOver) break
-            val expected = mirror.snapshot().actions
-            rule.waitUntil(TIMEOUT) { saved() == expected && rule.enabled("indice") }
+            sync(mirror)
             val s = mirror.state
-            val forced = if (s.roll != null) Rules.forced(s) else null
             val action =
-                when {
-                    s.roll == null -> Action.Roll.also { rule.tap("de") }
-                    forced != null -> Action.Move(forced)
-                    else -> Action.Move(pick(s)).also { rule.tap("pirogue-${s.turn}-${it.pirogue}") }
+                if (s.roll == null) {
+                    Action.Roll.also { rule.tap("de") }
+                } else {
+                    Action.Move(pick(s)).also { rule.tap("pirogue-${s.turn}-${it.pirogue}") }
                 }
             mirror.human(action)
             moves++
         }
+        mirror.catchUp()
         if (mirror.isOver) rule.waitTag(if (mirror.state.winner == 0) "victoire" else "echec")
+    }
+
+    /** Attend que l'écran ait rattrapé le miroir ; sinon, l'échec dit où chacun en est. */
+    private fun sync(
+        mirror: Match,
+        needHint: Boolean = true,
+    ) {
+        val expected = mirror.snapshot().actions
+        try {
+            rule.waitUntil(TIMEOUT) { saved() == expected && (!needHint || rule.enabled("indice")) }
+        } catch (e: ComposeTimeoutException) {
+            throw AssertionError(
+                "Écran en retard sur le miroir : attendu $expected, sauvegardé ${saved()}, " +
+                    "indice présent=${rule.exists("indice")} actif=${rule.enabled("indice")}, " +
+                    "miroir tour=${mirror.state.turn} dé=${mirror.state.roll}",
+                e,
+            )
+        }
     }
 
     private fun win(number: Int) {
@@ -173,8 +191,7 @@ class GameJourneyTest {
         // Défi 6 : un lancer, retour système (pause), puis l'appli se ferme et reprend la course.
         val six = Match(Campaign.challenge(6).config)
         play(six, wise, limit = 1)
-        val expected = six.snapshot().actions
-        rule.waitUntil(TIMEOUT) { saved() == expected }
+        sync(six, needHint = false)
         scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.waitTag("pause-fenetre")
         capture("07-pause")
@@ -212,5 +229,18 @@ class GameJourneyTest {
         const val TIMEOUT = 30_000L
         const val PNG_QUALITY = 100
         const val FIRST_GESTURE_MS = 10_000L
+    }
+}
+
+/**
+ * Fait jouer au miroir ce que l'appli joue sans attendre de toucher : les adversaires, et le coup sans
+ * choix après un lancer (l'appli le joue toute seule, et le sauvegarde comme un geste du joueur).
+ */
+private fun Match.catchUp() {
+    while (!isOver) {
+        if (botStep() != null) continue
+        val forced = state.roll?.let { Rules.forced(state) }
+        if (forced == null || !isHumanTurn) return
+        human(Action.Move(forced))
     }
 }

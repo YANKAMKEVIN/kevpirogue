@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasAnyAncestor
@@ -123,9 +124,9 @@ class AppJourneyTest {
     ): Match = Match(config).also { drive(it, pick, limit, log) }
 
     /**
-     * Continue la course du miroir : lancer le dé, puis toucher la pirogue choisie ; un coup sans choix
-     * part tout seul (l'appli le joue, le miroir aussi). Avant chaque geste, on attend que l'écran ait
-     * rattrapé le miroir (mêmes gestes sauvegardés, et la main au joueur).
+     * Continue la course du miroir : lancer le dé, puis toucher la pirogue choisie. Avant chaque geste, le
+     * miroir rattrape l'appli (adversaires, coup sans choix que l'appli joue toute seule), puis on attend
+     * que l'écran en soit au même point (mêmes gestes sauvegardés, et la main au joueur).
      */
     private fun ComposeUiTest.drive(
         mirror: Match,
@@ -135,29 +136,39 @@ class AppJourneyTest {
     ) {
         var moves = 0
         while (!mirror.isOver && moves < limit) {
-            while (mirror.botStep() != null) Unit
+            mirror.catchUp()
             if (mirror.isOver) break
             sync(mirror, log)
             val s = mirror.state
-            val forced = if (s.roll != null) Rules.forced(s) else null
             val action =
-                when {
-                    s.roll == null -> Action.Roll.also { tap("de") }
-                    forced != null -> Action.Move(forced)
-                    else -> Action.Move(pick(s)).also { tap("pirogue-${s.turn}-${it.pirogue}") }
+                if (s.roll == null) {
+                    Action.Roll.also { tap("de") }
+                } else {
+                    Action.Move(pick(s)).also { tap("pirogue-${s.turn}-${it.pirogue}") }
                 }
             mirror.human(action)
             moves++
         }
+        mirror.catchUp()
         if (mirror.isOver) waitTag(if (mirror.state.winner == 0) "victoire" else "echec")
     }
 
+    /** Attend que l'écran ait rattrapé le miroir ; sinon, l'échec dit où chacun en est. */
     private fun ComposeUiTest.sync(
         mirror: Match,
         log: () -> List<Int>,
     ) {
         val expected = mirror.snapshot().actions
-        waitUntil(timeoutMillis = TIMEOUT) { log() == expected && enabled("indice") }
+        try {
+            waitUntil(timeoutMillis = TIMEOUT) { log() == expected && enabled("indice") }
+        } catch (e: ComposeTimeoutException) {
+            throw AssertionError(
+                "Écran en retard sur le miroir : attendu $expected, sauvegardé ${log()}, " +
+                    "indice présent=${exists("indice")} actif=${enabled("indice")}, " +
+                    "miroir tour=${mirror.state.turn} dé=${mirror.state.roll}",
+                e,
+            )
+        }
     }
 
     private fun ComposeUiTest.win(
@@ -447,5 +458,18 @@ private fun Phone(content: @Composable () -> Unit) {
     val owner = remember { ResumedOwner() }
     CompositionLocalProvider(LocalLifecycleOwner provides owner) {
         Box(Modifier.size(PHONE_WIDTH.dp, PHONE_HEIGHT.dp)) { content() }
+    }
+}
+
+/**
+ * Fait jouer au miroir ce que l'appli joue sans attendre de toucher : les adversaires, et le coup sans
+ * choix après un lancer (l'appli le joue toute seule, et le sauvegarde comme un geste du joueur).
+ */
+private fun Match.catchUp() {
+    while (!isOver) {
+        if (botStep() != null) continue
+        val forced = state.roll?.let { Rules.forced(state) }
+        if (forced == null || !isHumanTurn) return
+        human(Action.Move(forced))
     }
 }
