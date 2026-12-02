@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">متابعة التحدي %1$d</string>
+    <string name="home_daily_locked">سباق اليوم بعد التحديات: %1$d</string>
+    <string name="home_daily_done">فزت بسباق اليوم</string>
+    <string name="upcoming">قريبًا: %1$s (التحدي %2$d)</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">صندوق بعد %1$d تحدٍّ</item>
+        <item quantity="one">صندوق بعد تحدٍّ واحد</item>
+        <item quantity="two">صندوق بعد تحدّيين</item>
+        <item quantity="few">صندوق بعد %1$d تحديات</item>
+        <item quantity="many">صندوق بعد %1$d تحديًا</item>
+        <item quantity="other">صندوق بعد %1$d تحدٍّ</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">الفرع الصغير</string>
+    <string name="stage_1">المرسى</string>
+    <string name="stage_2">الشلالات الصغيرة</string>
+    <string name="stage_3">أرصفة السوق</string>
+    <string name="stage_4">عيد الماء</string>
+    <string name="stage_5">السباق الكبير</string>
+
+    <!-- Barre de course -->
+    <string name="game_challenge">التحدي %1$d</string>
+    <string name="game_daily">سباق اليوم</string>
+    <string name="game_free">سباق حر</string>
+    <string name="game_duo">لاعبان</string>
+    <string name="game_hard">تحدٍّ صعب</string>
+    <string name="game_beyond">ما بعد السباق الكبير</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <plurals name="game_pirogues">
+        <item quantity="zero">%1$d قارب لكل فريق</item>
+        <item quantity="one">قارب واحد لكل فريق</item>
+        <item quantity="two">قاربان لكل فريق</item>
+        <item quantity="few">%1$d قوارب لكل فريق</item>
+        <item quantity="many">%1$d قاربًا لكل فريق</item>
+        <item quantity="other">%1$d قارب لكل فريق</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_journal">سجل النرد</string>
+    <string name="tool_restart">البدء من جديد</string>
+
+    <!-- Camps, joueurs, plateau -->
+    <string name="camp_etoile">النجمة</string>
+    <string name="camp_lune">القمر</string>
+    <string name="camp_poisson">السمكة</string>
+    <string name="camp_losange">المعيّن</string>
+    <string name="player_name">اللاعب %1$d</string>
+    <string name="you">أنت</string>
+    <string name="seat_label">%1$s، فريق %2$s: في القرية %3$d، ووصل %4$d</string>
+    <string name="seat_turn">الدور الآن</string>
+    <string name="die_label">النرد</string>
+    <string name="die_roll">رمي النرد</string>
+    <string name="die_face">النرد يُظهر %1$d</string>
+    <string name="pirogue_label">القارب %1$d من فريق %2$s</string>
+    <string name="where_home">في القرية</string>
+    <string name="where_loop">الخانة %1$d</string>
+    <string name="where_channel">في الممر الأخير، والمتبقي حتى الوصول %1$d</string>
+    <string name="where_finish">وصل</string>
+    <string name="move_to">التقدّم إلى: %1$s</string>
+    <string name="bubble_again">مرة أخرى!</string>
+    <string name="bubble_no_move">لا حركة</string>
+    <string name="bubble_third_six">ثلاث ستات: ينتقل الدور</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_yaya">يايا</string>
+    <string name="opponent_fatou">فاتو</string>
+    <string name="opponent_sekou">العم سيكو</string>
+    <string name="opponent_adjoa">ماما أدجوا</string>
+    <string name="opponent_yaya_text">المجدّف الصغير: يجدّف كيفما اتفق.</string>
+    <string name="opponent_fatou_text">مستعجلة دائمًا: تدفع قاربها المتقدّم وتنسى البقية.</string>
+    <string name="opponent_sekou_text">حذِر: يأسر حين يستطيع ولا يترك شيئًا في المتناول.</string>
+    <string name="opponent_adjoa_text">كبيرة النهر: تزن كل حركة، تمامًا مثل التلميح.</string>
+
+    <!-- Règles -->
+    <string name="rule_sortie">الخروج بستة</string>
+    <string name="rule_prise">الأسر</string>
+    <string name="rule_pontons">الأرصفة العائمة</string>
+    <string name="rule_relance">رمية إضافية</string>
+    <string name="rule_sortie_text">لا يغادر القارب قريته إلا برمية ستة.</string>
+    <string name="rule_prise_text">التوقّف تمامًا على قارب منافس يعيده إلى قريته.</string>
+    <string name="rule_pontons_text">على رصيف عائم أو خانة انطلاق، لا يستطيع أحد أسرك.</string>
+    <string name="rule_relance_text">الستة تمنحك رمية أخرى؛ وعند الستة الثالثة على التوالي ينتقل الدور.</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_roll">المس النرد: يتقدّم قاربك بعدد الخانات. الثلاثة توصله!</string>
+    <string name="lesson_choose">قاربان: اختر أيّهما يتقدّم. أوصل القارب الذي اقترب من الهدف.</string>
+    <string name="lesson_exact">للوصول يلزم الرقم بالضبط. الرقم كبير؟ حرّك القارب الآخر بدلًا منه.</string>
+    <string name="lesson_launch">جديد: يلزمك ستة لإنزال قارب إلى الماء. ارمِ ثم أخرجه.</string>
+    <string name="lesson_capture">جديد: توقّف تمامًا على قارب منافس لتعيده إلى قريته.</string>
+    <string name="lesson_shelter">جديد: على الرصيف العائم لا يستطيع أحد أسرك. احتمِ هناك.</string>
+    <string name="lesson_again">جديد: الستة تمنحك رمية أخرى. أخرج قاربًا ثم ارمِ من جديد!</string>
+    <string name="refused_already_rolled">رُمي النرد: المس قاربًا لتتقدّم.</string>
+    <string name="refused_roll_first">ارمِ النرد أولًا.</string>
+    <string name="refused_needs_six">يلزمك ستة للخروج من القرية.</string>
+    <string name="refused_overshoot">الرقم كبير: يلزم الرقم بالضبط للوصول.</string>
+    <string name="refused_arrived">هذا القارب وصل بالفعل.</string>
+    <string name="refused_no_such">هذا القارب ليس لك.</string>
+    <string name="refused_not_your_turn">انتظر دورك.</string>
+    <string name="refused_game_over">انتهى السباق.</string>
+    <string name="status_roll">دورك: المس النرد.</string>
+    <string name="status_roll_player">%1$s: المس النرد.</string>
+    <string name="status_choose">حصلت على %1$d: المس القارب الذي سيتقدّم.</string>
+    <string name="status_thinking">دور %1$s: لحظة تفكير…</string>
+    <string name="hint_roll">المس النرد لترميه.</string>
+    <string name="hint_only">حركة واحدة ممكنة فقط: ستُلعب وحدها.</string>
+    <string name="hint_arrive">أوصل القارب المضيء: يبقى قارب أقل لإعادته.</string>
+    <string name="hint_capture">القارب المضيء يتوقّف تمامًا على منافس ويعيده إلى القرية.</string>
+    <string name="hint_escape">القارب المضيء في متناول منافس: أبعِده.</string>
+    <string name="hint_shelter">القارب المضيء مهدَّد: احمِه على الرصيف العائم.</string>
+    <string name="hint_channel">أدخل القارب المضيء إلى الممر الأخير: هناك لن يستطيع أحد أسره.</string>
+    <string name="hint_launch">ستة: أخرج قاربًا، وستكون لديك خيارات أكثر لاحقًا.</string>
+    <string name="hint_safe">حرّك القارب المضيء: أي حركة أخرى ستتركه في متناول منافس.</string>
+    <string name="hint_advance">لا عجلة: حرّك القارب المضيء، فهو الأحوج إلى التقدّم.</string>
+
+    <!-- Fenêtres -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">السباق محفوظ: ستجده كما تركته.</string>
+    <string name="pause_rules">القواعد المعمول بها</string>
+    <string name="pause_base_rule">ارمِ النرد وحرّك قاربًا بعدد الخانات. يفوز أول فريق يعيد كل قواربه إلى المرسى.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">إعادة السباق من البداية</string>
+    <string name="pause_home">الرئيسية</string>
+    <string name="seed_line">السباق رقم %1$s · البصمة %2$s</string>
+    <string name="journal_title">سجل النرد</string>
+    <string name="journal_text">النرد لا يعتمد إلا على رقم السباق: السباق نفسه يعطي الرميات نفسها، مهما لعبت.</string>
+    <string name="journal_empty">لا رميات بعد.</string>
+    <string name="journal_rolls">رميات هذا السباق</string>
+    <string name="journal_counts">كم مرة ظهر كل وجه</string>
+    <string name="journal_count">%1$d: ×%2$d</string>
+    <string name="journal_close">إغلاق</string>
+
+    <!-- Échec -->
+    <string name="lost_title">هذا السباق من نصيب %1$s</string>
+    <string name="lost_replay">إعادة لعب السباق نفسه</string>
+    <string name="tip_shelter">تذكّر: القارب المهدَّد يحتمي على رصيف عائم.</string>
+    <string name="tip_capture">تذكّر: القارب الوحيد الذي يسبق منافسًا بست خانات أو أقل يمكن أسره.</string>
+    <string name="tip_exact">تذكّر: في الممر الأخير يلزم الرقم بالضبط. حرّك القارب الآخر في الأثناء.</string>
+    <string name="tip_launch">تذكّر: الستة تُخرج قاربًا أيضًا؛ كلما كثرت قواربك في الماء، كثرت خياراتك.</string>
+    <string name="tip_pace">تذكّر: كل رمية مهمة، حرّك القارب الأحوج إلى التقدّم.</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">سباق رائع!</string>
+    <string name="win_title_1">يا له من تجديف!</string>
+    <string name="win_title_2">الأول إلى المرسى!</string>
+    <string name="win_title_3">النهر لك!</string>
+    <string name="win_title_4">لا يُقهر!</string>
+    <string name="win_title_5">انسياب تام!</string>
+    <string name="win_title_6">قيادة محكمة!</string>
+    <string name="win_title_7">بطل النهر!</string>
+    <string name="win_praise_3">بلا تلميح وبلا قارب مأسور، وعدد الرميات %1$d: براعة حقيقية.</string>
+    <string name="win_praise_hints">فوز، وعدد الرميات %1$d. في المرة القادمة جرّب بلا تلميح.</string>
+    <string name="win_praise_lost">فوز، وعدد الرميات %1$d. احمِ قواربك لتنال النجمة الثالثة.</string>
+    <plurals name="win_taken">
+        <item quantity="zero">أُعيد %1$d قارب منافس إلى القرية</item>
+        <item quantity="one">أُعيد قارب منافس واحد إلى القرية</item>
+        <item quantity="two">أُعيد قاربان منافسان إلى القرية</item>
+        <item quantity="few">أُعيدت %1$d قوارب منافسة إلى القرية</item>
+        <item quantity="many">أُعيد %1$d قاربًا منافسًا إلى القرية</item>
+        <item quantity="other">أُعيد %1$d قارب منافس إلى القرية</item>
+    </plurals>
+    <string name="win_continue">متابعة</string>
+    <string name="win_new_race">سباق جديد</string>
+    <string name="win_duo">أحسنت يا لاعب %1$d!</string>
+    <string name="win_chest_open">فُتح صندوق مرحلة «%1$s»: نقش جديد لهيكل القارب!</string>
+    <string name="win_unlock">في التحدي التالي: %1$s</string>
+
+    <!-- Course libre -->
+    <string name="setup_duo_text">لاعبان على الهاتف نفسه: لكلٍّ فريقه، وتبادلا الهاتف في كل دور.</string>
+    <string name="setup_opponents">على النهر</string>
+    <string name="setup_length">طول السباق</string>
+    <string name="setup_short">سباق قصير: قاربان لكل فريق</string>
+    <string name="setup_long">سباق طويل: 4 قوارب لكل فريق</string>
+    <string name="setup_rules">كل القواعد معمول بها: الخروج بستة، والأسر، والأرصفة العائمة، والرمية الإضافية.</string>
+    <string name="setup_play">انطلق!</string>
+    <string name="setup_resume">متابعة السباق الجاري</string>
+    <string name="setup_score">السباقات الحرة: فزت بـ %1$d من %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">المس النرد ثم القارب الذي سيتقدّم. دُر حول النهر، واصعد فرعك الخاص، واصل إلى المرسى بالرقم بالضبط.</string>
+    <string name="how_2">تأتي القواعد واحدة تلو الأخرى: الخروج بستة، والأسر، والأرصفة العائمة، ثم الرمية الإضافية.</string>
+    <string name="how_3">التلميح لا يلعب بدلًا منك: يقول لك أي حركة تلعب ولماذا.</string>
+    <string name="how_4">لكل سباق رقمه: الرقم نفسه يعطي الرميات نفسها تمامًا. سجل النرد يعرضها كلها.</string>
+    <string name="settings_fair">هنا لا إعلانات ولا مشتريات ولا أرواح ولا انتظار ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">مسح تقدّمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">الدفتر</string>
+    <string name="album_progress">%1$d / %2$d تحدٍّ</string>
+    <string name="album_locked">يُفتح في التحدي %1$d</string>
+    <string name="album_stamp_done">ختم مكتسب</string>
+    <string name="album_stamp_todo">ختم بانتظارك</string>
+    <string name="album_hulls">نقوش الهياكل</string>
+    <string name="album_hulls_text">كل صندوق يفتح نقشًا جديدًا لقواربك. المس النقش الذي تريده.</string>
+    <string name="album_hull">النقش رقم %1$d</string>
+    <string name="album_hull_locked">النقش رقم %1$d، ما زال مغلقًا</string>
+    <string name="album_dice">النرد منذ البداية</string>
+    <string name="album_dice_text">يظهر كل وجه تقريبًا مرة من كل ست رميات: تحقّق بنفسك.</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">%1$d تحدٍّ فزت به بعد السباق الكبير</item>
+        <item quantity="one">تحدٍّ واحد فزت به بعد السباق الكبير</item>
+        <item quantity="two">تحدّيان فزت بهما بعد السباق الكبير</item>
+        <item quantity="few">%1$d تحديات فزت بها بعد السباق الكبير</item>
+        <item quantity="many">%1$d تحديًا فزت به بعد السباق الكبير</item>
+        <item quantity="other">%1$d تحدٍّ فزت به بعد السباق الكبير</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

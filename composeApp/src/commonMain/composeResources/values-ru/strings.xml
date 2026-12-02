@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить испытание %1$d</string>
+    <string name="home_daily_locked">Гонка дня — после испытаний: %1$d</string>
+    <string name="home_daily_done">Гонка дня выиграна</string>
+    <string name="upcoming">Скоро: %1$s (испытание %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d испытание</item>
+        <item quantity="few">Сундук через %1$d испытания</item>
+        <item quantity="many">Сундук через %1$d испытаний</item>
+        <item quantity="other">Сундук через %1$d испытания</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">Малый рукав</string>
+    <string name="stage_1">Пристань</string>
+    <string name="stage_2">Пороги</string>
+    <string name="stage_3">Рыночные мостки</string>
+    <string name="stage_4">Праздник воды</string>
+    <string name="stage_5">Большая регата</string>
+
+    <!-- Barre de course -->
+    <string name="game_challenge">Испытание %1$d</string>
+    <string name="game_daily">Гонка дня</string>
+    <string name="game_free">Свободная гонка</string>
+    <string name="game_duo">Вдвоём</string>
+    <string name="game_hard">Каверзное испытание</string>
+    <string name="game_beyond">После регаты</string>
+    <string name="game_pause">Пауза</string>
+    <plurals name="game_pirogues">
+        <item quantity="one">%1$d пирога на команду</item>
+        <item quantity="few">%1$d пироги на команду</item>
+        <item quantity="many">%1$d пирог на команду</item>
+        <item quantity="other">%1$d пироги на команду</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_journal">Журнал кубика</string>
+    <string name="tool_restart">Заново</string>
+
+    <!-- Camps, joueurs, plateau -->
+    <string name="camp_etoile">Звезда</string>
+    <string name="camp_lune">Луна</string>
+    <string name="camp_poisson">Рыба</string>
+    <string name="camp_losange">Ромб</string>
+    <string name="player_name">Игрок %1$d</string>
+    <string name="you">Ты</string>
+    <string name="seat_label">%1$s, команда «%2$s»: в деревне %3$d, у цели %4$d</string>
+    <string name="seat_turn">сейчас ходит</string>
+    <string name="die_label">Кубик</string>
+    <string name="die_roll">Бросить кубик</string>
+    <string name="die_face">На кубике %1$d</string>
+    <string name="pirogue_label">Пирога %1$d, команда «%2$s»</string>
+    <string name="where_home">в деревне</string>
+    <string name="where_loop">клетка %1$d</string>
+    <string name="where_channel">на финишной прямой, до цели: %1$d</string>
+    <string name="where_finish">у цели</string>
+    <string name="move_to">ход до: %1$s</string>
+    <string name="bubble_again">Ещё раз!</string>
+    <string name="bubble_no_move">Хода нет</string>
+    <string name="bubble_third_six">Три шестёрки: ход переходит</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_yaya">Яя</string>
+    <string name="opponent_fatou">Фату</string>
+    <string name="opponent_sekou">Дядя Секу</string>
+    <string name="opponent_adjoa">Мама Аджоа</string>
+    <string name="opponent_yaya_text">Маленький гребец: гребёт куда придётся.</string>
+    <string name="opponent_fatou_text">Вечно спешит: толкает вперёд головную пирогу и забывает про остальные.</string>
+    <string name="opponent_sekou_text">Осторожный: сбивает, когда может, и ничего не оставляет под ударом.</string>
+    <string name="opponent_adjoa_text">Старейшина реки: взвешивает каждый ход, как подсказка.</string>
+
+    <!-- Règles -->
+    <string name="rule_sortie">Выход на шестёрке</string>
+    <string name="rule_prise">Сбивание</string>
+    <string name="rule_pontons">Мостки</string>
+    <string name="rule_relance">Ещё бросок</string>
+    <string name="rule_sortie_text">Пирога покидает деревню только на шестёрке.</string>
+    <string name="rule_prise_text">Встань ровно на пирогу соперника — и она вернётся в свою деревню.</string>
+    <string name="rule_pontons_text">На мостках и стартовых клетках тебя никто не собьёт.</string>
+    <string name="rule_relance_text">Шестёрка даёт ещё бросок; на третьей шестёрке подряд ход переходит.</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_roll">Коснись кубика: пирога пройдёт столько клеток. С тройкой она дойдёт до цели!</string>
+    <string name="lesson_choose">Две пироги: выбери, какая плывёт. Доведи ту, что почти у цели.</string>
+    <string name="lesson_exact">Чтобы дойти до цели, нужно точное число. Перебор? Двигай другую пирогу.</string>
+    <string name="lesson_launch">Новое: чтобы спустить пирогу на воду, нужна шестёрка. Бросай, потом выводи.</string>
+    <string name="lesson_capture">Новое: встань ровно на пирогу соперника, и она вернётся в свою деревню.</string>
+    <string name="lesson_shelter">Новое: на мостках тебя никто не собьёт. Прячься там.</string>
+    <string name="lesson_again">Новое: шестёрка даёт ещё бросок. Выведи пирогу и бросай снова!</string>
+    <string name="refused_already_rolled">Кубик уже брошен: коснись пироги, чтобы плыть.</string>
+    <string name="refused_roll_first">Сначала брось кубик.</string>
+    <string name="refused_needs_six">Чтобы выйти из деревни, нужна шестёрка.</string>
+    <string name="refused_overshoot">Перебор: до цели нужно точное число.</string>
+    <string name="refused_arrived">Эта пирога уже у цели.</string>
+    <string name="refused_no_such">Это не твоя пирога.</string>
+    <string name="refused_not_your_turn">Подожди своего хода.</string>
+    <string name="refused_game_over">Гонка окончена.</string>
+    <string name="status_roll">Твой ход: коснись кубика.</string>
+    <string name="status_roll_player">%1$s: коснись кубика.</string>
+    <string name="status_choose">Выпало %1$d: коснись пироги, которая поплывёт.</string>
+    <string name="status_thinking">%1$s думает…</string>
+    <string name="hint_roll">Коснись кубика, чтобы бросить его.</string>
+    <string name="hint_only">Возможен только один ход: он сделается сам.</string>
+    <string name="hint_arrive">Доведи светящуюся пирогу до цели: на одну меньше.</string>
+    <string name="hint_capture">Светящаяся пирога встаёт ровно на соперника и отправляет его в деревню.</string>
+    <string name="hint_escape">Светящаяся пирога под ударом соперника: уведи её подальше.</string>
+    <string name="hint_shelter">Светящейся пироге грозит опасность: спрячь её на мостках.</string>
+    <string name="hint_channel">Заведи светящуюся пирогу на финишную прямую: там её уже никто не собьёт.</string>
+    <string name="hint_launch">Шестёрка: выведи пирогу, потом будет больше выбора.</string>
+    <string name="hint_safe">Двигай светящуюся пирогу: при любом другом ходе она останется под ударом.</string>
+    <string name="hint_advance">Спешить некуда: двигай светящуюся пирогу, ей это нужнее всех.</string>
+
+    <!-- Fenêtres -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Гонка сохранена: ты найдёшь её такой же, как оставил.</string>
+    <string name="pause_rules">Правила в игре</string>
+    <string name="pause_base_rule">Брось кубик и продвинь пирогу на столько же клеток. Побеждает команда, которая первой приведёт все пироги к пристани.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать гонку заново</string>
+    <string name="pause_home">Главная</string>
+    <string name="seed_line">Гонка № %1$s · отпечаток %2$s</string>
+    <string name="journal_title">Журнал кубика</string>
+    <string name="journal_text">Кубик зависит только от номера гонки: та же гонка даёт те же броски, как бы ты ни играл.</string>
+    <string name="journal_empty">Бросков пока нет.</string>
+    <string name="journal_rolls">Броски этой гонки</string>
+    <string name="journal_counts">Сколько раз выпала каждая грань</string>
+    <string name="journal_count">%1$d: ×%2$d</string>
+    <string name="journal_close">Закрыть</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Эту гонку выигрывает %1$s</string>
+    <string name="lost_replay">Сыграть ту же гонку</string>
+    <string name="tip_shelter">Запомни: пирогу под угрозой прячут на мостках.</string>
+    <string name="tip_capture">Запомни: одинокую пирогу, которая не дальше шести клеток впереди соперника, могут сбить.</string>
+    <string name="tip_exact">Запомни: на финишной прямой нужно точное число. А пока двигай другую пирогу.</string>
+    <string name="tip_launch">Запомни: шестёрка ещё и выводит пирогу; чем больше пирог на воде, тем больше выбор.</string>
+    <string name="tip_pace">Запомни: каждый бросок важен, двигай ту пирогу, которой это нужнее.</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">Отличная гонка!</string>
+    <string name="win_title_1">Вот это гребля!</string>
+    <string name="win_title_2">Первым к пристани!</string>
+    <string name="win_title_3">Река твоя!</string>
+    <string name="win_title_4">Непобедимо!</string>
+    <string name="win_title_5">Как по маслу!</string>
+    <string name="win_title_6">Чисто сработано!</string>
+    <string name="win_title_7">Чемпион реки!</string>
+    <string name="win_praise_3">Без подсказок и без сбитых пирог, бросков: %1$d. Высший класс.</string>
+    <string name="win_praise_hints">Победа, бросков: %1$d. В следующий раз попробуй без подсказок.</string>
+    <string name="win_praise_lost">Победа, бросков: %1$d. Береги пироги, чтобы получить 3-ю звезду.</string>
+    <plurals name="win_taken">
+        <item quantity="one">%1$d пирога соперников отправлена в деревню</item>
+        <item quantity="few">%1$d пироги соперников отправлены в деревню</item>
+        <item quantity="many">%1$d пирог соперников отправлено в деревню</item>
+        <item quantity="other">%1$d пироги соперников отправлено в деревню</item>
+    </plurals>
+    <string name="win_continue">Дальше</string>
+    <string name="win_new_race">Новая гонка</string>
+    <string name="win_duo">Браво, игрок %1$d!</string>
+    <string name="win_chest_open">Сундук этапа «%1$s» открыт: новый узор для лодок!</string>
+    <string name="win_unlock">В следующем испытании: %1$s</string>
+
+    <!-- Course libre -->
+    <string name="setup_duo_text">Двое на одном телефоне: у каждого своя команда, передавайте телефон каждый ход.</string>
+    <string name="setup_opponents">На реке</string>
+    <string name="setup_length">Длина гонки</string>
+    <string name="setup_short">Короткая гонка: 2 пироги на команду</string>
+    <string name="setup_long">Большая гонка: 4 пироги на команду</string>
+    <string name="setup_rules">В игре все правила: выход на шестёрке, сбивание, мостки и ещё бросок.</string>
+    <string name="setup_play">На старт!</string>
+    <string name="setup_resume">Продолжить начатую гонку</string>
+    <string name="setup_score">Свободные гонки: выиграно %1$d из %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Коснись кубика, потом пироги, которая поплывёт. Обогни реку, поднимись по своему рукаву и дойди до пристани точным числом.</string>
+    <string name="how_2">Правила появляются по одному: выход на шестёрке, сбивание, мостки, а потом ещё бросок.</string>
+    <string name="how_3">Подсказка не играет за тебя: она говорит, какой ход сделать и почему.</string>
+    <string name="how_4">У каждой гонки свой номер: тот же номер даёт точно те же броски. Журнал кубика показывает их все.</string>
+    <string name="settings_fair">Здесь нет рекламы, покупок, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Коснись ещё раз, чтобы всё стереть</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Блокнот</string>
+    <string name="album_progress">%1$d / %2$d испытаний</string>
+    <string name="album_locked">Откроется на испытании %1$d</string>
+    <string name="album_stamp_done">Штамп получен</string>
+    <string name="album_stamp_todo">Штамп ещё впереди</string>
+    <string name="album_hulls">Узоры лодок</string>
+    <string name="album_hulls_text">Каждый сундук открывает новый узор для твоих пирог. Коснись того, что нравится.</string>
+    <string name="album_hull">Узор № %1$d</string>
+    <string name="album_hull_locked">Узор № %1$d, ещё закрыт</string>
+    <string name="album_dice">Кубик за всё время</string>
+    <string name="album_dice_text">Каждая грань выпадает примерно один раз из шести: проверь сам.</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">%1$d испытание выиграно после регаты</item>
+        <item quantity="few">%1$d испытания выиграно после регаты</item>
+        <item quantity="many">%1$d испытаний выиграно после регаты</item>
+        <item quantity="other">%1$d испытания выиграно после регаты</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

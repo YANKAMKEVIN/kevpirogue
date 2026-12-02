@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">चुनौती %1$d फिर से शुरू करो</string>
+    <string name="home_daily_locked">आज की दौड़ %1$d चुनौतियों के बाद</string>
+    <string name="home_daily_done">आज की दौड़ जीत ली</string>
+    <string name="upcoming">जल्द आ रहा है: %1$s (चुनौती %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d सितारा</item>
+        <item quantity="other">%1$d सितारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d चुनौती बाद संदूक</item>
+        <item quantity="other">%1$d चुनौतियों बाद संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">छोटी धारा</string>
+    <string name="stage_1">घाट</string>
+    <string name="stage_2">तेज़ बहाव</string>
+    <string name="stage_3">बाज़ार के तैरते घाट</string>
+    <string name="stage_4">जल-उत्सव</string>
+    <string name="stage_5">बड़ी नौका-दौड़</string>
+
+    <!-- Barre de course -->
+    <string name="game_challenge">चुनौती %1$d</string>
+    <string name="game_daily">आज की दौड़</string>
+    <string name="game_free">खुली दौड़</string>
+    <string name="game_duo">दो खिलाड़ी</string>
+    <string name="game_hard">कठिन चुनौती</string>
+    <string name="game_beyond">नौका-दौड़ से आगे</string>
+    <string name="game_pause">विराम</string>
+    <plurals name="game_pirogues">
+        <item quantity="one">हर दल की %1$d डोंगी</item>
+        <item quantity="other">हर दल की %1$d डोंगियाँ</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_journal">पासे का रोज़नामचा</string>
+    <string name="tool_restart">शुरू से</string>
+
+    <!-- Camps, joueurs, plateau -->
+    <string name="camp_etoile">तारा</string>
+    <string name="camp_lune">चाँद</string>
+    <string name="camp_poisson">मछली</string>
+    <string name="camp_losange">हीरा</string>
+    <string name="player_name">खिलाड़ी %1$d</string>
+    <string name="you">तुम</string>
+    <string name="seat_label">%1$s, %2$s दल: गाँव में %3$d, पहुँचीं %4$d</string>
+    <string name="seat_turn">अभी बारी</string>
+    <string name="die_label">पासा</string>
+    <string name="die_roll">पासा फेंको</string>
+    <string name="die_face">पासे पर %1$d है</string>
+    <string name="pirogue_label">%2$s दल की डोंगी %1$d</string>
+    <string name="where_home">गाँव में</string>
+    <string name="where_loop">खाना %1$d</string>
+    <string name="where_channel">वापसी की धारा में, मंज़िल से %1$d दूर</string>
+    <string name="where_finish">पहुँच गई</string>
+    <string name="move_to">यहाँ तक बढ़ो: %1$s</string>
+    <string name="bubble_again">फिर से!</string>
+    <string name="bubble_no_move">कोई चाल नहीं</string>
+    <string name="bubble_third_six">तीन बार 6: बारी गई</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_yaya">यया</string>
+    <string name="opponent_fatou">फ़ातू</string>
+    <string name="opponent_sekou">सेकू चाचा</string>
+    <string name="opponent_adjoa">अद्जोआ अम्मा</string>
+    <string name="opponent_yaya_text">नन्हा खेवैया: जैसे-तैसे चप्पू चलाता है।</string>
+    <string name="opponent_fatou_text">हमेशा जल्दी में: अपनी आगे वाली डोंगी को धकेलती है और बाक़ी भूल जाती है।</string>
+    <string name="opponent_sekou_text">सावधान: मौक़ा मिलते ही पकड़ता है और कुछ भी पहुँच में नहीं छोड़ता।</string>
+    <string name="opponent_adjoa_text">नदी की सबसे बुज़ुर्ग: हर चाल तौलती है, बिल्कुल संकेत की तरह।</string>
+
+    <!-- Règles -->
+    <string name="rule_sortie">6 पर निकलना</string>
+    <string name="rule_prise">पकड़ना</string>
+    <string name="rule_pontons">तैरते घाट</string>
+    <string name="rule_relance">दोबारा फेंकना</string>
+    <string name="rule_sortie_text">डोंगी अपने गाँव से सिर्फ़ 6 आने पर निकलती है।</string>
+    <string name="rule_prise_text">ठीक विरोधी की डोंगी पर पहुँचो, तो वह अपने गाँव लौट जाती है।</string>
+    <string name="rule_pontons_text">तैरते घाट या शुरुआती खाने पर तुम्हें कोई नहीं पकड़ सकता।</string>
+    <string name="rule_relance_text">6 आने पर फिर से फेंको; लगातार तीसरे 6 पर बारी चली जाती है।</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_roll">पासा छुओ: तुम्हारी डोंगी उतने खाने आगे बढ़ेगी। 3 आया तो वह पहुँच जाएगी!</string>
+    <string name="lesson_choose">दो डोंगियाँ: चुनो कौन-सी बढ़े। जो लगभग पहुँच चुकी है, उसे पहुँचाओ।</string>
+    <string name="lesson_exact">पहुँचने के लिए ठीक उतना ही अंक चाहिए। ज़्यादा आया? दूसरी डोंगी बढ़ाओ।</string>
+    <string name="lesson_launch">नया: डोंगी को पानी में उतारने के लिए 6 चाहिए। फेंको, फिर उसे निकालो।</string>
+    <string name="lesson_capture">नया: ठीक विरोधी की डोंगी पर पहुँचो और उसे उसके गाँव लौटा दो।</string>
+    <string name="lesson_shelter">नया: तैरते घाट पर तुम्हें कोई नहीं पकड़ सकता। वहाँ छिप जाओ।</string>
+    <string name="lesson_again">नया: 6 आने पर फिर से फेंको। एक डोंगी निकालो, फिर दोबारा फेंको!</string>
+    <string name="refused_already_rolled">पासा फेंका जा चुका है: बढ़ने के लिए कोई डोंगी छुओ।</string>
+    <string name="refused_roll_first">पहले पासा फेंको।</string>
+    <string name="refused_needs_six">गाँव से निकलने के लिए 6 चाहिए।</string>
+    <string name="refused_overshoot">ज़्यादा है: पहुँचने के लिए ठीक अंक चाहिए।</string>
+    <string name="refused_arrived">यह डोंगी पहले ही पहुँच चुकी है।</string>
+    <string name="refused_no_such">यह डोंगी तुम्हारी नहीं है।</string>
+    <string name="refused_not_your_turn">अपनी बारी का इंतज़ार करो।</string>
+    <string name="refused_game_over">दौड़ ख़त्म हो गई।</string>
+    <string name="status_roll">तुम्हारी बारी: पासा छुओ।</string>
+    <string name="status_roll_player">%1$s: पासा छुओ।</string>
+    <string name="status_choose">तुम्हारा %1$d आया: जो डोंगी बढ़ेगी उसे छुओ।</string>
+    <string name="status_thinking">%1$s की बारी: सोच-विचार…</string>
+    <string name="hint_roll">पासा फेंकने के लिए उसे छुओ।</string>
+    <string name="hint_only">बस एक ही चाल मुमकिन है: वह अपने-आप चलेगी।</string>
+    <string name="hint_arrive">चमकती डोंगी को पहुँचाओ: एक कम लानी बचेगी।</string>
+    <string name="hint_capture">चमकती डोंगी ठीक विरोधी पर पहुँचती है और उसे गाँव लौटा देती है।</string>
+    <string name="hint_escape">चमकती डोंगी विरोधी की पहुँच में है: उसे दूर ले जाओ।</string>
+    <string name="hint_shelter">चमकती डोंगी ख़तरे में है: उसे तैरते घाट पर बचा लो।</string>
+    <string name="hint_channel">चमकती डोंगी को वापसी की धारा में ले जाओ: वहाँ उसे कोई नहीं पकड़ सकता।</string>
+    <string name="hint_launch">6 आया: एक डोंगी निकालो, आगे ज़्यादा विकल्प मिलेंगे।</string>
+    <string name="hint_safe">चमकती डोंगी बढ़ाओ: कोई और चाल उसे विरोधी की पहुँच में छोड़ देगी।</string>
+    <string name="hint_advance">कोई जल्दी नहीं: चमकती डोंगी बढ़ाओ, उसे इसकी सबसे ज़्यादा ज़रूरत है।</string>
+
+    <!-- Fenêtres -->
+    <string name="pause_title">विराम</string>
+    <string name="pause_saved">दौड़ सहेजी गई है: लौटोगे तो सब वैसा ही मिलेगा।</string>
+    <string name="pause_rules">लागू नियम</string>
+    <string name="pause_base_rule">पासा फेंको और एक डोंगी उतने खाने आगे बढ़ाओ। जो दल सबसे पहले अपनी सारी डोंगियाँ घाट तक लाए, वह जीतता है।</string>
+    <string name="pause_resume">जारी रखो</string>
+    <string name="pause_restart">दौड़ फिर से शुरू करो</string>
+    <string name="pause_home">होम</string>
+    <string name="seed_line">दौड़ नं. %1$s · छाप %2$s</string>
+    <string name="journal_title">पासे का रोज़नामचा</string>
+    <string name="journal_text">पासा सिर्फ़ दौड़ के नंबर पर निर्भर है: वही दौड़ वही पासे देती है, तुम चाहे जैसे खेलो।</string>
+    <string name="journal_empty">अभी तक कोई फेंक नहीं।</string>
+    <string name="journal_rolls">इस दौड़ की फेंकें</string>
+    <string name="journal_counts">हर अंक कितनी बार आया</string>
+    <string name="journal_count">%1$d: %2$d बार</string>
+    <string name="journal_close">बंद करो</string>
+
+    <!-- Échec -->
+    <string name="lost_title">%1$s ने यह दौड़ जीत ली</string>
+    <string name="lost_replay">वही दौड़ फिर खेलो</string>
+    <string name="tip_shelter">याद रखो: ख़तरे में पड़ी डोंगी तैरते घाट पर बचती है।</string>
+    <string name="tip_capture">याद रखो: अकेली डोंगी, अगर विरोधी से छह या कम खाने आगे हो, पकड़ी जा सकती है।</string>
+    <string name="tip_exact">याद रखो: वापसी की धारा में ठीक अंक चाहिए। तब तक दूसरी डोंगी बढ़ाओ।</string>
+    <string name="tip_launch">याद रखो: 6 से डोंगी भी निकलती है; पानी में जितनी ज़्यादा, उतने ज़्यादा विकल्प।</string>
+    <string name="tip_pace">याद रखो: हर फेंक मायने रखती है, उस डोंगी को बढ़ाओ जिसे सबसे ज़्यादा ज़रूरत है।</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">क्या दौड़ थी!</string>
+    <string name="win_title_1">क्या चप्पू चलाया!</string>
+    <string name="win_title_2">घाट पर सबसे पहले!</string>
+    <string name="win_title_3">नदी तुम्हारी है!</string>
+    <string name="win_title_4">अजेय!</string>
+    <string name="win_title_5">सरपट निकल गए!</string>
+    <string name="win_title_6">ख़ूब खेया!</string>
+    <string name="win_title_7">नदी के चैंपियन!</string>
+    <string name="win_praise_3">बिना संकेत, बिना कोई डोंगी पकड़वाए, %1$d फेंकों में: कमाल।</string>
+    <string name="win_praise_hints">%1$d फेंकों में जीत। अगली बार बिना संकेत आज़माओ।</string>
+    <string name="win_praise_lost">%1$d फेंकों में जीत। तीसरे सितारे के लिए अपनी डोंगियाँ सुरक्षित रखो।</string>
+    <plurals name="win_taken">
+        <item quantity="one">विरोधी की %1$d डोंगी गाँव लौटाई</item>
+        <item quantity="other">विरोधियों की %1$d डोंगियाँ गाँव लौटाईं</item>
+    </plurals>
+    <string name="win_continue">आगे बढ़ो</string>
+    <string name="win_new_race">नई दौड़</string>
+    <string name="win_duo">शाबाश, खिलाड़ी %1$d!</string>
+    <string name="win_chest_open">“%1$s” पड़ाव का संदूक खुला: डोंगी का नया डिज़ाइन!</string>
+    <string name="win_unlock">अगली चुनौती में: %1$s</string>
+
+    <!-- Course libre -->
+    <string name="setup_duo_text">एक ही फ़ोन पर दो खिलाड़ी: सबका अपना दल, हर बारी पर फ़ोन आगे बढ़ाओ।</string>
+    <string name="setup_opponents">नदी पर</string>
+    <string name="setup_length">दौड़ की लंबाई</string>
+    <string name="setup_short">छोटी दौड़: हर दल की 2 डोंगियाँ</string>
+    <string name="setup_long">लंबी दौड़: हर दल की 4 डोंगियाँ</string>
+    <string name="setup_rules">सारे नियम लागू हैं: 6 पर निकलना, पकड़ना, तैरते घाट और दोबारा फेंकना।</string>
+    <string name="setup_play">चलो, चप्पू उठाओ!</string>
+    <string name="setup_resume">चल रही दौड़ जारी रखो</string>
+    <string name="setup_score">खुली दौड़ें: %2$d में से %1$d जीतीं</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">आवाज़ें</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">पासा छुओ, फिर वह डोंगी जो बढ़ेगी। नदी का चक्कर लगाओ, अपनी धारा में ऊपर चढ़ो और ठीक अंक से घाट तक पहुँचो।</string>
+    <string name="how_2">नियम एक-एक करके आते हैं: 6 पर निकलना, पकड़ना, तैरते घाट, फिर दोबारा फेंकना।</string>
+    <string name="how_3">संकेत तुम्हारी जगह नहीं खेलता: वह बताता है कौन-सी चाल चलो और क्यों।</string>
+    <string name="how_4">हर दौड़ का अपना नंबर है: वही नंबर ठीक वही पासे देता है। पासे का रोज़नामचा सब दिखाता है।</string>
+    <string name="settings_fair">यहाँ न विज्ञापन, न ख़रीदारी, न लाइफ़, न इंतज़ार, न अकाउंट। सब कुछ बिना इंटरनेट के चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाओ</string>
+    <string name="settings_reset_confirm">सब मिटाने के लिए फिर से छुओ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">कॉपी</string>
+    <string name="album_progress">%1$d / %2$d चुनौतियाँ</string>
+    <string name="album_locked">चुनौती %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">मुहर मिल गई</string>
+    <string name="album_stamp_todo">मुहर जीतनी है</string>
+    <string name="album_hulls">डोंगी के डिज़ाइन</string>
+    <string name="album_hulls_text">हर संदूक तुम्हारी डोंगियों के लिए नया डिज़ाइन खोलता है। जो पसंद हो उसे छुओ।</string>
+    <string name="album_hull">डिज़ाइन नं. %1$d</string>
+    <string name="album_hull_locked">डिज़ाइन नं. %1$d, अभी बंद</string>
+    <string name="album_dice">शुरू से अब तक पासा</string>
+    <string name="album_dice_text">हर अंक लगभग छह में एक बार आता है: ख़ुद जाँच लो।</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबी लड़ी: %1$d दिन</item>
+        <item quantity="other">सबसे लंबी लड़ी: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">नौका-दौड़ से आगे %1$d चुनौती जीती</item>
+        <item quantity="other">नौका-दौड़ से आगे %1$d चुनौतियाँ जीतीं</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">واپس</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">چیلنج %1$d دوبارہ شروع کرو</string>
+    <string name="home_daily_locked">آج کی دوڑ %1$d چیلنجوں کے بعد</string>
+    <string name="home_daily_done">آج کی دوڑ جیت لی</string>
+    <string name="upcoming">جلد آ رہا ہے: %1$s (چیلنج %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d چیلنج بعد صندوق</item>
+        <item quantity="other">%1$d چیلنجوں بعد صندوق</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">لگاتار %1$d دن</item>
+        <item quantity="other">لگاتار %1$d دن</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">چھوٹی شاخ</string>
+    <string name="stage_1">گھاٹ</string>
+    <string name="stage_2">تیز دھارے</string>
+    <string name="stage_3">بازار کے تیرتے گھاٹ</string>
+    <string name="stage_4">پانی کا میلہ</string>
+    <string name="stage_5">بڑی کشتی دوڑ</string>
+
+    <!-- Barre de course -->
+    <string name="game_challenge">چیلنج %1$d</string>
+    <string name="game_daily">آج کی دوڑ</string>
+    <string name="game_free">کھلی دوڑ</string>
+    <string name="game_duo">دو کھلاڑی</string>
+    <string name="game_hard">مشکل چیلنج</string>
+    <string name="game_beyond">کشتی دوڑ سے آگے</string>
+    <string name="game_pause">وقفہ</string>
+    <plurals name="game_pirogues">
+        <item quantity="one">ہر ٹولی کی %1$d کشتی</item>
+        <item quantity="other">ہر ٹولی کی %1$d کشتیاں</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_hint">اشارہ</string>
+    <string name="tool_journal">پانسے کا روزنامچہ</string>
+    <string name="tool_restart">شروع سے</string>
+
+    <!-- Camps, joueurs, plateau -->
+    <string name="camp_etoile">ستارہ</string>
+    <string name="camp_lune">چاند</string>
+    <string name="camp_poisson">مچھلی</string>
+    <string name="camp_losange">ہیرا</string>
+    <string name="player_name">کھلاڑی %1$d</string>
+    <string name="you">تم</string>
+    <string name="seat_label">%1$s، %2$s ٹولی: گاؤں میں %3$d، پہنچیں %4$d</string>
+    <string name="seat_turn">ابھی باری</string>
+    <string name="die_label">پانسا</string>
+    <string name="die_roll">پانسا پھینکو</string>
+    <string name="die_face">پانسے پر %1$d ہے</string>
+    <string name="pirogue_label">%2$s ٹولی کی کشتی %1$d</string>
+    <string name="where_home">گاؤں میں</string>
+    <string name="where_loop">خانہ %1$d</string>
+    <string name="where_channel">واپسی کی دھار میں، منزل سے %1$d دور</string>
+    <string name="where_finish">پہنچ گئی</string>
+    <string name="move_to">یہاں تک بڑھو: %1$s</string>
+    <string name="bubble_again">پھر سے!</string>
+    <string name="bubble_no_move">کوئی چال نہیں</string>
+    <string name="bubble_third_six">تین بار 6: باری گئی</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_yaya">یایا</string>
+    <string name="opponent_fatou">فاتو</string>
+    <string name="opponent_sekou">سیکو چچا</string>
+    <string name="opponent_adjoa">اماں ادجوا</string>
+    <string name="opponent_yaya_text">ننھا کھویا: جیسے تیسے چپو چلاتا ہے۔</string>
+    <string name="opponent_fatou_text">ہمیشہ جلدی میں: اپنی آگے والی کشتی کو دھکیلتی ہے اور باقی بھول جاتی ہے۔</string>
+    <string name="opponent_sekou_text">محتاط: موقع ملتے ہی پکڑتا ہے اور کچھ بھی پہنچ میں نہیں چھوڑتا۔</string>
+    <string name="opponent_adjoa_text">دریا کی سب سے بزرگ: ہر چال تولتی ہے، بالکل اشارے کی طرح۔</string>
+
+    <!-- Règles -->
+    <string name="rule_sortie">6 پر نکلنا</string>
+    <string name="rule_prise">پکڑنا</string>
+    <string name="rule_pontons">تیرتے گھاٹ</string>
+    <string name="rule_relance">دوبارہ پھینکنا</string>
+    <string name="rule_sortie_text">کشتی اپنے گاؤں سے صرف 6 آنے پر نکلتی ہے۔</string>
+    <string name="rule_prise_text">ٹھیک مخالف کی کشتی پر پہنچو تو وہ اپنے گاؤں لوٹ جاتی ہے۔</string>
+    <string name="rule_pontons_text">تیرتے گھاٹ یا شروع کے خانے پر تمہیں کوئی نہیں پکڑ سکتا۔</string>
+    <string name="rule_relance_text">6 آنے پر پھر سے پھینکو؛ لگاتار تیسرے 6 پر باری چلی جاتی ہے۔</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_roll">پانسا چھوؤ: تمہاری کشتی اتنے خانے آگے بڑھے گی۔ 3 آیا تو وہ پہنچ جائے گی!</string>
+    <string name="lesson_choose">دو کشتیاں: چنو کون سی بڑھے۔ جو تقریباً پہنچ چکی ہے، اسے پہنچاؤ۔</string>
+    <string name="lesson_exact">پہنچنے کے لیے ٹھیک اتنا ہی عدد چاہیے۔ زیادہ آیا؟ دوسری کشتی بڑھاؤ۔</string>
+    <string name="lesson_launch">نیا: کشتی کو پانی میں اتارنے کے لیے 6 چاہیے۔ پھینکو، پھر اسے نکالو۔</string>
+    <string name="lesson_capture">نیا: ٹھیک مخالف کی کشتی پر پہنچو اور اسے اس کے گاؤں لوٹا دو۔</string>
+    <string name="lesson_shelter">نیا: تیرتے گھاٹ پر تمہیں کوئی نہیں پکڑ سکتا۔ وہاں پناہ لو۔</string>
+    <string name="lesson_again">نیا: 6 آنے پر پھر سے پھینکو۔ ایک کشتی نکالو، پھر دوبارہ پھینکو!</string>
+    <string name="refused_already_rolled">پانسا پھینکا جا چکا ہے: بڑھنے کے لیے کوئی کشتی چھوؤ۔</string>
+    <string name="refused_roll_first">پہلے پانسا پھینکو۔</string>
+    <string name="refused_needs_six">گاؤں سے نکلنے کے لیے 6 چاہیے۔</string>
+    <string name="refused_overshoot">زیادہ ہے: پہنچنے کے لیے ٹھیک عدد چاہیے۔</string>
+    <string name="refused_arrived">یہ کشتی پہلے ہی پہنچ چکی ہے۔</string>
+    <string name="refused_no_such">یہ کشتی تمہاری نہیں ہے۔</string>
+    <string name="refused_not_your_turn">اپنی باری کا انتظار کرو۔</string>
+    <string name="refused_game_over">دوڑ ختم ہو گئی۔</string>
+    <string name="status_roll">تمہاری باری: پانسا چھوؤ۔</string>
+    <string name="status_roll_player">%1$s: پانسا چھوؤ۔</string>
+    <string name="status_choose">تمہارا %1$d آیا: جو کشتی بڑھے گی اسے چھوؤ۔</string>
+    <string name="status_thinking">%1$s کی باری: سوچ بچار…</string>
+    <string name="hint_roll">پانسا پھینکنے کے لیے اسے چھوؤ۔</string>
+    <string name="hint_only">بس ایک ہی چال ممکن ہے: وہ خود چلے گی۔</string>
+    <string name="hint_arrive">چمکتی کشتی کو پہنچاؤ: لانے کو ایک کم بچے گی۔</string>
+    <string name="hint_capture">چمکتی کشتی ٹھیک مخالف پر پہنچتی ہے اور اسے گاؤں لوٹا دیتی ہے۔</string>
+    <string name="hint_escape">چمکتی کشتی مخالف کی پہنچ میں ہے: اسے دور لے جاؤ۔</string>
+    <string name="hint_shelter">چمکتی کشتی خطرے میں ہے: اسے تیرتے گھاٹ پر بچا لو۔</string>
+    <string name="hint_channel">چمکتی کشتی کو واپسی کی دھار میں لے جاؤ: وہاں اسے کوئی نہیں پکڑ سکتا۔</string>
+    <string name="hint_launch">6 آیا: ایک کشتی نکالو، آگے زیادہ راستے ملیں گے۔</string>
+    <string name="hint_safe">چمکتی کشتی بڑھاؤ: کوئی اور چال اسے مخالف کی پہنچ میں چھوڑ دے گی۔</string>
+    <string name="hint_advance">کوئی جلدی نہیں: چمکتی کشتی بڑھاؤ، اسے اس کی سب سے زیادہ ضرورت ہے۔</string>
+
+    <!-- Fenêtres -->
+    <string name="pause_title">وقفہ</string>
+    <string name="pause_saved">دوڑ محفوظ ہے: لوٹو گے تو سب ویسا ہی ملے گا۔</string>
+    <string name="pause_rules">لاگو اصول</string>
+    <string name="pause_base_rule">پانسا پھینکو اور ایک کشتی اتنے خانے آگے بڑھاؤ۔ جو ٹولی سب سے پہلے اپنی ساری کشتیاں گھاٹ تک لائے، وہ جیتتی ہے۔</string>
+    <string name="pause_resume">جاری رکھو</string>
+    <string name="pause_restart">دوڑ پھر سے شروع کرو</string>
+    <string name="pause_home">ہوم</string>
+    <string name="seed_line">دوڑ نمبر %1$s · نشان %2$s</string>
+    <string name="journal_title">پانسے کا روزنامچہ</string>
+    <string name="journal_text">پانسا صرف دوڑ کے نمبر پر منحصر ہے: وہی دوڑ وہی پانسے دیتی ہے، تم چاہے جیسے کھیلو۔</string>
+    <string name="journal_empty">ابھی تک کوئی پھینک نہیں۔</string>
+    <string name="journal_rolls">اس دوڑ کی پھینکیں</string>
+    <string name="journal_counts">ہر عدد کتنی بار آیا</string>
+    <string name="journal_count">%1$d: %2$d بار</string>
+    <string name="journal_close">بند کرو</string>
+
+    <!-- Échec -->
+    <string name="lost_title">%1$s نے یہ دوڑ جیت لی</string>
+    <string name="lost_replay">وہی دوڑ پھر کھیلو</string>
+    <string name="tip_shelter">یاد رکھو: خطرے میں پڑی کشتی تیرتے گھاٹ پر بچتی ہے۔</string>
+    <string name="tip_capture">یاد رکھو: اکیلی کشتی، اگر مخالف سے چھ یا کم خانے آگے ہو، پکڑی جا سکتی ہے۔</string>
+    <string name="tip_exact">یاد رکھو: واپسی کی دھار میں ٹھیک عدد چاہیے۔ تب تک دوسری کشتی بڑھاؤ۔</string>
+    <string name="tip_launch">یاد رکھو: 6 سے کشتی بھی نکلتی ہے؛ پانی میں جتنی زیادہ، اتنے زیادہ راستے۔</string>
+    <string name="tip_pace">یاد رکھو: ہر پھینک اہم ہے، اس کشتی کو بڑھاؤ جسے سب سے زیادہ ضرورت ہے۔</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">کیا دوڑ تھی!</string>
+    <string name="win_title_1">کیا چپو چلایا!</string>
+    <string name="win_title_2">گھاٹ پر سب سے پہلے!</string>
+    <string name="win_title_3">دریا تمہارا ہے!</string>
+    <string name="win_title_4">ناقابلِ شکست!</string>
+    <string name="win_title_5">فراٹے بھرتی!</string>
+    <string name="win_title_6">خوب کھیا!</string>
+    <string name="win_title_7">دریا کے چیمپئن!</string>
+    <string name="win_praise_3">بغیر اشارے، بغیر کوئی کشتی پکڑوائے، %1$d پھینکوں میں: کمال۔</string>
+    <string name="win_praise_hints">%1$d پھینکوں میں جیت۔ اگلی بار بغیر اشارے آزماؤ۔</string>
+    <string name="win_praise_lost">%1$d پھینکوں میں جیت۔ تیسرے ستارے کے لیے اپنی کشتیاں محفوظ رکھو۔</string>
+    <plurals name="win_taken">
+        <item quantity="one">مخالف کی %1$d کشتی گاؤں لوٹائی</item>
+        <item quantity="other">مخالفوں کی %1$d کشتیاں گاؤں لوٹائیں</item>
+    </plurals>
+    <string name="win_continue">آگے بڑھو</string>
+    <string name="win_new_race">نئی دوڑ</string>
+    <string name="win_duo">شاباش، کھلاڑی %1$d!</string>
+    <string name="win_chest_open">”%1$s“ پڑاؤ کا صندوق کھلا: کشتی کا نیا نقش!</string>
+    <string name="win_unlock">اگلے چیلنج میں: %1$s</string>
+
+    <!-- Course libre -->
+    <string name="setup_duo_text">ایک ہی فون پر دو کھلاڑی: سب کی اپنی ٹولی، ہر باری پر فون آگے بڑھاؤ۔</string>
+    <string name="setup_opponents">دریا پر</string>
+    <string name="setup_length">دوڑ کی لمبائی</string>
+    <string name="setup_short">چھوٹی دوڑ: ہر ٹولی کی 2 کشتیاں</string>
+    <string name="setup_long">لمبی دوڑ: ہر ٹولی کی 4 کشتیاں</string>
+    <string name="setup_rules">سارے اصول لاگو ہیں: 6 پر نکلنا، پکڑنا، تیرتے گھاٹ اور دوبارہ پھینکنا۔</string>
+    <string name="setup_play">چلو، چپو اٹھاؤ!</string>
+    <string name="setup_resume">جاری دوڑ کھیلتے رہو</string>
+    <string name="setup_score">کھلی دوڑیں: %2$d میں سے %1$d جیتیں</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_music">موسیقی</string>
+    <string name="settings_sfx">آوازیں</string>
+    <string name="settings_haptics">ارتعاش</string>
+    <string name="how_title">کیسے کھیلیں</string>
+    <string name="how_1">پانسا چھوؤ، پھر وہ کشتی جو بڑھے گی۔ دریا کا چکر لگاؤ، اپنی شاخ میں اوپر چڑھو اور ٹھیک عدد سے گھاٹ تک پہنچو۔</string>
+    <string name="how_2">اصول ایک ایک کر کے آتے ہیں: 6 پر نکلنا، پکڑنا، تیرتے گھاٹ، پھر دوبارہ پھینکنا۔</string>
+    <string name="how_3">اشارہ تمہاری جگہ نہیں کھیلتا: وہ بتاتا ہے کون سی چال چلو اور کیوں۔</string>
+    <string name="how_4">ہر دوڑ کا اپنا نمبر ہے: وہی نمبر بالکل وہی پانسے دیتا ہے۔ پانسے کا روزنامچہ سب دکھاتا ہے۔</string>
+    <string name="settings_fair">یہاں نہ اشتہار، نہ خریداری، نہ لائف، نہ انتظار، نہ اکاؤنٹ۔ سب کچھ انٹرنیٹ کے بغیر چلتا ہے۔</string>
+    <string name="settings_reset">میری پیش رفت مٹاؤ</string>
+    <string name="settings_reset_confirm">سب مٹانے کے لیے دوبارہ چھوؤ</string>
+    <string name="settings_version">ورژن %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">کاپی</string>
+    <string name="album_progress">%1$d / %2$d چیلنج</string>
+    <string name="album_locked">چیلنج %1$d پر کھلے گا</string>
+    <string name="album_stamp_done">مہر مل گئی</string>
+    <string name="album_stamp_todo">مہر جیتنی ہے</string>
+    <string name="album_hulls">کشتی کے نقش</string>
+    <string name="album_hulls_text">ہر صندوق تمہاری کشتیوں کے لیے نیا نقش کھولتا ہے۔ جو پسند ہو اسے چھوؤ۔</string>
+    <string name="album_hull">نقش نمبر %1$d</string>
+    <string name="album_hull_locked">نقش نمبر %1$d، ابھی بند</string>
+    <string name="album_dice">شروع سے اب تک پانسا</string>
+    <string name="album_dice_text">ہر عدد تقریباً چھ میں ایک بار آتا ہے: خود جانچ لو۔</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">سب سے لمبی لڑی: %1$d دن</item>
+        <item quantity="other">سب سے لمبی لڑی: %1$d دن</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">کشتی دوڑ سے آگے %1$d چیلنج جیتا</item>
+        <item quantity="other">کشتی دوڑ سے آگے %1$d چیلنج جیتے</item>
+    </plurals>
+    <string name="settings_language">زبان</string>
+    <string name="language_device">فون کی زبان</string>
+</resources>

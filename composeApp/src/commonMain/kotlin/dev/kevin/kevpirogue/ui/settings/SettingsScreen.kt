@@ -34,8 +34,10 @@ import dev.kevin.kevpirogue.resources.how_2
 import dev.kevin.kevpirogue.resources.how_3
 import dev.kevin.kevpirogue.resources.how_4
 import dev.kevin.kevpirogue.resources.how_title
+import dev.kevin.kevpirogue.resources.language_device
 import dev.kevin.kevpirogue.resources.settings_fair
 import dev.kevin.kevpirogue.resources.settings_haptics
+import dev.kevin.kevpirogue.resources.settings_language
 import dev.kevin.kevpirogue.resources.settings_music
 import dev.kevin.kevpirogue.resources.settings_reset
 import dev.kevin.kevpirogue.resources.settings_reset_confirm
@@ -48,6 +50,7 @@ import dev.kevin.kevpirogue.ui.components.Panel
 import dev.kevin.kevpirogue.ui.theme.FleuveColors
 import dev.kevin.kevpirogue.ui.theme.FleuveTheme
 import dev.kevin.kevpirogue.ui.theme.Spacing
+import dev.kevin.kit.ui.i18n.LanguageChoices
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -86,6 +89,14 @@ fun SettingsScreenContent(
                         colors = SwitchDefaults.colors(checkedTrackColor = FleuveColors.Action, checkedThumbColor = FleuveColors.White),
                     )
                 }
+            }
+            Panel(Modifier.fillMaxWidth()) {
+                Text(
+                    stringResource(Res.string.settings_language),
+                    style = FleuveTheme.type.heading,
+                    modifier = Modifier.semantics { heading() },
+                )
+                LanguageChoices(stringResource(Res.string.language_device), FleuveTheme.type.bodyStrong, FleuveColors.Action)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = FleuveTheme.type.heading, modifier = Modifier.semantics { heading() })

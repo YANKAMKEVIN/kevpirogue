@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Pirogues\ndu fleuve</string>
+    <string name="app_title" translatable="false">Pirogues\ndu fleuve</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
@@ -214,4 +214,6 @@
         <item quantity="one">%1$d défi gagné au-delà de la régate</item>
         <item quantity="other">%1$d défis gagnés au-delà de la régate</item>
     </plurals>
+    <string name="settings_language">Langue</string>
+    <string name="language_device">Langue du téléphone</string>
 </resources>

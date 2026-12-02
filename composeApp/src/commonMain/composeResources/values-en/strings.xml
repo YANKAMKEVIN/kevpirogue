@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume challenge %1$d</string>
+    <string name="home_daily_locked">Race of the day after %1$d challenges</string>
+    <string name="home_daily_done">Race of the day won</string>
+    <string name="upcoming">Coming soon: %1$s (challenge %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d challenge</item>
+        <item quantity="other">Chest in %1$d challenges</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">The Little Branch</string>
+    <string name="stage_1">The Landing</string>
+    <string name="stage_2">The Rapids</string>
+    <string name="stage_3">The Market Jetties</string>
+    <string name="stage_4">The Water Festival</string>
+    <string name="stage_5">The Grand Regatta</string>
+
+    <!-- Barre de course -->
+    <string name="game_challenge">Challenge %1$d</string>
+    <string name="game_daily">Race of the day</string>
+    <string name="game_free">Free race</string>
+    <string name="game_duo">Two players</string>
+    <string name="game_hard">Tough challenge</string>
+    <string name="game_beyond">Beyond the regatta</string>
+    <string name="game_pause">Pause</string>
+    <plurals name="game_pirogues">
+        <item quantity="one">%1$d canoe per team</item>
+        <item quantity="other">%1$d canoes per team</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_hint">Hint</string>
+    <string name="tool_journal">Dice log</string>
+    <string name="tool_restart">Start over</string>
+
+    <!-- Camps, joueurs, plateau -->
+    <string name="camp_etoile">star</string>
+    <string name="camp_lune">moon</string>
+    <string name="camp_poisson">fish</string>
+    <string name="camp_losange">diamond</string>
+    <string name="player_name">Player %1$d</string>
+    <string name="you">You</string>
+    <string name="seat_label">%1$s, %2$s team: in the village %3$d, home %4$d</string>
+    <string name="seat_turn">playing now</string>
+    <string name="die_label">Die</string>
+    <string name="die_roll">Roll the die</string>
+    <string name="die_face">The die shows %1$d</string>
+    <string name="pirogue_label">Canoe %1$d of the %2$s team</string>
+    <string name="where_home">in the village</string>
+    <string name="where_loop">square %1$d</string>
+    <string name="where_channel">in the home stretch, finish in %1$d</string>
+    <string name="where_finish">home</string>
+    <string name="move_to">move to: %1$s</string>
+    <string name="bubble_again">Again!</string>
+    <string name="bubble_no_move">No move</string>
+    <string name="bubble_third_six">Three 6s: next player</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_yaya">Yaya</string>
+    <string name="opponent_fatou">Fatou</string>
+    <string name="opponent_sekou">Uncle Sékou</string>
+    <string name="opponent_adjoa">Mama Adjoa</string>
+    <string name="opponent_yaya_text">The little paddler: he paddles wherever the current takes him.</string>
+    <string name="opponent_fatou_text">Always in a hurry: she pushes her lead canoe and forgets the rest.</string>
+    <string name="opponent_sekou_text">Careful: he captures when he can and leaves nothing within reach.</string>
+    <string name="opponent_adjoa_text">The river’s wise elder: she weighs every move, just like the hint.</string>
+
+    <!-- Règles -->
+    <string name="rule_sortie">Launch on a 6</string>
+    <string name="rule_prise">Captures</string>
+    <string name="rule_pontons">Jetties</string>
+    <string name="rule_relance">Roll again</string>
+    <string name="rule_sortie_text">A canoe only leaves its village on a 6.</string>
+    <string name="rule_prise_text">Landing exactly on an opponent’s canoe sends it back to its village.</string>
+    <string name="rule_pontons_text">On a jetty or a starting square, nobody can capture you.</string>
+    <string name="rule_relance_text">A 6 gives you another roll; on the third 6 in a row, the turn passes.</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_roll">Tap the die: your canoe moves that many squares. A 3 brings it home!</string>
+    <string name="lesson_choose">Two canoes: choose which one moves. Bring home the one that’s nearly there.</string>
+    <string name="lesson_exact">To get home, you need the exact number. Too high? Move the other canoe instead.</string>
+    <string name="lesson_launch">New: you need a 6 to put a canoe in the water. Roll, then launch it.</string>
+    <string name="lesson_capture">New: land exactly on an opponent’s canoe to send it back to its village.</string>
+    <string name="lesson_shelter">New: on a jetty, nobody can capture you. Take shelter.</string>
+    <string name="lesson_again">New: a 6 gives you another roll. Launch a canoe, then roll again!</string>
+    <string name="refused_already_rolled">The die is rolled: tap a canoe to move.</string>
+    <string name="refused_roll_first">Roll the die first.</string>
+    <string name="refused_needs_six">You need a 6 to leave the village.</string>
+    <string name="refused_overshoot">Too high: you need the exact number to get home.</string>
+    <string name="refused_arrived">This canoe is already home.</string>
+    <string name="refused_no_such">This canoe isn’t yours.</string>
+    <string name="refused_not_your_turn">Wait for your turn.</string>
+    <string name="refused_game_over">The race is over.</string>
+    <string name="status_roll">Your turn: tap the die.</string>
+    <string name="status_roll_player">%1$s: tap the die.</string>
+    <string name="status_choose">You rolled %1$d: tap the canoe to move.</string>
+    <string name="status_thinking">%1$s is thinking…</string>
+    <string name="hint_roll">Tap the die to roll it.</string>
+    <string name="hint_only">Only one move possible: it plays itself.</string>
+    <string name="hint_arrive">Bring home the glowing canoe: one fewer to go.</string>
+    <string name="hint_capture">The glowing canoe lands right on an opponent and sends it back to the village.</string>
+    <string name="hint_escape">The glowing canoe is within an opponent’s reach: move it away.</string>
+    <string name="hint_shelter">The glowing canoe is in danger: take it to shelter on the jetty.</string>
+    <string name="hint_channel">Take the glowing canoe into the home stretch: nobody can capture it there.</string>
+    <string name="hint_launch">A 6: launch a canoe, you’ll have more choices later.</string>
+    <string name="hint_safe">Move the glowing canoe: any other move would leave it within an opponent’s reach.</string>
+    <string name="hint_advance">No rush: move the glowing canoe, the one that needs it most.</string>
+
+    <!-- Fenêtres -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">The race is saved: you’ll find it just as you left it.</string>
+    <string name="pause_rules">Rules in play</string>
+    <string name="pause_base_rule">Roll the die and move a canoe that many squares. The first team to bring all its canoes to the landing wins.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Restart the race</string>
+    <string name="pause_home">Home</string>
+    <string name="seed_line">Race no. %1$s · fingerprint %2$s</string>
+    <string name="journal_title">Dice log</string>
+    <string name="journal_text">The die depends only on the race number: the same race gives the same dice, however you play.</string>
+    <string name="journal_empty">No rolls yet.</string>
+    <string name="journal_rolls">Rolls this race</string>
+    <string name="journal_counts">How many times each face came up</string>
+    <string name="journal_count">%1$d: ×%2$d</string>
+    <string name="journal_close">Close</string>
+
+    <!-- Échec -->
+    <string name="lost_title">%1$s wins this race</string>
+    <string name="lost_replay">Replay the same race</string>
+    <string name="tip_shelter">Remember: a canoe in danger takes shelter on a jetty.</string>
+    <string name="tip_capture">Remember: a canoe on its own, six squares or fewer ahead of an opponent, can be captured.</string>
+    <string name="tip_exact">Remember: in the home stretch you need the exact number. Move the other canoe in the meantime.</string>
+    <string name="tip_launch">Remember: a 6 also launches a canoe; the more you have on the water, the more choices you get.</string>
+    <string name="tip_pace">Remember: every roll counts, move the canoe that needs it most.</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">What a race!</string>
+    <string name="win_title_1">Paddle power!</string>
+    <string name="win_title_2">First to the landing!</string>
+    <string name="win_title_3">The river is yours!</string>
+    <string name="win_title_4">Unbeatable!</string>
+    <string name="win_title_5">Smooth sailing!</string>
+    <string name="win_title_6">Well steered!</string>
+    <string name="win_title_7">River champion!</string>
+    <string name="win_praise_3">No hints and no canoe captured, in %1$d rolls: masterful.</string>
+    <string name="win_praise_hints">Won in %1$d rolls. Next time, try it without hints.</string>
+    <string name="win_praise_lost">Won in %1$d rolls. Keep your canoes safe for the 3rd star.</string>
+    <plurals name="win_taken">
+        <item quantity="one">%1$d opponent canoe sent back to the village</item>
+        <item quantity="other">%1$d opponent canoes sent back to the village</item>
+    </plurals>
+    <string name="win_continue">Continue</string>
+    <string name="win_new_race">New race</string>
+    <string name="win_duo">Well done, player %1$d!</string>
+    <string name="win_chest_open">The “%1$s” chest is open: a new hull pattern!</string>
+    <string name="win_unlock">Next challenge: %1$s</string>
+
+    <!-- Course libre -->
+    <string name="setup_duo_text">Two players on the same phone: one team each, pass it over every turn.</string>
+    <string name="setup_opponents">On the river</string>
+    <string name="setup_length">Race length</string>
+    <string name="setup_short">Short race: 2 canoes per team</string>
+    <string name="setup_long">Long race: 4 canoes per team</string>
+    <string name="setup_rules">All the rules are in play: launch on a 6, captures, jetties and roll again.</string>
+    <string name="setup_play">Ready, set, paddle!</string>
+    <string name="setup_resume">Resume the current race</string>
+    <string name="setup_score">Free races: %1$d won out of %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Tap the die, then the canoe that moves. Go round the river, paddle up your own branch and reach the landing, with the exact number.</string>
+    <string name="how_2">The rules arrive one by one: launch on a 6, captures, jetties, then roll again.</string>
+    <string name="how_3">The hint doesn’t play for you: it tells you which move to make and why.</string>
+    <string name="how_4">Every race has its number: the same number gives exactly the same dice. The dice log shows them all.</string>
+    <string name="settings_fair">No ads, no purchases, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Notebook</string>
+    <string name="album_progress">%1$d / %2$d challenges</string>
+    <string name="album_locked">Opens at challenge %1$d</string>
+    <string name="album_stamp_done">Stamp earned</string>
+    <string name="album_stamp_todo">Stamp to earn</string>
+    <string name="album_hulls">Hull patterns</string>
+    <string name="album_hulls_text">Each chest unlocks a new pattern for your canoes. Tap the one you want.</string>
+    <string name="album_hull">Pattern no. %1$d</string>
+    <string name="album_hull_locked">Pattern no. %1$d, still locked</string>
+    <string name="album_dice">The die, all time</string>
+    <string name="album_dice_text">Each face comes up about once in six rolls: see for yourself.</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">%1$d challenge won beyond the regatta</item>
+        <item quantity="other">%1$d challenges won beyond the regatta</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>
