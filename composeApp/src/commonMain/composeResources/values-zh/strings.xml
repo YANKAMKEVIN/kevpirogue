@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第 %1$d 个挑战</string>
+    <string name="home_daily_locked">完成 %1$d 个挑战后开放每日竞赛</string>
+    <string name="home_daily_done">今日竞赛已获胜</string>
+    <string name="upcoming">即将登场：%1$s（第 %2$d 个挑战）</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 个挑战开宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">小河汊</string>
+    <string name="stage_1">码头</string>
+    <string name="stage_2">急流</string>
+    <string name="stage_3">集市浮桥</string>
+    <string name="stage_4">泼水节</string>
+    <string name="stage_5">大赛舟会</string>
+
+    <!-- Barre de course -->
+    <string name="game_challenge">挑战 %1$d</string>
+    <string name="game_daily">每日竞赛</string>
+    <string name="game_free">自由竞赛</string>
+    <string name="game_duo">双人</string>
+    <string name="game_hard">难关挑战</string>
+    <string name="game_beyond">赛舟会之外</string>
+    <string name="game_pause">暂停</string>
+    <plurals name="game_pirogues">
+        <item quantity="other">每队 %1$d 条独木舟</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_hint">提示</string>
+    <string name="tool_journal">骰子记录</string>
+    <string name="tool_restart">重新开始</string>
+
+    <!-- Camps, joueurs, plateau -->
+    <string name="camp_etoile">星星</string>
+    <string name="camp_lune">月亮</string>
+    <string name="camp_poisson">鱼</string>
+    <string name="camp_losange">菱形</string>
+    <string name="player_name">玩家 %1$d</string>
+    <string name="you">你</string>
+    <string name="seat_label">%1$s，%2$s队：村里 %3$d 条，已到达 %4$d 条</string>
+    <string name="seat_turn">正在行动</string>
+    <string name="die_label">骰子</string>
+    <string name="die_roll">掷骰子</string>
+    <string name="die_face">骰子是 %1$d 点</string>
+    <string name="pirogue_label">%2$s队的第 %1$d 条独木舟</string>
+    <string name="where_home">在村里</string>
+    <string name="where_loop">第 %1$d 格</string>
+    <string name="where_channel">在回程水道，离终点还有 %1$d 格</string>
+    <string name="where_finish">已到达</string>
+    <string name="move_to">前进到：%1$s</string>
+    <string name="bubble_again">再来！</string>
+    <string name="bubble_no_move">没有可走的</string>
+    <string name="bubble_third_six">三个 6：换人</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_yaya">亚亚</string>
+    <string name="opponent_fatou">法图</string>
+    <string name="opponent_sekou">塞库叔叔</string>
+    <string name="opponent_adjoa">阿乔娅妈妈</string>
+    <string name="opponent_yaya_text">小桨手：随手乱划。</string>
+    <string name="opponent_fatou_text">总是急匆匆：只顾推着领头的独木舟，忘了其他的。</string>
+    <string name="opponent_sekou_text">很谨慎：能吃就吃，绝不把船留在别人够得着的地方。</string>
+    <string name="opponent_adjoa_text">河上的长者：每一步都仔细掂量，就像提示一样。</string>
+
+    <!-- Règles -->
+    <string name="rule_sortie">掷 6 出发</string>
+    <string name="rule_prise">吃子</string>
+    <string name="rule_pontons">浮桥</string>
+    <string name="rule_relance">再掷一次</string>
+    <string name="rule_sortie_text">独木舟只有掷出 6 才能离开村子。</string>
+    <string name="rule_prise_text">正好停在对手的独木舟上，就把它送回村里。</string>
+    <string name="rule_pontons_text">在浮桥或出发格上，谁也吃不了你。</string>
+    <string name="rule_relance_text">掷出 6 可以再掷一次；连续第三个 6 时，换下一位。</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_roll">点骰子：你的独木舟就前进相应的格数。掷出 3 就能到达！</string>
+    <string name="lesson_choose">两条独木舟：选一条前进。先让快到终点的那条到达。</string>
+    <string name="lesson_exact">到达终点需要正好的点数。点数太大？那就走另一条独木舟。</string>
+    <string name="lesson_launch">新规则：要掷出 6 才能让独木舟下水。先掷，再把它划出来。</string>
+    <string name="lesson_capture">新规则：正好停在对手的独木舟上，就能把它送回村里。</string>
+    <string name="lesson_shelter">新规则：在浮桥上谁也吃不了你。快去躲一躲。</string>
+    <string name="lesson_again">新规则：掷出 6 可以再掷一次。划出一条独木舟，再掷！</string>
+    <string name="refused_already_rolled">骰子已经掷了：点一条独木舟前进。</string>
+    <string name="refused_roll_first">先掷骰子。</string>
+    <string name="refused_needs_six">要掷出 6 才能离开村子。</string>
+    <string name="refused_overshoot">点数太大：到达终点需要正好的点数。</string>
+    <string name="refused_arrived">这条独木舟已经到达了。</string>
+    <string name="refused_no_such">这条独木舟不是你的。</string>
+    <string name="refused_not_your_turn">还没轮到你。</string>
+    <string name="refused_game_over">比赛已经结束。</string>
+    <string name="status_roll">轮到你：点骰子。</string>
+    <string name="status_roll_player">%1$s：点骰子。</string>
+    <string name="status_choose">你掷出了 %1$d：点要前进的独木舟。</string>
+    <string name="status_thinking">%1$s 正在思考…</string>
+    <string name="hint_roll">点骰子来掷。</string>
+    <string name="hint_only">只有一种走法：会自动走。</string>
+    <string name="hint_arrive">让发光的独木舟到达：又少一条要带回的。</string>
+    <string name="hint_capture">发光的独木舟正好停在对手身上，把它送回村里。</string>
+    <string name="hint_escape">发光的独木舟在对手够得着的地方：把它划远点。</string>
+    <string name="hint_shelter">发光的独木舟有危险：把它带到浮桥上躲起来。</string>
+    <string name="hint_channel">让发光的独木舟进入回程水道：在那里谁也吃不了它。</string>
+    <string name="hint_launch">掷出 6 了：划出一条独木舟，之后选择更多。</string>
+    <string name="hint_safe">走发光的独木舟：换别的走法，它就会留在对手够得着的地方。</string>
+    <string name="hint_advance">不着急：走发光的独木舟，它最需要前进。</string>
+
+    <!-- Fenêtres -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">比赛已保存：回来时一切照旧。</string>
+    <string name="pause_rules">本局规则</string>
+    <string name="pause_base_rule">掷骰子，让一条独木舟前进相应的格数。最先把所有独木舟带回码头的队伍获胜。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始比赛</string>
+    <string name="pause_home">主页</string>
+    <string name="seed_line">第 %1$s 号比赛 · 指纹 %2$s</string>
+    <string name="journal_title">骰子记录</string>
+    <string name="journal_text">骰子只由比赛编号决定：同一场比赛，无论你怎么走，骰子都一样。</string>
+    <string name="journal_empty">还没有掷过。</string>
+    <string name="journal_rolls">本场的投掷</string>
+    <string name="journal_counts">每一面出现的次数</string>
+    <string name="journal_count">%1$d：%2$d 次</string>
+    <string name="journal_close">关闭</string>
+
+    <!-- Échec -->
+    <string name="lost_title">%1$s 赢得了这场比赛</string>
+    <string name="lost_replay">重玩同一场比赛</string>
+    <string name="tip_shelter">记住：有危险的独木舟要去浮桥上躲避。</string>
+    <string name="tip_capture">记住：单独一条独木舟，在对手前方六格以内，就可能被吃掉。</string>
+    <string name="tip_exact">记住：回程水道需要正好的点数。等待时先走另一条独木舟。</string>
+    <string name="tip_launch">记住：6 也能让独木舟出发；水上的船越多，选择就越多。</string>
+    <string name="tip_pace">记住：每一掷都很重要，走最需要前进的那条独木舟。</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">精彩的比赛！</string>
+    <string name="win_title_1">好桨法！</string>
+    <string name="win_title_2">第一个到码头！</string>
+    <string name="win_title_3">这条河是你的了！</string>
+    <string name="win_title_4">所向无敌！</string>
+    <string name="win_title_5">一路顺风！</string>
+    <string name="win_title_6">掌舵有方！</string>
+    <string name="win_title_7">河上冠军！</string>
+    <string name="win_praise_3">不用提示、一条船都没被吃，%1$d 掷获胜：大师手笔。</string>
+    <string name="win_praise_hints">%1$d 掷获胜。下次试试不用提示。</string>
+    <string name="win_praise_lost">%1$d 掷获胜。保护好你的独木舟，才能拿到第 3 颗星。</string>
+    <plurals name="win_taken">
+        <item quantity="other">送回村里的对手独木舟：%1$d 条</item>
+    </plurals>
+    <string name="win_continue">继续</string>
+    <string name="win_new_race">新比赛</string>
+    <string name="win_duo">玩家 %1$d，好样的！</string>
+    <string name="win_chest_open">“%1$s”宝箱已打开：新的船身花纹！</string>
+    <string name="win_unlock">下一个挑战：%1$s</string>
+
+    <!-- Course libre -->
+    <string name="setup_duo_text">两人共用一部手机：各领一队，每轮把手机传给对方。</string>
+    <string name="setup_opponents">河上对手</string>
+    <string name="setup_length">比赛长度</string>
+    <string name="setup_short">短程赛：每队 2 条独木舟</string>
+    <string name="setup_long">长程赛：每队 4 条独木舟</string>
+    <string name="setup_rules">全部规则生效：掷 6 出发、吃子、浮桥和再掷一次。</string>
+    <string name="setup_play">出发！</string>
+    <string name="setup_resume">继续进行中的比赛</string>
+    <string name="setup_score">自由竞赛：%2$d 场中赢了 %1$d 场</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">先点骰子，再点要前进的独木舟。绕河一圈，划进自己的河汊，用正好的点数到达码头。</string>
+    <string name="how_2">规则逐个出现：掷 6 出发、吃子、浮桥，然后是再掷一次。</string>
+    <string name="how_3">提示不会替你走：它告诉你该怎么走，以及为什么。</string>
+    <string name="how_4">每场比赛都有编号：同一个编号会给出完全相同的骰子。骰子记录会全部列出。</string>
+    <string name="settings_fair">这里没有广告、没有内购、没有体力、不用等待、不用注册。全部离线可玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次即全部清除</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">手册</string>
+    <string name="album_progress">%1$d / %2$d 个挑战</string>
+    <string name="album_locked">第 %1$d 个挑战开放</string>
+    <string name="album_stamp_done">已获得印章</string>
+    <string name="album_stamp_todo">待获得印章</string>
+    <string name="album_hulls">船身花纹</string>
+    <string name="album_hulls_text">每个宝箱都会为你的独木舟解锁一种新花纹。点你喜欢的那个。</string>
+    <string name="album_hull">花纹 %1$d 号</string>
+    <string name="album_hull_locked">花纹 %1$d 号，尚未解锁</string>
+    <string name="album_dice">历来的骰子</string>
+    <string name="album_dice_text">每一面大约每六次出现一次：你自己来验证。</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最长连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">在赛舟会之外赢了 %1$d 个挑战</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>

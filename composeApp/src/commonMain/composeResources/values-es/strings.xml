@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Volver</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Seguir con el desafío %1$d</string>
+    <string name="home_daily_locked">Carrera del día tras %1$d desafíos</string>
+    <string name="home_daily_done">Carrera del día ganada</string>
+    <string name="upcoming">Muy pronto: %1$s (desafío %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Cofre en %1$d desafío</item>
+        <item quantity="other">Cofre en %1$d desafíos</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">El brazo pequeño</string>
+    <string name="stage_1">El embarcadero</string>
+    <string name="stage_2">Los rápidos</string>
+    <string name="stage_3">Los pontones del mercado</string>
+    <string name="stage_4">La fiesta del agua</string>
+    <string name="stage_5">La gran regata</string>
+
+    <!-- Barre de course -->
+    <string name="game_challenge">Desafío %1$d</string>
+    <string name="game_daily">Carrera del día</string>
+    <string name="game_free">Carrera libre</string>
+    <string name="game_duo">A dos</string>
+    <string name="game_hard">Desafío peliagudo</string>
+    <string name="game_beyond">Más allá de la regata</string>
+    <string name="game_pause">Pausa</string>
+    <plurals name="game_pirogues">
+        <item quantity="one">%1$d piragua por bando</item>
+        <item quantity="other">%1$d piraguas por bando</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_hint">Pista</string>
+    <string name="tool_journal">Registro de dados</string>
+    <string name="tool_restart">Empezar de nuevo</string>
+
+    <!-- Camps, joueurs, plateau -->
+    <string name="camp_etoile">estrella</string>
+    <string name="camp_lune">luna</string>
+    <string name="camp_poisson">pez</string>
+    <string name="camp_losange">rombo</string>
+    <string name="player_name">Jugador %1$d</string>
+    <string name="you">Tú</string>
+    <string name="seat_label">%1$s, bando %2$s: en la aldea %3$d, llegadas %4$d</string>
+    <string name="seat_turn">le toca</string>
+    <string name="die_label">Dado</string>
+    <string name="die_roll">Tirar el dado</string>
+    <string name="die_face">El dado marca %1$d</string>
+    <string name="pirogue_label">Piragua %1$d del bando %2$s</string>
+    <string name="where_home">en la aldea</string>
+    <string name="where_loop">casilla %1$d</string>
+    <string name="where_channel">en la recta final, a %1$d de la meta</string>
+    <string name="where_finish">llegada</string>
+    <string name="move_to">avanzar hasta: %1$s</string>
+    <string name="bubble_again">¡Otra vez!</string>
+    <string name="bubble_no_move">Sin jugada</string>
+    <string name="bubble_third_six">Tres 6: pasa el turno</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_yaya">Yaya</string>
+    <string name="opponent_fatou">Fatou</string>
+    <string name="opponent_sekou">Tío Sékou</string>
+    <string name="opponent_adjoa">Mamá Adjoa</string>
+    <string name="opponent_yaya_text">El pequeño remero: rema a lo que salga.</string>
+    <string name="opponent_fatou_text">Siempre con prisa: empuja su piragua de cabeza y se olvida de las demás.</string>
+    <string name="opponent_sekou_text">Prudente: captura cuando puede y no deja nada a tiro.</string>
+    <string name="opponent_adjoa_text">La decana del río: sopesa cada jugada, igual que la pista.</string>
+
+    <!-- Règles -->
+    <string name="rule_sortie">Salida con 6</string>
+    <string name="rule_prise">Las capturas</string>
+    <string name="rule_pontons">Los pontones</string>
+    <string name="rule_relance">Tirar otra vez</string>
+    <string name="rule_sortie_text">Una piragua solo sale de su aldea con un 6.</string>
+    <string name="rule_prise_text">Caer justo sobre una piragua rival la devuelve a su aldea.</string>
+    <string name="rule_pontons_text">En un pontón o una casilla de salida, nadie te puede capturar.</string>
+    <string name="rule_relance_text">Un 6 te da otra tirada; al tercer 6 seguido, pasa el turno.</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_roll">Toca el dado: tu piragua avanza esas casillas. ¡Con un 3 llega!</string>
+    <string name="lesson_choose">Dos piraguas: elige cuál avanza. Haz llegar la que está casi en la meta.</string>
+    <string name="lesson_exact">Para llegar hace falta el número exacto. ¿Te pasas? Mejor avanza la otra piragua.</string>
+    <string name="lesson_launch">Nuevo: hace falta un 6 para echar una piragua al agua. Tira y sácala.</string>
+    <string name="lesson_capture">Nuevo: cae justo sobre una piragua rival para devolverla a su aldea.</string>
+    <string name="lesson_shelter">Nuevo: en un pontón nadie te puede capturar. Ponte a salvo.</string>
+    <string name="lesson_again">Nuevo: un 6 te da otra tirada. ¡Saca una piragua y vuelve a tirar!</string>
+    <string name="refused_already_rolled">Ya has tirado: toca una piragua para avanzar.</string>
+    <string name="refused_roll_first">Primero tira el dado.</string>
+    <string name="refused_needs_six">Hace falta un 6 para salir de la aldea.</string>
+    <string name="refused_overshoot">Te pasas: hace falta el número exacto para llegar.</string>
+    <string name="refused_arrived">Esta piragua ya ha llegado.</string>
+    <string name="refused_no_such">Esta piragua no es tuya.</string>
+    <string name="refused_not_your_turn">Espera tu turno.</string>
+    <string name="refused_game_over">La carrera ha terminado.</string>
+    <string name="status_roll">Te toca: toca el dado.</string>
+    <string name="status_roll_player">%1$s: toca el dado.</string>
+    <string name="status_choose">Has sacado %1$d: toca la piragua que avanza.</string>
+    <string name="status_thinking">%1$s está pensando…</string>
+    <string name="hint_roll">Toca el dado para tirarlo.</string>
+    <string name="hint_only">Solo hay una jugada posible: se hace sola.</string>
+    <string name="hint_arrive">Haz llegar la piragua que brilla: una menos que traer.</string>
+    <string name="hint_capture">La piragua que brilla cae justo sobre un rival y lo devuelve a la aldea.</string>
+    <string name="hint_escape">La piragua que brilla está al alcance de un rival: aléjala.</string>
+    <string name="hint_shelter">La piragua que brilla está amenazada: ponla a salvo en el pontón.</string>
+    <string name="hint_channel">Mete la piragua que brilla en la recta final: ahí ya nadie podrá capturarla.</string>
+    <string name="hint_launch">Un 6: saca una piragua, después tendrás más opciones.</string>
+    <string name="hint_safe">Avanza la piragua que brilla: cualquier otra jugada la dejaría al alcance de un rival.</string>
+    <string name="hint_advance">Sin prisa: avanza la piragua que brilla, la que más lo necesita.</string>
+
+    <!-- Fenêtres -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">La carrera está guardada: la encontrarás tal cual.</string>
+    <string name="pause_rules">Reglas en juego</string>
+    <string name="pause_base_rule">Tira el dado y avanza una piragua esas casillas. Gana el primer bando que lleva todas sus piraguas al embarcadero.</string>
+    <string name="pause_resume">Seguir</string>
+    <string name="pause_restart">Reiniciar la carrera</string>
+    <string name="pause_home">Inicio</string>
+    <string name="seed_line">Carrera n.º %1$s · huella %2$s</string>
+    <string name="journal_title">Registro de dados</string>
+    <string name="journal_text">El dado solo depende del número de la carrera: la misma carrera da los mismos dados, juegues como juegues.</string>
+    <string name="journal_empty">Todavía no hay tiradas.</string>
+    <string name="journal_rolls">Tiradas de la carrera</string>
+    <string name="journal_counts">Cuántas veces ha salido cada cara</string>
+    <string name="journal_count">%1$d: ×%2$d</string>
+    <string name="journal_close">Cerrar</string>
+
+    <!-- Échec -->
+    <string name="lost_title">%1$s gana esta carrera</string>
+    <string name="lost_replay">Repetir la misma carrera</string>
+    <string name="tip_shelter">Recuerda: una piragua amenazada se pone a salvo en un pontón.</string>
+    <string name="tip_capture">Recuerda: una piragua sola, a seis casillas o menos por delante de un rival, puede ser capturada.</string>
+    <string name="tip_exact">Recuerda: en la recta final hace falta el número exacto. Mientras tanto, avanza la otra piragua.</string>
+    <string name="tip_launch">Recuerda: un 6 también sirve para sacar una piragua; cuantas más tengas en el agua, más opciones.</string>
+    <string name="tip_pace">Recuerda: cada tirada cuenta, avanza la piragua que más lo necesita.</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">¡Qué carrera!</string>
+    <string name="win_title_1">¡Menuda remada!</string>
+    <string name="win_title_2">¡Primero en el embarcadero!</string>
+    <string name="win_title_3">¡El río es tuyo!</string>
+    <string name="win_title_4">¡Imbatible!</string>
+    <string name="win_title_5">¡Viento en popa!</string>
+    <string name="win_title_6">¡Bien llevado!</string>
+    <string name="win_title_7">¡Campeón del río!</string>
+    <string name="win_praise_3">Sin pistas y sin piraguas capturadas, en %1$d tiradas: una obra maestra.</string>
+    <string name="win_praise_hints">Ganada en %1$d tiradas. La próxima, prueba sin pistas.</string>
+    <string name="win_praise_lost">Ganada en %1$d tiradas. Mantén tus piraguas a salvo para la 3.ª estrella.</string>
+    <plurals name="win_taken">
+        <item quantity="one">%1$d piragua rival devuelta a la aldea</item>
+        <item quantity="other">%1$d piraguas rivales devueltas a la aldea</item>
+    </plurals>
+    <string name="win_continue">Continuar</string>
+    <string name="win_new_race">Nueva carrera</string>
+    <string name="win_duo">¡Bravo, jugador %1$d!</string>
+    <string name="win_chest_open">Cofre de la etapa «%1$s» abierto: ¡un nuevo diseño de casco!</string>
+    <string name="win_unlock">En el próximo desafío: %1$s</string>
+
+    <!-- Course libre -->
+    <string name="setup_duo_text">Dos jugadores en el mismo teléfono: cada uno con su bando, os lo pasáis en cada turno.</string>
+    <string name="setup_opponents">En el río</string>
+    <string name="setup_length">Duración de la carrera</string>
+    <string name="setup_short">Carrera corta: 2 piraguas por bando</string>
+    <string name="setup_long">Carrera larga: 4 piraguas por bando</string>
+    <string name="setup_rules">Todas las reglas están en juego: salida con 6, capturas, pontones y tirar otra vez.</string>
+    <string name="setup_play">¡A remar!</string>
+    <string name="setup_resume">Seguir con la carrera en curso</string>
+    <string name="setup_score">Carreras libres: %1$d ganadas de %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="how_title">Cómo jugar</string>
+    <string name="how_1">Toca el dado y luego la piragua que avanza. Da la vuelta al río, remonta tu brazo y llega al embarcadero con el número exacto.</string>
+    <string name="how_2">Las reglas llegan una a una: la salida con 6, las capturas, los pontones y luego tirar otra vez.</string>
+    <string name="how_3">La pista no juega por ti: te dice qué jugada hacer y por qué.</string>
+    <string name="how_4">Cada carrera tiene su número: el mismo número da exactamente los mismos dados. El registro de dados los muestra todos.</string>
+    <string name="settings_fair">Aquí no hay anuncios, ni compras, ni vidas, ni esperas, ni cuenta. Todo funciona sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Cuaderno</string>
+    <string name="album_progress">%1$d / %2$d desafíos</string>
+    <string name="album_locked">Se abre en el desafío %1$d</string>
+    <string name="album_stamp_done">Sello conseguido</string>
+    <string name="album_stamp_todo">Sello por ganar</string>
+    <string name="album_hulls">Diseños de casco</string>
+    <string name="album_hulls_text">Cada cofre abre un nuevo diseño para tus piraguas. Toca el que quieras.</string>
+    <string name="album_hull">Diseño n.º %1$d</string>
+    <string name="album_hull_locked">Diseño n.º %1$d, aún cerrado</string>
+    <string name="album_dice">El dado desde siempre</string>
+    <string name="album_dice_text">Cada cara sale más o menos una vez de cada seis: compruébalo tú mismo.</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">%1$d desafío ganado más allá de la regata</item>
+        <item quantity="other">%1$d desafíos ganados más allá de la regata</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>

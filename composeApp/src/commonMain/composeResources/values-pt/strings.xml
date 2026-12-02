@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Voltar</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Retomar o desafio %1$d</string>
+    <string name="home_daily_locked">Corrida do dia após %1$d desafios</string>
+    <string name="home_daily_done">Corrida do dia vencida</string>
+    <string name="upcoming">Em breve: %1$s (desafio %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Baú em %1$d desafio</item>
+        <item quantity="other">Baú em %1$d desafios</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d dia seguido</item>
+        <item quantity="other">%1$d dias seguidos</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">O braço pequeno</string>
+    <string name="stage_1">O cais</string>
+    <string name="stage_2">As corredeiras</string>
+    <string name="stage_3">Os pontões do mercado</string>
+    <string name="stage_4">A festa da água</string>
+    <string name="stage_5">A grande regata</string>
+
+    <!-- Barre de course -->
+    <string name="game_challenge">Desafio %1$d</string>
+    <string name="game_daily">Corrida do dia</string>
+    <string name="game_free">Corrida livre</string>
+    <string name="game_duo">A dois</string>
+    <string name="game_hard">Desafio cabeludo</string>
+    <string name="game_beyond">Além da regata</string>
+    <string name="game_pause">Pausa</string>
+    <plurals name="game_pirogues">
+        <item quantity="one">%1$d canoa por equipe</item>
+        <item quantity="other">%1$d canoas por equipe</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_hint">Dica</string>
+    <string name="tool_journal">Registro dos dados</string>
+    <string name="tool_restart">Recomeçar</string>
+
+    <!-- Camps, joueurs, plateau -->
+    <string name="camp_etoile">estrela</string>
+    <string name="camp_lune">lua</string>
+    <string name="camp_poisson">peixe</string>
+    <string name="camp_losange">losango</string>
+    <string name="player_name">Jogador %1$d</string>
+    <string name="you">Você</string>
+    <string name="seat_label">%1$s, equipe %2$s: na aldeia %3$d, chegadas %4$d</string>
+    <string name="seat_turn">é a vez</string>
+    <string name="die_label">Dado</string>
+    <string name="die_roll">Lançar o dado</string>
+    <string name="die_face">O dado mostra %1$d</string>
+    <string name="pirogue_label">Canoa %1$d da equipe %2$s</string>
+    <string name="where_home">na aldeia</string>
+    <string name="where_loop">casa %1$d</string>
+    <string name="where_channel">na reta final, a %1$d da chegada</string>
+    <string name="where_finish">chegada</string>
+    <string name="move_to">avançar até: %1$s</string>
+    <string name="bubble_again">De novo!</string>
+    <string name="bubble_no_move">Sem jogada</string>
+    <string name="bubble_third_six">Três 6: passa a vez</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_yaya">Yaya</string>
+    <string name="opponent_fatou">Fatou</string>
+    <string name="opponent_sekou">Tio Sékou</string>
+    <string name="opponent_adjoa">Mamãe Adjoa</string>
+    <string name="opponent_yaya_text">O pequeno remador: rema de qualquer jeito.</string>
+    <string name="opponent_fatou_text">Sempre com pressa: empurra a canoa da frente e esquece as outras.</string>
+    <string name="opponent_sekou_text">Prudente: captura quando pode e não deixa nada ao alcance.</string>
+    <string name="opponent_adjoa_text">A decana do rio: pesa cada jogada, igual à dica.</string>
+
+    <!-- Règles -->
+    <string name="rule_sortie">Saída com 6</string>
+    <string name="rule_prise">As capturas</string>
+    <string name="rule_pontons">Os pontões</string>
+    <string name="rule_relance">Jogar de novo</string>
+    <string name="rule_sortie_text">Uma canoa só sai da aldeia com um 6.</string>
+    <string name="rule_prise_text">Cair bem em cima de uma canoa adversária manda ela de volta para a aldeia.</string>
+    <string name="rule_pontons_text">Num pontão ou numa casa de saída, ninguém pode te capturar.</string>
+    <string name="rule_relance_text">Um 6 dá direito a jogar de novo; no terceiro 6 seguido, passa a vez.</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_roll">Toque no dado: sua canoa avança esse número de casas. Com um 3, ela chega!</string>
+    <string name="lesson_choose">Duas canoas: escolha qual avança. Faça chegar a que está quase lá.</string>
+    <string name="lesson_exact">Para chegar, precisa do número exato. Passou? Avance a outra canoa.</string>
+    <string name="lesson_launch">Novidade: precisa de um 6 para pôr uma canoa na água. Lance e tire-a.</string>
+    <string name="lesson_capture">Novidade: caia bem em cima de uma canoa adversária para mandá-la de volta à aldeia.</string>
+    <string name="lesson_shelter">Novidade: num pontão, ninguém pode te capturar. Fique protegido.</string>
+    <string name="lesson_again">Novidade: um 6 dá direito a jogar de novo. Tire uma canoa e lance outra vez!</string>
+    <string name="refused_already_rolled">O dado já foi lançado: toque numa canoa para avançar.</string>
+    <string name="refused_roll_first">Primeiro lance o dado.</string>
+    <string name="refused_needs_six">Precisa de um 6 para sair da aldeia.</string>
+    <string name="refused_overshoot">Passou: precisa do número exato para chegar.</string>
+    <string name="refused_arrived">Esta canoa já chegou.</string>
+    <string name="refused_no_such">Esta canoa não é sua.</string>
+    <string name="refused_not_your_turn">Espere a sua vez.</string>
+    <string name="refused_game_over">A corrida acabou.</string>
+    <string name="status_roll">Sua vez: toque no dado.</string>
+    <string name="status_roll_player">%1$s: toque no dado.</string>
+    <string name="status_choose">Você tirou %1$d: toque na canoa que avança.</string>
+    <string name="status_thinking">%1$s está pensando…</string>
+    <string name="hint_roll">Toque no dado para lançá-lo.</string>
+    <string name="hint_only">Só há uma jogada possível: ela sai sozinha.</string>
+    <string name="hint_arrive">Faça chegar a canoa que brilha: uma a menos para trazer.</string>
+    <string name="hint_capture">A canoa que brilha cai bem em cima de um adversário e o manda de volta à aldeia.</string>
+    <string name="hint_escape">A canoa que brilha está ao alcance de um adversário: afaste-a.</string>
+    <string name="hint_shelter">A canoa que brilha está ameaçada: proteja-a no pontão.</string>
+    <string name="hint_channel">Leve a canoa que brilha para a reta final: lá ninguém mais pode capturá-la.</string>
+    <string name="hint_launch">Um 6: tire uma canoa, depois você terá mais escolhas.</string>
+    <string name="hint_safe">Avance a canoa que brilha: qualquer outra jogada a deixaria ao alcance de um adversário.</string>
+    <string name="hint_advance">Sem pressa: avance a canoa que brilha, a que mais precisa.</string>
+
+    <!-- Fenêtres -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">A corrida está salva: você vai encontrá-la do jeito que deixou.</string>
+    <string name="pause_rules">Regras em jogo</string>
+    <string name="pause_base_rule">Lance o dado e avance uma canoa esse número de casas. Vence a primeira equipe que levar todas as canoas ao cais.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Recomeçar a corrida</string>
+    <string name="pause_home">Início</string>
+    <string name="seed_line">Corrida nº %1$s · impressão %2$s</string>
+    <string name="journal_title">Registro dos dados</string>
+    <string name="journal_text">O dado só depende do número da corrida: a mesma corrida dá os mesmos dados, não importa como você jogue.</string>
+    <string name="journal_empty">Nenhum lançamento ainda.</string>
+    <string name="journal_rolls">Lançamentos da corrida</string>
+    <string name="journal_counts">Quantas vezes cada face saiu</string>
+    <string name="journal_count">%1$d: ×%2$d</string>
+    <string name="journal_close">Fechar</string>
+
+    <!-- Échec -->
+    <string name="lost_title">%1$s vence esta corrida</string>
+    <string name="lost_replay">Jogar a mesma corrida de novo</string>
+    <string name="tip_shelter">Lembre-se: uma canoa ameaçada se protege num pontão.</string>
+    <string name="tip_capture">Lembre-se: uma canoa sozinha, a seis casas ou menos à frente de um adversário, pode ser capturada.</string>
+    <string name="tip_exact">Lembre-se: na reta final precisa do número exato. Enquanto isso, avance a outra canoa.</string>
+    <string name="tip_launch">Lembre-se: um 6 também serve para tirar uma canoa; quanto mais canoas na água, mais escolhas.</string>
+    <string name="tip_pace">Lembre-se: cada lançamento conta, avance a canoa que mais precisa.</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">Que corrida!</string>
+    <string name="win_title_1">Que remada!</string>
+    <string name="win_title_2">Primeiro no cais!</string>
+    <string name="win_title_3">O rio é seu!</string>
+    <string name="win_title_4">Imbatível!</string>
+    <string name="win_title_5">Deslizando!</string>
+    <string name="win_title_6">Bem conduzido!</string>
+    <string name="win_title_7">Campeão do rio!</string>
+    <string name="win_praise_3">Sem dicas e sem canoa capturada, em %1$d lançamentos: uma obra de arte.</string>
+    <string name="win_praise_hints">Vitória em %1$d lançamentos. Na próxima, tente sem dicas.</string>
+    <string name="win_praise_lost">Vitória em %1$d lançamentos. Proteja suas canoas para ganhar a 3ª estrela.</string>
+    <plurals name="win_taken">
+        <item quantity="one">%1$d canoa adversária mandada de volta à aldeia</item>
+        <item quantity="other">%1$d canoas adversárias mandadas de volta à aldeia</item>
+    </plurals>
+    <string name="win_continue">Continuar</string>
+    <string name="win_new_race">Nova corrida</string>
+    <string name="win_duo">Parabéns, jogador %1$d!</string>
+    <string name="win_chest_open">Baú da etapa «%1$s» aberto: um novo desenho de casco!</string>
+    <string name="win_unlock">No próximo desafio: %1$s</string>
+
+    <!-- Course libre -->
+    <string name="setup_duo_text">Dois jogadores no mesmo telefone: cada um com sua equipe, passem o telefone a cada vez.</string>
+    <string name="setup_opponents">No rio</string>
+    <string name="setup_length">Duração da corrida</string>
+    <string name="setup_short">Corrida curta: 2 canoas por equipe</string>
+    <string name="setup_long">Corrida longa: 4 canoas por equipe</string>
+    <string name="setup_rules">Todas as regras estão em jogo: saída com 6, capturas, pontões e jogar de novo.</string>
+    <string name="setup_play">Valendo!</string>
+    <string name="setup_resume">Retomar a corrida em andamento</string>
+    <string name="setup_score">Corridas livres: %1$d vencidas de %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efeitos sonoros</string>
+    <string name="settings_haptics">Vibração</string>
+    <string name="how_title">Como jogar</string>
+    <string name="how_1">Toque no dado e depois na canoa que avança. Dê a volta no rio, suba o seu braço e chegue ao cais com o número exato.</string>
+    <string name="how_2">As regras chegam uma a uma: a saída com 6, as capturas, os pontões e depois jogar de novo.</string>
+    <string name="how_3">A dica não joga por você: ela diz qual jogada fazer e por quê.</string>
+    <string name="how_4">Cada corrida tem seu número: o mesmo número dá exatamente os mesmos dados. O registro dos dados mostra todos.</string>
+    <string name="settings_fair">Aqui não tem anúncio, nem compra, nem vidas, nem espera, nem conta. Tudo funciona offline.</string>
+    <string name="settings_reset">Apagar meu progresso</string>
+    <string name="settings_reset_confirm">Toque de novo para apagar tudo</string>
+    <string name="settings_version">Versão %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Caderno</string>
+    <string name="album_progress">%1$d / %2$d desafios</string>
+    <string name="album_locked">Abre no desafio %1$d</string>
+    <string name="album_stamp_done">Carimbo conquistado</string>
+    <string name="album_stamp_todo">Carimbo a conquistar</string>
+    <string name="album_hulls">Desenhos de casco</string>
+    <string name="album_hulls_text">Cada baú libera um novo desenho para as suas canoas. Toque no que quiser.</string>
+    <string name="album_hull">Desenho nº %1$d</string>
+    <string name="album_hull_locked">Desenho nº %1$d, ainda fechado</string>
+    <string name="album_dice">O dado desde sempre</string>
+    <string name="album_dice_text">Cada face sai mais ou menos uma vez a cada seis: confira você mesmo.</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">melhor sequência: %1$d dia</item>
+        <item quantity="other">melhor sequência: %1$d dias</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">%1$d desafio vencido além da regata</item>
+        <item quantity="other">%1$d desafios vencidos além da regata</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma do telefone</string>
+</resources>

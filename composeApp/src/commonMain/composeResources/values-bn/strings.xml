@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যাও</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">চ্যালেঞ্জ %1$d আবার শুরু করো</string>
+    <string name="home_daily_locked">%1$dটি চ্যালেঞ্জের পরে আজকের দৌড়</string>
+    <string name="home_daily_done">আজকের দৌড় জেতা হয়েছে</string>
+    <string name="upcoming">শিগগিরই: %1$s (চ্যালেঞ্জ %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">আর %1$dটি চ্যালেঞ্জ পরে সিন্দুক</item>
+        <item quantity="other">আর %1$dটি চ্যালেঞ্জ পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">ছোট শাখানদী</string>
+    <string name="stage_1">ঘাট</string>
+    <string name="stage_2">খরস্রোত</string>
+    <string name="stage_3">হাটের ভাসমান ঘাট</string>
+    <string name="stage_4">জল-উৎসব</string>
+    <string name="stage_5">বড় নৌকাবাইচ</string>
+
+    <!-- Barre de course -->
+    <string name="game_challenge">চ্যালেঞ্জ %1$d</string>
+    <string name="game_daily">আজকের দৌড়</string>
+    <string name="game_free">মুক্ত দৌড়</string>
+    <string name="game_duo">দুজনে</string>
+    <string name="game_hard">কঠিন চ্যালেঞ্জ</string>
+    <string name="game_beyond">নৌকাবাইচ পেরিয়ে</string>
+    <string name="game_pause">বিরতি</string>
+    <plurals name="game_pirogues">
+        <item quantity="one">প্রতি দলে %1$dটি ডিঙি</item>
+        <item quantity="other">প্রতি দলে %1$dটি ডিঙি</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_hint">ইঙ্গিত</string>
+    <string name="tool_journal">ছক্কার খাতা</string>
+    <string name="tool_restart">নতুন করে শুরু</string>
+
+    <!-- Camps, joueurs, plateau -->
+    <string name="camp_etoile">তারা</string>
+    <string name="camp_lune">চাঁদ</string>
+    <string name="camp_poisson">মাছ</string>
+    <string name="camp_losange">রুইতন</string>
+    <string name="player_name">খেলোয়াড় %1$d</string>
+    <string name="you">তুমি</string>
+    <string name="seat_label">%1$s, %2$s দল: গ্রামে %3$d, পৌঁছেছে %4$d</string>
+    <string name="seat_turn">এখন চাল</string>
+    <string name="die_label">ছক্কা</string>
+    <string name="die_roll">ছক্কা ছোড়ো</string>
+    <string name="die_face">ছক্কায় উঠেছে %1$d</string>
+    <string name="pirogue_label">%2$s দলের ডিঙি %1$d</string>
+    <string name="where_home">গ্রামে</string>
+    <string name="where_loop">ঘর %1$d</string>
+    <string name="where_channel">ফেরার খালে, লক্ষ্য থেকে %1$d ঘর দূরে</string>
+    <string name="where_finish">পৌঁছে গেছে</string>
+    <string name="move_to">এগোবে: %1$s</string>
+    <string name="bubble_again">আবার!</string>
+    <string name="bubble_no_move">কোনো চাল নেই</string>
+    <string name="bubble_third_six">তিনবার 6: পালা বদল</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_yaya">ইয়াইয়া</string>
+    <string name="opponent_fatou">ফাতু</string>
+    <string name="opponent_sekou">সেকু কাকা</string>
+    <string name="opponent_adjoa">আদজোয়া মা</string>
+    <string name="opponent_yaya_text">ছোট্ট মাঝি: যেমন খুশি বৈঠা বায়।</string>
+    <string name="opponent_fatou_text">সবসময় তাড়াহুড়ো: সামনের ডিঙিটাই ঠেলে, বাকিগুলো ভুলে যায়।</string>
+    <string name="opponent_sekou_text">সাবধানী: সুযোগ পেলেই ধরে, নাগালের মধ্যে কিছু ফেলে রাখে না।</string>
+    <string name="opponent_adjoa_text">নদীর সবচেয়ে প্রবীণ: প্রতিটা চাল মেপে দেখে, ঠিক ইঙ্গিতের মতো।</string>
+
+    <!-- Règles -->
+    <string name="rule_sortie">6 উঠলে বেরোনো</string>
+    <string name="rule_prise">ধরা</string>
+    <string name="rule_pontons">ভাসমান ঘাট</string>
+    <string name="rule_relance">আবার ছোড়া</string>
+    <string name="rule_sortie_text">ডিঙি শুধু 6 উঠলেই গ্রাম ছেড়ে বেরোয়।</string>
+    <string name="rule_prise_text">ঠিক প্রতিপক্ষের ডিঙির ঘরে পড়লে সেটা নিজের গ্রামে ফিরে যায়।</string>
+    <string name="rule_pontons_text">ভাসমান ঘাটে বা শুরুর ঘরে কেউ তোমাকে ধরতে পারে না।</string>
+    <string name="rule_relance_text">6 উঠলে আবার ছোড়ো; টানা তৃতীয় 6-এ পালা চলে যায়।</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_roll">ছক্কা ছোঁও: তোমার ডিঙি ততগুলো ঘর এগোবে। 3 উঠলেই পৌঁছে যাবে!</string>
+    <string name="lesson_choose">দুটো ডিঙি: কোনটা এগোবে বেছে নাও। যেটা প্রায় পৌঁছে গেছে, সেটাকে পৌঁছে দাও।</string>
+    <string name="lesson_exact">পৌঁছতে ঠিক ঠিক সংখ্যা লাগে। বেশি উঠেছে? বরং অন্য ডিঙিটা এগোও।</string>
+    <string name="lesson_launch">নতুন: ডিঙি জলে নামাতে 6 লাগে। ছোড়ো, তারপর বের করো।</string>
+    <string name="lesson_capture">নতুন: ঠিক প্রতিপক্ষের ডিঙির ঘরে পড়ো, সেটা নিজের গ্রামে ফিরে যাবে।</string>
+    <string name="lesson_shelter">নতুন: ভাসমান ঘাটে কেউ তোমাকে ধরতে পারে না। সেখানে আশ্রয় নাও।</string>
+    <string name="lesson_again">নতুন: 6 উঠলে আবার ছোড়ো। একটা ডিঙি বের করো, তারপর আবার ছোড়ো!</string>
+    <string name="refused_already_rolled">ছক্কা ছোড়া হয়ে গেছে: এগোতে একটা ডিঙি ছোঁও।</string>
+    <string name="refused_roll_first">আগে ছক্কা ছোড়ো।</string>
+    <string name="refused_needs_six">গ্রাম থেকে বেরোতে 6 লাগে।</string>
+    <string name="refused_overshoot">বেশি হয়ে গেছে: পৌঁছতে ঠিক ঠিক সংখ্যা লাগে।</string>
+    <string name="refused_arrived">এই ডিঙি আগেই পৌঁছে গেছে।</string>
+    <string name="refused_no_such">এই ডিঙি তোমার নয়।</string>
+    <string name="refused_not_your_turn">তোমার পালার জন্য অপেক্ষা করো।</string>
+    <string name="refused_game_over">দৌড় শেষ।</string>
+    <string name="status_roll">তোমার পালা: ছক্কা ছোঁও।</string>
+    <string name="status_roll_player">%1$s: ছক্কা ছোঁও।</string>
+    <string name="status_choose">তোমার উঠেছে %1$d: যে ডিঙি এগোবে সেটা ছোঁও।</string>
+    <string name="status_thinking">%1$s ভাবছে…</string>
+    <string name="hint_roll">ছক্কা ছুড়তে সেটা ছোঁও।</string>
+    <string name="hint_only">একটাই চাল সম্ভব: সেটা নিজেই হয়ে যাবে।</string>
+    <string name="hint_arrive">জ্বলজ্বলে ডিঙিটা পৌঁছে দাও: আনার জন্য একটা কম থাকবে।</string>
+    <string name="hint_capture">জ্বলজ্বলে ডিঙিটা ঠিক প্রতিপক্ষের ঘরে পড়ে, তাকে গ্রামে ফেরত পাঠায়।</string>
+    <string name="hint_escape">জ্বলজ্বলে ডিঙিটা প্রতিপক্ষের নাগালে: সেটা দূরে সরাও।</string>
+    <string name="hint_shelter">জ্বলজ্বলে ডিঙিটা বিপদে: ভাসমান ঘাটে আশ্রয় দাও।</string>
+    <string name="hint_channel">জ্বলজ্বলে ডিঙিটা ফেরার খালে ঢোকাও: সেখানে আর কেউ ধরতে পারবে না।</string>
+    <string name="hint_launch">6 উঠেছে: একটা ডিঙি বের করো, পরে বেশি বিকল্প পাবে।</string>
+    <string name="hint_safe">জ্বলজ্বলে ডিঙিটা এগোও: অন্য যেকোনো চাল সেটাকে প্রতিপক্ষের নাগালে রেখে দেবে।</string>
+    <string name="hint_advance">তাড়া নেই: জ্বলজ্বলে ডিঙিটা এগোও, ওটারই সবচেয়ে দরকার।</string>
+
+    <!-- Fenêtres -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">দৌড় সেভ করা আছে: যেমন রেখে গেছ তেমনই পাবে।</string>
+    <string name="pause_rules">চালু নিয়ম</string>
+    <string name="pause_base_rule">ছক্কা ছোড়ো আর একটা ডিঙি ততগুলো ঘর এগোও। যে দল সবার আগে সব ডিঙি ঘাটে ফেরায়, সে জেতে।</string>
+    <string name="pause_resume">চালিয়ে যাও</string>
+    <string name="pause_restart">দৌড় নতুন করে শুরু</string>
+    <string name="pause_home">হোম</string>
+    <string name="seed_line">দৌড় নং %1$s · ছাপ %2$s</string>
+    <string name="journal_title">ছক্কার খাতা</string>
+    <string name="journal_text">ছক্কা শুধু দৌড়ের নম্বরের ওপর নির্ভর করে: একই দৌড়ে একই ছক্কা ওঠে, তুমি যেভাবেই খেলো।</string>
+    <string name="journal_empty">এখনও কোনো ছোড়া হয়নি।</string>
+    <string name="journal_rolls">এই দৌড়ের ছোড়া</string>
+    <string name="journal_counts">প্রতিটা দিক কতবার উঠেছে</string>
+    <string name="journal_count">%1$d: %2$d বার</string>
+    <string name="journal_close">বন্ধ করো</string>
+
+    <!-- Échec -->
+    <string name="lost_title">এই দৌড় জিতল %1$s</string>
+    <string name="lost_replay">একই দৌড় আবার খেলো</string>
+    <string name="tip_shelter">মনে রেখো: বিপদে পড়া ডিঙি ভাসমান ঘাটে আশ্রয় নেয়।</string>
+    <string name="tip_capture">মনে রেখো: একা থাকা ডিঙি, প্রতিপক্ষের ছয় ঘর বা তার কম সামনে থাকলে, ধরা পড়তে পারে।</string>
+    <string name="tip_exact">মনে রেখো: ফেরার খালে ঠিক ঠিক সংখ্যা লাগে। ততক্ষণ অন্য ডিঙিটা এগোও।</string>
+    <string name="tip_launch">মনে রেখো: 6 দিয়ে ডিঙিও বের করা যায়; জলে যত বেশি, বিকল্পও তত বেশি।</string>
+    <string name="tip_pace">মনে রেখো: প্রতিটা ছোড়া গুরুত্বপূর্ণ, যে ডিঙির সবচেয়ে দরকার সেটা এগোও।</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">দারুণ দৌড়!</string>
+    <string name="win_title_1">কী বৈঠা বাইলে!</string>
+    <string name="win_title_2">সবার আগে ঘাটে!</string>
+    <string name="win_title_3">নদী এখন তোমার!</string>
+    <string name="win_title_4">অপ্রতিরোধ্য!</string>
+    <string name="win_title_5">তরতরিয়ে চলল!</string>
+    <string name="win_title_6">চমৎকার হাল ধরা!</string>
+    <string name="win_title_7">নদীর চ্যাম্পিয়ন!</string>
+    <string name="win_praise_3">কোনো ইঙ্গিত ছাড়া, একটাও ডিঙি না হারিয়ে, %1$d বার ছুড়ে: অসাধারণ।</string>
+    <string name="win_praise_hints">%1$d বার ছুড়ে জয়। পরের বার ইঙ্গিত ছাড়া চেষ্টা করো।</string>
+    <string name="win_praise_lost">%1$d বার ছুড়ে জয়। তৃতীয় তারার জন্য ডিঙিগুলো নিরাপদে রাখো।</string>
+    <plurals name="win_taken">
+        <item quantity="one">প্রতিপক্ষের %1$dটি ডিঙি গ্রামে ফেরত পাঠানো হয়েছে</item>
+        <item quantity="other">প্রতিপক্ষের %1$dটি ডিঙি গ্রামে ফেরত পাঠানো হয়েছে</item>
+    </plurals>
+    <string name="win_continue">এগিয়ে চলো</string>
+    <string name="win_new_race">নতুন দৌড়</string>
+    <string name="win_duo">সাবাশ, খেলোয়াড় %1$d!</string>
+    <string name="win_chest_open">“%1$s” পর্বের সিন্দুক খুলেছে: ডিঙির নতুন নকশা!</string>
+    <string name="win_unlock">পরের চ্যালেঞ্জে: %1$s</string>
+
+    <!-- Course libre -->
+    <string name="setup_duo_text">একই ফোনে দুজন খেলোয়াড়: প্রত্যেকের নিজের দল, প্রতি পালায় ফোন হাতবদল করো।</string>
+    <string name="setup_opponents">নদীতে</string>
+    <string name="setup_length">দৌড়ের দৈর্ঘ্য</string>
+    <string name="setup_short">ছোট দৌড়: প্রতি দলে 2টি ডিঙি</string>
+    <string name="setup_long">বড় দৌড়: প্রতি দলে 4টি ডিঙি</string>
+    <string name="setup_rules">সব নিয়ম চালু: 6 উঠলে বেরোনো, ধরা, ভাসমান ঘাট আর আবার ছোড়া।</string>
+    <string name="setup_play">বৈঠা হাতে, চলো!</string>
+    <string name="setup_resume">চলতি দৌড় চালিয়ে যাও</string>
+    <string name="setup_score">মুক্ত দৌড়: %2$dটির মধ্যে %1$dটি জেতা</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবে</string>
+    <string name="how_1">ছক্কা ছোঁও, তারপর যে ডিঙি এগোবে সেটা। নদী ঘুরে এসো, নিজের শাখায় উজান বাও, আর ঠিক সংখ্যায় ঘাটে পৌঁছাও।</string>
+    <string name="how_2">নিয়ম আসে একে একে: 6 উঠলে বেরোনো, ধরা, ভাসমান ঘাট, তারপর আবার ছোড়া।</string>
+    <string name="how_3">ইঙ্গিত তোমার হয়ে খেলে না: কোন চাল দিতে হবে আর কেন, সেটা বলে।</string>
+    <string name="how_4">প্রতিটা দৌড়ের নিজের নম্বর আছে: একই নম্বর হুবহু একই ছক্কা দেয়। ছক্কার খাতায় সব দেখা যায়।</string>
+    <string name="settings_fair">এখানে বিজ্ঞাপন নেই, কেনাকাটা নেই, লাইফ নেই, অপেক্ষা নেই, অ্যাকাউন্ট নেই। সবকিছু অফলাইনে চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছে দাও</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছোঁও</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">খাতা</string>
+    <string name="album_progress">%1$d / %2$d চ্যালেঞ্জ</string>
+    <string name="album_locked">চ্যালেঞ্জ %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">ছাপ পাওয়া গেছে</string>
+    <string name="album_stamp_todo">ছাপ জেতা বাকি</string>
+    <string name="album_hulls">ডিঙির নকশা</string>
+    <string name="album_hulls_text">প্রতিটা সিন্দুক তোমার ডিঙির জন্য নতুন নকশা খোলে। যেটা চাও সেটা ছোঁও।</string>
+    <string name="album_hull">নকশা নং %1$d</string>
+    <string name="album_hull_locked">নকশা নং %1$d, এখনও বন্ধ</string>
+    <string name="album_dice">শুরু থেকে ছক্কা</string>
+    <string name="album_dice_text">প্রতিটা দিক মোটামুটি ছয়বারে একবার ওঠে: নিজেই যাচাই করো।</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা ধারা: %1$d দিন</item>
+        <item quantity="other">সেরা ধারা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">নৌকাবাইচ পেরিয়ে %1$dটি চ্যালেঞ্জ জেতা</item>
+        <item quantity="other">নৌকাবাইচ পেরিয়ে %1$dটি চ্যালেঞ্জ জেতা</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>

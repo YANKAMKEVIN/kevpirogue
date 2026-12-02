@@ -34,6 +34,7 @@ import dev.kevin.kevpirogue.presentation.navigation.AppNavigator
 import dev.kevin.kevpirogue.presentation.settings.SettingsViewModel
 import dev.kevin.kevpirogue.presentation.setup.SetupViewModel
 import dev.kevin.kevpirogue.scene.Timing
+import dev.kevin.kit.i18n.LanguagePreference
 import dev.kevin.kit.ui.PlatformServices
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
@@ -47,6 +48,7 @@ fun platformModule(
     module {
         single { services }
         single { services.store }
+        single { LanguagePreference(services.store) }
         single { services.haptics }
         single { services.sounds }
         single { config }

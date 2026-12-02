@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan tantangan %1$d</string>
+    <string name="home_daily_locked">Balapan hari ini setelah %1$d tantangan</string>
+    <string name="home_daily_done">Balapan hari ini dimenangkan</string>
+    <string name="upcoming">Segera: %1$s (tantangan %2$d)</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti dalam %1$d tantangan</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">Anak Sungai Kecil</string>
+    <string name="stage_1">Dermaga</string>
+    <string name="stage_2">Jeram</string>
+    <string name="stage_3">Ponton Pasar</string>
+    <string name="stage_4">Pesta Air</string>
+    <string name="stage_5">Regata Akbar</string>
+
+    <!-- Barre de course -->
+    <string name="game_challenge">Tantangan %1$d</string>
+    <string name="game_daily">Balapan hari ini</string>
+    <string name="game_free">Balapan bebas</string>
+    <string name="game_duo">Berdua</string>
+    <string name="game_hard">Tantangan sulit</string>
+    <string name="game_beyond">Setelah regata</string>
+    <string name="game_pause">Jeda</string>
+    <plurals name="game_pirogues">
+        <item quantity="other">%1$d perahu per tim</item>
+    </plurals>
+
+    <!-- Outils -->
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_journal">Catatan dadu</string>
+    <string name="tool_restart">Mulai ulang</string>
+
+    <!-- Camps, joueurs, plateau -->
+    <string name="camp_etoile">bintang</string>
+    <string name="camp_lune">bulan</string>
+    <string name="camp_poisson">ikan</string>
+    <string name="camp_losange">wajik</string>
+    <string name="player_name">Pemain %1$d</string>
+    <string name="you">Kamu</string>
+    <string name="seat_label">%1$s, tim %2$s: di desa %3$d, sampai %4$d</string>
+    <string name="seat_turn">sedang giliran</string>
+    <string name="die_label">Dadu</string>
+    <string name="die_roll">Lempar dadu</string>
+    <string name="die_face">Dadu menunjukkan %1$d</string>
+    <string name="pirogue_label">Perahu %1$d tim %2$s</string>
+    <string name="where_home">di desa</string>
+    <string name="where_loop">kotak %1$d</string>
+    <string name="where_channel">di jalur pulang, %1$d lagi ke garis akhir</string>
+    <string name="where_finish">sampai</string>
+    <string name="move_to">maju ke: %1$s</string>
+    <string name="bubble_again">Lagi!</string>
+    <string name="bubble_no_move">Tak ada langkah</string>
+    <string name="bubble_third_six">Tiga kali 6: ganti giliran</string>
+
+    <!-- Adversaires -->
+    <string name="opponent_yaya">Yaya</string>
+    <string name="opponent_fatou">Fatou</string>
+    <string name="opponent_sekou">Om Sékou</string>
+    <string name="opponent_adjoa">Mama Adjoa</string>
+    <string name="opponent_yaya_text">Si pendayung cilik: mendayung asal saja.</string>
+    <string name="opponent_fatou_text">Selalu buru-buru: ia mendorong perahu terdepannya dan lupa yang lain.</string>
+    <string name="opponent_sekou_text">Hati-hati: ia memakan kalau bisa dan tak membiarkan apa pun dalam jangkauan.</string>
+    <string name="opponent_adjoa_text">Sesepuh sungai: ia menimbang setiap langkah, persis seperti petunjuk.</string>
+
+    <!-- Règles -->
+    <string name="rule_sortie">Keluar dengan 6</string>
+    <string name="rule_prise">Memakan</string>
+    <string name="rule_pontons">Ponton</string>
+    <string name="rule_relance">Lempar lagi</string>
+    <string name="rule_sortie_text">Perahu hanya bisa keluar dari desanya dengan angka 6.</string>
+    <string name="rule_prise_text">Mendarat tepat di perahu lawan mengirimnya kembali ke desanya.</string>
+    <string name="rule_pontons_text">Di ponton atau kotak awal, tak ada yang bisa memakanmu.</string>
+    <string name="rule_relance_text">Angka 6 memberimu lemparan lagi; pada 6 ketiga berturut-turut, giliran berpindah.</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_roll">Sentuh dadu: perahumu maju sebanyak itu. Angka 3 membuatnya sampai!</string>
+    <string name="lesson_choose">Dua perahu: pilih yang maju. Bawa sampai yang hampir tiba.</string>
+    <string name="lesson_exact">Untuk sampai, angkanya harus pas. Kebesaran? Majukan perahu yang lain saja.</string>
+    <string name="lesson_launch">Baru: perlu angka 6 untuk menurunkan perahu ke air. Lempar, lalu keluarkan.</string>
+    <string name="lesson_capture">Baru: mendaratlah tepat di perahu lawan untuk mengirimnya kembali ke desanya.</string>
+    <string name="lesson_shelter">Baru: di ponton, tak ada yang bisa memakanmu. Berlindunglah.</string>
+    <string name="lesson_again">Baru: angka 6 memberimu lemparan lagi. Keluarkan perahu, lalu lempar lagi!</string>
+    <string name="refused_already_rolled">Dadu sudah dilempar: sentuh perahu untuk maju.</string>
+    <string name="refused_roll_first">Lempar dadu dulu.</string>
+    <string name="refused_needs_six">Perlu angka 6 untuk keluar dari desa.</string>
+    <string name="refused_overshoot">Kebesaran: angkanya harus pas untuk sampai.</string>
+    <string name="refused_arrived">Perahu ini sudah sampai.</string>
+    <string name="refused_no_such">Perahu ini bukan milikmu.</string>
+    <string name="refused_not_your_turn">Tunggu giliranmu.</string>
+    <string name="refused_game_over">Balapan sudah selesai.</string>
+    <string name="status_roll">Giliranmu: sentuh dadu.</string>
+    <string name="status_roll_player">%1$s: sentuh dadu.</string>
+    <string name="status_choose">Kamu dapat %1$d: sentuh perahu yang maju.</string>
+    <string name="status_thinking">%1$s sedang berpikir…</string>
+    <string name="hint_roll">Sentuh dadu untuk melemparnya.</string>
+    <string name="hint_only">Hanya satu langkah yang mungkin: jalan sendiri.</string>
+    <string name="hint_arrive">Bawa sampai perahu yang bersinar: berkurang satu lagi.</string>
+    <string name="hint_capture">Perahu yang bersinar mendarat tepat di lawan dan mengirimnya kembali ke desa.</string>
+    <string name="hint_escape">Perahu yang bersinar ada dalam jangkauan lawan: jauhkan.</string>
+    <string name="hint_shelter">Perahu yang bersinar terancam: lindungi di ponton.</string>
+    <string name="hint_channel">Bawa perahu yang bersinar ke jalur pulang: di sana tak ada yang bisa memakannya.</string>
+    <string name="hint_launch">Angka 6: keluarkan perahu, nanti pilihanmu lebih banyak.</string>
+    <string name="hint_safe">Majukan perahu yang bersinar: langkah lain akan membiarkannya dalam jangkauan lawan.</string>
+    <string name="hint_advance">Tak perlu buru-buru: majukan perahu yang bersinar, yang paling membutuhkannya.</string>
+
+    <!-- Fenêtres -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Balapan tersimpan: kamu akan menemukannya persis seperti tadi.</string>
+    <string name="pause_rules">Aturan yang berlaku</string>
+    <string name="pause_base_rule">Lempar dadu dan majukan perahu sebanyak angkanya. Tim pertama yang membawa semua perahunya ke dermaga menang.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Mulai ulang balapan</string>
+    <string name="pause_home">Beranda</string>
+    <string name="seed_line">Balapan no. %1$s · sidik %2$s</string>
+    <string name="journal_title">Catatan dadu</string>
+    <string name="journal_text">Dadu hanya bergantung pada nomor balapan: balapan yang sama memberi dadu yang sama, bagaimanapun kamu bermain.</string>
+    <string name="journal_empty">Belum ada lemparan.</string>
+    <string name="journal_rolls">Lemparan balapan ini</string>
+    <string name="journal_counts">Berapa kali tiap sisi keluar</string>
+    <string name="journal_count">%1$d: %2$d kali</string>
+    <string name="journal_close">Tutup</string>
+
+    <!-- Échec -->
+    <string name="lost_title">%1$s memenangkan balapan ini</string>
+    <string name="lost_replay">Ulangi balapan yang sama</string>
+    <string name="tip_shelter">Ingat: perahu yang terancam berlindung di ponton.</string>
+    <string name="tip_capture">Ingat: perahu yang sendirian, enam kotak atau kurang di depan lawan, bisa dimakan.</string>
+    <string name="tip_exact">Ingat: di jalur pulang angkanya harus pas. Sambil menunggu, majukan perahu yang lain.</string>
+    <string name="tip_launch">Ingat: angka 6 juga untuk mengeluarkan perahu; makin banyak di air, makin banyak pilihan.</string>
+    <string name="tip_pace">Ingat: setiap lemparan berarti, majukan perahu yang paling membutuhkannya.</string>
+
+    <!-- Victoire : titres et phrase sur la performance -->
+    <string name="win_title_0">Balapan yang hebat!</string>
+    <string name="win_title_1">Dayungan mantap!</string>
+    <string name="win_title_2">Pertama di dermaga!</string>
+    <string name="win_title_3">Sungai ini milikmu!</string>
+    <string name="win_title_4">Tak terkalahkan!</string>
+    <string name="win_title_5">Meluncur mulus!</string>
+    <string name="win_title_6">Kemudi jitu!</string>
+    <string name="win_title_7">Juara sungai!</string>
+    <string name="win_praise_3">Tanpa petunjuk dan tanpa perahu dimakan, dalam %1$d lemparan: luar biasa.</string>
+    <string name="win_praise_hints">Menang dalam %1$d lemparan. Lain kali, coba tanpa petunjuk.</string>
+    <string name="win_praise_lost">Menang dalam %1$d lemparan. Jaga perahumu tetap aman untuk bintang ke-3.</string>
+    <plurals name="win_taken">
+        <item quantity="other">%1$d perahu lawan dikirim kembali ke desa</item>
+    </plurals>
+    <string name="win_continue">Lanjut</string>
+    <string name="win_new_race">Balapan baru</string>
+    <string name="win_duo">Hebat, pemain %1$d!</string>
+    <string name="win_chest_open">Peti tahap “%1$s” terbuka: motif lambung baru!</string>
+    <string name="win_unlock">Di tantangan berikutnya: %1$s</string>
+
+    <!-- Course libre -->
+    <string name="setup_duo_text">Dua pemain di satu ponsel: masing-masing satu tim, gantian pegang tiap giliran.</string>
+    <string name="setup_opponents">Di sungai</string>
+    <string name="setup_length">Panjang balapan</string>
+    <string name="setup_short">Balapan pendek: 2 perahu per tim</string>
+    <string name="setup_long">Balapan panjang: 4 perahu per tim</string>
+    <string name="setup_rules">Semua aturan berlaku: keluar dengan 6, memakan, ponton, dan lempar lagi.</string>
+    <string name="setup_play">Siap, dayung!</string>
+    <string name="setup_resume">Lanjutkan balapan yang berjalan</string>
+    <string name="setup_score">Balapan bebas: menang %1$d dari %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getar</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Sentuh dadu, lalu perahu yang maju. Kelilingi sungai, naiki anak sungaimu sendiri, dan sampai di dermaga dengan angka yang pas.</string>
+    <string name="how_2">Aturan datang satu per satu: keluar dengan 6, memakan, ponton, lalu lempar lagi.</string>
+    <string name="how_3">Petunjuk tidak bermain untukmu: ia memberi tahu langkah mana dan alasannya.</string>
+    <string name="how_4">Setiap balapan punya nomor: nomor yang sama memberi dadu yang persis sama. Catatan dadu menampilkan semuanya.</string>
+    <string name="settings_fair">Di sini tak ada iklan, pembelian, nyawa, waktu tunggu, atau akun. Semuanya bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus progresku</string>
+    <string name="settings_reset_confirm">Sentuh lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Buku catatan</string>
+    <string name="album_progress">%1$d / %2$d tantangan</string>
+    <string name="album_locked">Terbuka di tantangan %1$d</string>
+    <string name="album_stamp_done">Cap didapat</string>
+    <string name="album_stamp_todo">Cap belum didapat</string>
+    <string name="album_hulls">Motif lambung</string>
+    <string name="album_hulls_text">Setiap peti membuka motif baru untuk perahumu. Sentuh yang kamu mau.</string>
+    <string name="album_hull">Motif no. %1$d</string>
+    <string name="album_hull_locked">Motif no. %1$d, masih terkunci</string>
+    <string name="album_dice">Dadu sepanjang masa</string>
+    <string name="album_dice_text">Setiap sisi keluar kira-kira sekali dalam enam lemparan: buktikan sendiri.</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">%1$d tantangan dimenangkan setelah regata</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>
