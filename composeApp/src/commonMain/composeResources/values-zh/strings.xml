@@ -3,7 +3,7 @@
     <string name="back">返回</string>
 
     <!-- Accueil -->
-    <string name="home_resume">继续第 %1$d 个挑战</string>
+    <string name="home_play">划桨</string>
     <string name="home_daily_locked">完成 %1$d 个挑战后开放每日竞赛</string>
     <string name="home_daily_done">今日竞赛已获胜</string>
     <string name="upcoming">即将登场：%1$s（第 %2$d 个挑战）</string>

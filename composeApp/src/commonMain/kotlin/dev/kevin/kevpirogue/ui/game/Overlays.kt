@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -51,8 +53,8 @@ import dev.kevin.kevpirogue.ui.components.Portrait
 import dev.kevin.kevpirogue.ui.text.label
 import dev.kevin.kevpirogue.ui.text.text
 import dev.kevin.kevpirogue.ui.theme.Dimens
-import dev.kevin.kevpirogue.ui.theme.FleuveColors
 import dev.kevin.kevpirogue.ui.theme.FleuveTheme
+import dev.kevin.kevpirogue.ui.theme.ProueColors
 import dev.kevin.kevpirogue.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
@@ -66,13 +68,13 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(FleuveColors.Scrim)
+            .background(ProueColors.Voile)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
 }
 
-/** Fenêtre centrée sur le voile, de largeur bornée. */
+/** Fenêtre centrée sur le voile, de largeur bornée ; elle défile si l'écran est trop bas (téléphone couché). */
 @Composable
 private fun CenterPanel(
     tag: String,
@@ -80,13 +82,14 @@ private fun CenterPanel(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Scrim(Modifier.testTag(tag), onDismiss = onDismiss) {
-        Panel(
+        Box(
             Modifier
                 .align(Alignment.Center)
-                .padding(Spacing.xl)
-                .widthIn(max = Dimens.menuMaxWidth)
-                .fillMaxWidth(),
-        ) { content() }
+                .verticalScroll(rememberScrollState())
+                .padding(Spacing.xl),
+        ) {
+            Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { content() }
+        }
     }
 }
 
@@ -103,7 +106,10 @@ private fun Body(
     Text(text, style = FleuveTheme.type.body, textAlign = TextAlign.Center, modifier = modifier.fillMaxWidth())
 }
 
-/** Pause : reprendre est le geste évident (toucher à côté reprend aussi) ; les règles en jeu sont rappelées. */
+/**
+ * Pause : reprendre est le geste évident, en premier (toucher à côté reprend aussi) ; les règles en jeu
+ * sont rappelées dessous.
+ */
 @Composable
 fun PauseSheet(
     state: GameUiState,
@@ -112,11 +118,6 @@ fun PauseSheet(
     CenterPanel("pause-fenetre", onDismiss = { onEvent(GameEvent.ResumeClicked) }) {
         Title(stringResource(Res.string.pause_title))
         Body(stringResource(Res.string.pause_saved))
-        Text(stringResource(Res.string.pause_rules), style = FleuveTheme.type.bodyStrong)
-        Text("• " + stringResource(Res.string.pause_base_rule), style = FleuveTheme.type.label)
-        Rule.entries.filter { it in state.race.config.rules }.forEach {
-            Text("• " + stringResource(it.label) + " : " + stringResource(it.text), style = FleuveTheme.type.label)
-        }
         AppButton(
             stringResource(Res.string.pause_resume),
             { onEvent(GameEvent.ResumeClicked) },
@@ -130,6 +131,11 @@ fun PauseSheet(
             Modifier.fillMaxWidth().testTag("accueil"),
             small = true,
         )
+        Text(stringResource(Res.string.pause_rules), style = FleuveTheme.type.bodyStrong)
+        Text("• " + stringResource(Res.string.pause_base_rule), style = FleuveTheme.type.label)
+        Rule.entries.filter { it in state.race.config.rules }.forEach {
+            Text("• " + stringResource(it.label) + " : " + stringResource(it.text), style = FleuveTheme.type.label)
+        }
         SeedLine(state.seed, state.fingerprint)
     }
 }

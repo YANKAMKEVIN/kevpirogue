@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -57,14 +56,17 @@ import dev.kevin.kevpirogue.resources.stars
 import dev.kevin.kevpirogue.ui.components.FleuveIcons
 import dev.kevin.kevpirogue.ui.components.MenuScaffold
 import dev.kevin.kevpirogue.ui.components.Panel
-import dev.kevin.kevpirogue.ui.components.ProgressPill
+import dev.kevin.kevpirogue.ui.components.ProgressGauge
 import dev.kevin.kevpirogue.ui.game.drawDieFace
 import dev.kevin.kevpirogue.ui.game.drawEmblem
 import dev.kevin.kevpirogue.ui.game.drawPirogue
+import dev.kevin.kevpirogue.ui.proue.CoinsCoupes
+import dev.kevin.kevpirogue.ui.proue.PetitsCoinsCoupes
 import dev.kevin.kevpirogue.ui.text.stageName
 import dev.kevin.kevpirogue.ui.theme.Dimens
 import dev.kevin.kevpirogue.ui.theme.FleuveColors
 import dev.kevin.kevpirogue.ui.theme.FleuveTheme
+import dev.kevin.kevpirogue.ui.theme.ProueColors
 import dev.kevin.kevpirogue.ui.theme.Spacing
 import dev.kevin.kevpirogue.ui.theme.colors
 import org.jetbrains.compose.resources.pluralStringResource
@@ -114,13 +116,12 @@ fun AlbumScreenContent(
 @Composable
 private fun Stage(card: StageCard) {
     val reached = card.won > 0 || card.current
-    val shape = RoundedCornerShape(Dimens.cardRadius)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(if (reached) FleuveColors.Paper else FleuveColors.SandDeep)
-            .border(Dimens.border, if (card.current) FleuveColors.Action else FleuveColors.SandLine, shape)
+            .clip(CoinsCoupes)
+            .background(if (reached) ProueColors.Bois else ProueColors.Bois.copy(alpha = LOCKED_PLANK))
+            .border(Dimens.border, if (card.current) ProueColors.Frise else ProueColors.BoisJoint, CoinsCoupes)
             .padding(Spacing.m)
             .testTag("etape-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
@@ -128,9 +129,12 @@ private fun Stage(card: StageCard) {
     ) {
         Stamp(card)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Text(stringResource(stageName(card.index)), style = FleuveTheme.type.heading)
+            Text(
+                stringResource(stageName(card.index)),
+                style = FleuveTheme.type.heading.copy(color = if (card.current) ProueColors.Frise else ProueColors.Chaux),
+            )
             if (reached) {
-                ProgressPill(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+                ProgressGauge(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
                 Text(
                     stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),
@@ -153,12 +157,13 @@ private fun Stamp(card: StageCard) {
             Canvas(Modifier.size(Dimens.stamp).rotate(STAMP_TILT).clearAndSetSemantics {}) {
                 val r = size.minDimension / 2
                 val c = Offset(size.width / 2, size.height / 2)
+                drawCircle(ProueColors.Chaux, r * OUTER, c)
                 drawCircle(camp.colors.dark, r * OUTER, c, style = Stroke(r * RING))
                 drawCircle(camp.colors.dark, r * INNER, c, style = Stroke(r * THIN))
                 drawEmblem(camp, c, r * SYMBOL, camp.colors.dark)
             }
         } else {
-            Icon(FleuveIcons.Lock, contentDescription = null, tint = FleuveColors.InkFaint, modifier = Modifier.size(Dimens.icon))
+            Icon(FleuveIcons.Lock, contentDescription = null, tint = ProueColors.ChauxPassee, modifier = Modifier.size(Dimens.icon))
         }
     }
 }
@@ -189,13 +194,13 @@ private fun HullSwatch(
 ) {
     val label =
         if (open) stringResource(Res.string.album_hull, index + 1) else stringResource(Res.string.album_hull_locked, index + 1)
-    val shape = RoundedCornerShape(Dimens.chip / 2)
+    val shape = PetitsCoinsCoupes
     Box(
         Modifier
             .size(Dimens.hullSwatch)
             .clip(shape)
             .background(FleuveColors.Water)
-            .border(if (chosen) Dimens.border * 2 else Dimens.border, if (chosen) FleuveColors.Action else FleuveColors.SandLine, shape)
+            .border(if (chosen) Dimens.border * 2 else Dimens.border, if (chosen) ProueColors.Frise else ProueColors.BoisJoint, shape)
             .selectable(chosen, enabled = open, role = Role.RadioButton, onClick = onClick)
             .testTag("motif-$index")
             .semantics { contentDescription = label },
@@ -210,7 +215,7 @@ private fun HullSwatch(
             Icon(
                 FleuveIcons.Check,
                 contentDescription = null,
-                tint = FleuveColors.Action,
+                tint = ProueColors.Bois,
                 modifier = Modifier.align(Alignment.TopEnd).padding(Spacing.xxs).size(Dimens.icon * CHECK_SCALE),
             )
         }
@@ -232,7 +237,7 @@ private fun DiceStats(faces: List<Long>) {
             counts.forEachIndexed { i, n ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                     Canvas(Modifier.size(Dimens.journalFace)) {
-                        drawDieFace(Offset(size.width / 2, size.height / 2), size.minDimension * DIE_FILL, i + 1, FleuveColors.InkSoft)
+                        drawDieFace(Offset(size.width / 2, size.height / 2), size.minDimension * DIE_FILL, i + 1, ProueColors.Bois)
                     }
                     Text(n.toString(), style = FleuveTheme.type.label)
                 }
@@ -251,5 +256,6 @@ private const val HULLS_PER_ROW = 4
 private const val HULL_TILT = 20f
 private const val HULL_LENGTH = 0.8f
 private const val LOCKED_ALPHA = 0.35f
+private const val LOCKED_PLANK = 0.55f
 private const val CHECK_SCALE = 0.7f
 private const val DIE_FILL = 0.86f

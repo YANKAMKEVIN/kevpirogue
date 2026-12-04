@@ -3,7 +3,7 @@
     <string name="back">Назад</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Продолжить испытание %1$d</string>
+    <string name="home_play">Грести</string>
     <string name="home_daily_locked">Гонка дня — после испытаний: %1$d</string>
     <string name="home_daily_done">Гонка дня выиграна</string>
     <string name="upcoming">Скоро: %1$s (испытание %2$d)</string>

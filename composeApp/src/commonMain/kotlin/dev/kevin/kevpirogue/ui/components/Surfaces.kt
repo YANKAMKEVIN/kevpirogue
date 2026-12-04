@@ -1,9 +1,6 @@
 package dev.kevin.kevpirogue.ui.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -12,61 +9,44 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import dev.kevin.kevpirogue.ui.proue.Frise
 import dev.kevin.kevpirogue.ui.theme.Dimens
-import dev.kevin.kevpirogue.ui.theme.FleuveColors
 import dev.kevin.kevpirogue.ui.theme.FleuveTheme
+import dev.kevin.kevpirogue.ui.theme.ProueColors
 import dev.kevin.kevpirogue.ui.theme.Spacing
+import dev.kevin.kit.ui.skin.LocalGameSkin
 
-/** Fond de tous les écrans : sable clair qui fonce doucement vers le bas, contenu dans la zone sûre. */
+/** Fond de tous les écrans : celui de l'habillage, contenu dans la zone sûre. */
 @Composable
 fun ScreenBackground(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    Box(
-        modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(FleuveColors.Sand, FleuveColors.SandDeep)))
-            .safeDrawingPadding(),
-        content = content,
-    )
+    LocalGameSkin.current.Backdrop(modifier, content)
 }
 
-/** Carte de papier : le support des textes hors du plateau. */
+/** Le support des textes hors du plateau : le panneau de l'habillage. */
 @Composable
 fun Panel(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(
-        modifier
-            .clip(RoundedCornerShape(Dimens.cardRadius))
-            .background(FleuveColors.Paper)
-            .border(Dimens.border, FleuveColors.SandLine, RoundedCornerShape(Dimens.cardRadius))
-            .padding(Spacing.l),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s),
-        content = content,
-    )
+    LocalGameSkin.current.Panel(modifier, content)
 }
 
-/** Écran secondaire (réglages, carnet) : bouton retour, titre, contenu centré de largeur bornée. */
+/** Écran secondaire (réglages, carnet) : bouton retour, titre souligné de la frise, contenu centré de largeur bornée. */
 @Composable
 fun MenuScaffold(
     title: String,
@@ -76,13 +56,27 @@ fun MenuScaffold(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     ScreenBackground(Modifier.testTag(tag)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = Spacing.l)) {
-            Row(Modifier.fillMaxWidth().height(Dimens.topBar), verticalAlignment = Alignment.CenterVertically) {
-                RoundIconButton(FleuveIcons.Back, backLabel, onBack, Modifier.testTag("retour"))
-                Text(title, style = FleuveTheme.type.title, modifier = Modifier.padding(start = Spacing.m).semantics { heading() })
+        Column(Modifier.fillMaxSize()) {
+            Row(
+                Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.l),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconButton(FleuveIcons.Back, backLabel, onBack, Modifier.testTag("retour"))
+                Text(
+                    title,
+                    style = FleuveTheme.type.title,
+                    maxLines = 1,
+                    modifier = Modifier.padding(start = Spacing.m).semantics { heading() },
+                )
             }
+            Frise()
             Column(
-                Modifier.widthIn(max = Dimens.contentMaxWidth).fillMaxWidth().align(Alignment.CenterHorizontally),
+                Modifier
+                    .widthIn(max = Dimens.contentMaxWidth)
+                    .fillMaxWidth()
+                    .padding(horizontal = Spacing.l)
+                    .padding(top = Spacing.m)
+                    .align(Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.spacedBy(Spacing.m),
                 content = content,
             )
@@ -103,34 +97,21 @@ fun StarRow(
             Icon(
                 FleuveIcons.Star,
                 contentDescription = null,
-                tint = if (i < count) FleuveColors.Sun else FleuveColors.InkFaint,
+                tint = if (i < count) ProueColors.Frise else ProueColors.ChauxPassee.copy(alpha = EMPTY_STAR),
                 modifier = Modifier.size(size),
             )
         }
     }
 }
 
-/** Jauge de progression en pilule (vers le prochain coffre). */
+/** Jauge de progression (vers le prochain coffre) : celle de l'habillage. */
 @Composable
-fun ProgressPill(
+fun ProgressGauge(
     fraction: Float,
     modifier: Modifier = Modifier,
 ) {
-    Box(
-        modifier
-            .height(Dimens.progressBar)
-            .clip(CircleShape)
-            .background(FleuveColors.SandLine),
-    ) {
-        Box(
-            Modifier
-                .fillMaxWidth(fraction.coerceIn(MIN_FILL, 1f))
-                .height(Dimens.progressBar)
-                .clip(CircleShape)
-                .background(Brush.horizontalGradient(listOf(FleuveColors.Sun, FleuveColors.SunDeep))),
-        )
-    }
+    LocalGameSkin.current.Gauge(fraction, modifier)
 }
 
 const val MAX_STARS = 3
-private const val MIN_FILL = 0.04f
+private const val EMPTY_STAR = 0.4f

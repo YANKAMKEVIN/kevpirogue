@@ -3,7 +3,7 @@
     <string name="back">واپس</string>
 
     <!-- Accueil -->
-    <string name="home_resume">چیلنج %1$d دوبارہ شروع کرو</string>
+    <string name="home_play">چپو چلاؤ</string>
     <string name="home_daily_locked">آج کی دوڑ %1$d چیلنجوں کے بعد</string>
     <string name="home_daily_done">آج کی دوڑ جیت لی</string>
     <string name="upcoming">جلد آ رہا ہے: %1$s (چیلنج %2$d)</string>
