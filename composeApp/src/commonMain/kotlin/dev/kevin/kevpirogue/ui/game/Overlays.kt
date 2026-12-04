@@ -106,7 +106,10 @@ private fun Body(
     Text(text, style = FleuveTheme.type.body, textAlign = TextAlign.Center, modifier = modifier.fillMaxWidth())
 }
 
-/** Pause : reprendre est le geste évident (toucher à côté reprend aussi) ; les règles en jeu sont rappelées. */
+/**
+ * Pause : reprendre est le geste évident, en premier (toucher à côté reprend aussi) ; les règles en jeu
+ * sont rappelées dessous.
+ */
 @Composable
 fun PauseSheet(
     state: GameUiState,
@@ -115,11 +118,6 @@ fun PauseSheet(
     CenterPanel("pause-fenetre", onDismiss = { onEvent(GameEvent.ResumeClicked) }) {
         Title(stringResource(Res.string.pause_title))
         Body(stringResource(Res.string.pause_saved))
-        Text(stringResource(Res.string.pause_rules), style = FleuveTheme.type.bodyStrong)
-        Text("• " + stringResource(Res.string.pause_base_rule), style = FleuveTheme.type.label)
-        Rule.entries.filter { it in state.race.config.rules }.forEach {
-            Text("• " + stringResource(it.label) + " : " + stringResource(it.text), style = FleuveTheme.type.label)
-        }
         AppButton(
             stringResource(Res.string.pause_resume),
             { onEvent(GameEvent.ResumeClicked) },
@@ -133,6 +131,11 @@ fun PauseSheet(
             Modifier.fillMaxWidth().testTag("accueil"),
             small = true,
         )
+        Text(stringResource(Res.string.pause_rules), style = FleuveTheme.type.bodyStrong)
+        Text("• " + stringResource(Res.string.pause_base_rule), style = FleuveTheme.type.label)
+        Rule.entries.filter { it in state.race.config.rules }.forEach {
+            Text("• " + stringResource(it.label) + " : " + stringResource(it.text), style = FleuveTheme.type.label)
+        }
         SeedLine(state.seed, state.fingerprint)
     }
 }

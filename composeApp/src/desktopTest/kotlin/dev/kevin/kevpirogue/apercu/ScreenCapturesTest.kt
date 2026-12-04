@@ -213,6 +213,19 @@ class ScreenCapturesTest {
         }
     }
 
+    @Test
+    fun `telephone couche - premier defi gagne`() =
+        runSkikoComposeUiTest(size = LANDSCAPE, density = Density(1f)) {
+            show()
+            tap("jouer")
+            waitTag("ecran-partie")
+            waitTurn()
+            capture("paysage-defi")
+            tap("de")
+            waitTag("victoire")
+            capture("paysage-victoire")
+        }
+
     private companion object {
         const val TIMEOUT = 20_000L
         const val PHONE_DENSITY = 2f

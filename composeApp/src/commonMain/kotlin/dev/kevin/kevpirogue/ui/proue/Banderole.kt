@@ -63,12 +63,17 @@ fun Banderole(
                     val low = size.height - inset
                     drawLine(color, Offset(notch, low), Offset(size.width - notch, low), width, pathEffect = stitch)
                 }
-            }.padding(horizontal = Spacing.xl, vertical = Spacing.xs),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+            }.padding(horizontal = Spacing.l, vertical = Spacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(ICON))
-        Text(text, style = FleuveTheme.type.bodyStrong.copy(color = ink, lineHeight = LINE), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(
+            text,
+            style = FleuveTheme.type.bodyStrong.copy(color = ink, fontSize = SIZE, lineHeight = LINE),
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -91,4 +96,5 @@ private val STITCH = 4.dp
 private val HEM = 3.dp
 private val THREAD = 1.dp
 private val ICON = 22.dp
-private val LINE = 19.sp
+private val SIZE = 15.sp
+private val LINE = 17.sp
