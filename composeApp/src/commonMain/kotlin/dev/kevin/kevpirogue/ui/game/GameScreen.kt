@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -74,7 +75,7 @@ fun GameScreenContent(
                     Column(Modifier.width(Dimens.sideColumn).fillMaxHeight()) {
                         GameTopBar(state, onEvent)
                         SeatsRow(state)
-                        MessageStrip(state)
+                        MessageStrip(state, Modifier.height(Dimens.messageStripTall))
                         Spacer(Modifier.weight(1f))
                         GameToolBar(state, onEvent)
                     }

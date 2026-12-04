@@ -38,6 +38,9 @@ object Dimens {
     val hand = 54.dp
     val messageStrip = 64.dp
 
+    /** Le même bandeau dans la colonne étroite du téléphone couché : une ligne de plus. */
+    val messageStripTall = 84.dp
+
     /** Colonne des barres de course, téléphone couché. */
     val sideColumn = 330.dp
     val toolWidth = 76.dp
