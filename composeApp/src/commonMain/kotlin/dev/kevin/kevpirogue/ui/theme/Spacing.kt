@@ -36,7 +36,10 @@ object Dimens {
     val mascot = 150.dp
     val stamp = 64.dp
     val hand = 54.dp
-    val messageStrip = 56.dp
+    val messageStrip = 64.dp
+
+    /** Colonne des barres de course, téléphone couché. */
+    val sideColumn = 330.dp
     val toolWidth = 76.dp
     val mascotSmall = 96.dp
     val chip = 36.dp
@@ -48,6 +51,7 @@ object Dimens {
     val hullSwatch = 64.dp
     val seatsRow = 52.dp
     val seatPortrait = 36.dp
+    val seatPortraitSmall = 28.dp
     val seatEmblem = 18.dp
     val seatName = 64.dp
     val journalFace = 28.dp

@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -72,7 +74,7 @@ fun Scrim(
     )
 }
 
-/** Fenêtre centrée sur le voile, de largeur bornée. */
+/** Fenêtre centrée sur le voile, de largeur bornée ; elle défile si l'écran est trop bas (téléphone couché). */
 @Composable
 private fun CenterPanel(
     tag: String,
@@ -80,13 +82,14 @@ private fun CenterPanel(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Scrim(Modifier.testTag(tag), onDismiss = onDismiss) {
-        Panel(
+        Box(
             Modifier
                 .align(Alignment.Center)
-                .padding(Spacing.xl)
-                .widthIn(max = Dimens.menuMaxWidth)
-                .fillMaxWidth(),
-        ) { content() }
+                .verticalScroll(rememberScrollState())
+                .padding(Spacing.xl),
+        ) {
+            Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { content() }
+        }
     }
 }
 

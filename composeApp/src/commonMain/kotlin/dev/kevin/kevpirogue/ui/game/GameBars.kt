@@ -142,6 +142,9 @@ private fun titles(state: GameUiState): Pair<String, String> {
 @Composable
 fun SeatsRow(state: GameUiState) {
     val race = state.race
+    // À quatre camps, les coques se serrent : portrait plus petit, poupe plus courte, le nom garde sa place.
+    val compact = race.config.seats.size > COMPACT_FROM
+    val portrait = if (compact) Dimens.seatPortraitSmall else Dimens.seatPortrait
     Row(
         Modifier
             .fillMaxWidth()
@@ -168,17 +171,17 @@ fun SeatsRow(state: GameUiState) {
                     .clip(CoqueDeCamp)
                     .background(if (current) ProueColors.Coque else ProueColors.Bois)
                     .border(Dimens.border, if (current) ProueColors.Frise else ProueColors.BoisJoint, CoqueDeCamp)
-                    .padding(start = Spacing.xs, end = Spacing.l, top = Spacing.xxs, bottom = Spacing.xxs)
+                    .padding(start = Spacing.xs, end = if (compact) Spacing.s else Spacing.l, top = Spacing.xxs, bottom = Spacing.xxs)
                     .testTag("camp-$seat")
                     .clearAndSetSemantics {
                         contentDescription = spoken
                         selected = current
                     },
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+                horizontalArrangement = Arrangement.spacedBy(if (compact) Spacing.xxs else Spacing.xs),
             ) {
-                Box(Modifier.size(Dimens.seatPortrait)) {
-                    Portrait((who as? Seat.Bot)?.opponent, Modifier.size(Dimens.seatPortrait))
+                Box(Modifier.size(portrait)) {
+                    Portrait((who as? Seat.Bot)?.opponent, Modifier.size(portrait))
                     Canvas(Modifier.size(Dimens.seatEmblem).align(Alignment.BottomEnd)) {
                         val r = size.minDimension / 2
                         val c = Offset(r, r)
@@ -258,5 +261,6 @@ private fun Tool(
     }
 }
 
+private const val COMPACT_FROM = 3
 private const val EMBLEM_RING = 0.14f
 private const val EMBLEM_FILL = 0.62f

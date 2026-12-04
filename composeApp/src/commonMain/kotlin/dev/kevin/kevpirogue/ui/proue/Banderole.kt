@@ -63,7 +63,7 @@ fun Banderole(
                     val low = size.height - inset
                     drawLine(color, Offset(notch, low), Offset(size.width - notch, low), width, pathEffect = stitch)
                 }
-            }.padding(horizontal = Spacing.xl, vertical = Spacing.s),
+            }.padding(horizontal = Spacing.xl, vertical = Spacing.xs),
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {

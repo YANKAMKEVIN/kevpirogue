@@ -37,6 +37,7 @@ import dev.kevin.kevpirogue.ui.theme.FleuveTheme
 import dev.kevin.kevpirogue.ui.theme.ProueColors
 import dev.kevin.kit.ui.skin.idlePhase
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -44,12 +45,14 @@ import kotlin.math.sin
  * L'affiche de l'accueil est une pirogue : la coque bleue vue de côté, sa frise jaune perlée de rouge le
  * long du plat-bord, sa ligne de flottaison rouge, l'étoile du camp à la proue, et le nom du jeu peint
  * à la main sur le bordé. Bouba est assis dedans. La pirogue tangue doucement sur le fleuve (mouvement
- * au repos, coupé si le système demande moins d'animations).
+ * au repos, coupé si le système demande moins d'animations). À la victoire, la même pirogue porte le titre
+ * gagné et Bouba y lève les bras ([mood]).
  */
 @Composable
 fun Embarcation(
     title: String,
     modifier: Modifier = Modifier,
+    mood: Mood = Mood.HAPPY,
 ) {
     val swell = idlePhase(SWELL_MS, backAndForth = true, rest = 0.5f)
     BoxWithConstraints(
@@ -67,10 +70,12 @@ fun Embarcation(
             },
     ) {
         val width = maxWidth
-        Mascot(Mood.HAPPY, Modifier.size(MASCOT).offset(x = width * MASCOT_AT, y = 0.dp))
+        Mascot(mood, Modifier.size(MASCOT).offset(x = width * MASCOT_AT, y = 0.dp))
         Coque(Modifier.fillMaxWidth().height(RISE + BODY + WAKE).align(Alignment.BottomCenter))
-        val lines = remember(title) { title.split('\n') }
-        val letter = (width.value * LETTER).coerceAtMost(MAX_LETTER).sp
+        val lines = remember(title) { paintedLines(title) }
+        val longest = lines.maxOf { it.length }.coerceAtLeast(1)
+        val letter =
+            minOf(width.value * LETTER, MAX_LETTER, width.value * TEXT_SPAN / (longest * LETTER_WIDTH)).sp
         Column(
             Modifier
                 .align(Alignment.BottomStart)
@@ -93,6 +98,18 @@ fun Embarcation(
             }
         }
     }
+}
+
+/**
+ * Le titre en une ou deux lignes de peinture : coupé là où il le demande (retour à la ligne), sinon, s'il
+ * est long, à l'espace le plus proche du milieu.
+ */
+internal fun paintedLines(title: String): List<String> {
+    if ('\n' in title) return title.split('\n').take(2)
+    if (title.length <= ONE_LINE) return listOf(title)
+    val middle = title.length / 2
+    val cut = title.indices.filter { title[it] == ' ' }.minByOrNull { abs(it - middle) } ?: return listOf(title)
+    return listOf(title.substring(0, cut), title.substring(cut + 1))
 }
 
 /** La coque peinte. Ses tracés ne sont calculés qu'une fois par taille. */
@@ -204,6 +221,10 @@ private const val TEXT_AT = 0.1f
 private const val TEXT_SPAN = 0.6f
 private const val LETTER = 0.082f
 private const val MAX_LETTER = 34f
+
+/** Chasse moyenne d'une capitale Bungee, en part de la taille du corps. */
+private const val LETTER_WIDTH = 0.74f
+private const val ONE_LINE = 12
 private const val LEADING = 1.08f
 private const val STERN_LIFT = 0.06f
 private const val SHEER_DIP = 0.12f

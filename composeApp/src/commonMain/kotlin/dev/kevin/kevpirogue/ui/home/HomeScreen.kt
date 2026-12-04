@@ -1,15 +1,19 @@
 package dev.kevin.kevpirogue.ui.home
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -50,6 +54,7 @@ import dev.kevin.kevpirogue.ui.components.IconButton
 import dev.kevin.kevpirogue.ui.components.LocalUiFeedback
 import dev.kevin.kevpirogue.ui.components.ProgressGauge
 import dev.kevin.kevpirogue.ui.components.ScreenBackground
+import dev.kevin.kevpirogue.ui.components.isLowLandscape
 import dev.kevin.kevpirogue.ui.components.pulse
 import dev.kevin.kevpirogue.ui.proue.Embarcation
 import dev.kevin.kevpirogue.ui.proue.Fanion
@@ -75,7 +80,7 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
  * L'accueil : la pirogue peinte qui porte le nom du jeu et Bouba, l'étape en cours et sa corde à nœuds
  * jusqu'au prochain coffre, puis une seule grande pagaie, sous le pouce, qui lance le prochain défi.
  * Les autres façons de jouer (course du jour, course libre, à deux) sont trois petites pagaies plantées
- * dessous.
+ * dessous. Téléphone couché : la pirogue et l'étape à gauche, les pagaies à droite.
  */
 @Composable
 fun HomeScreenContent(
@@ -84,42 +89,80 @@ fun HomeScreenContent(
 ) {
     ScreenBackground(Modifier.testTag("ecran-accueil")) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            val buttonTop = maxHeight * BUTTON_AT
-            Column(Modifier.fillMaxWidth().height(buttonTop), horizontalAlignment = Alignment.CenterHorizontally) {
-                TopRow(state, onEvent)
-                Column(
-                    Modifier.weight(1f).fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
-                ) {
-                    Embarcation(stringResource(Res.string.app_title))
-                    Journey(state)
+            if (isLowLandscape(maxWidth, maxHeight)) {
+                Column(Modifier.fillMaxSize()) {
+                    TopRow(state, onEvent)
+                    Row(
+                        Modifier.weight(1f).fillMaxWidth().padding(horizontal = Spacing.l),
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.xl),
+                    ) {
+                        Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+                            Column(
+                                Modifier.verticalScroll(rememberScrollState()),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(Spacing.s),
+                            ) {
+                                Embarcation(stringResource(Res.string.app_title))
+                                Journey(state)
+                            }
+                        }
+                        Column(
+                            Modifier.weight(1f).fillMaxHeight(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
+                        ) {
+                            PlayPaddle(state, onEvent)
+                            Modes(state, onEvent)
+                        }
+                    }
                 }
-            }
-            Column(
-                Modifier.align(Alignment.TopCenter).offset(y = buttonTop).padding(horizontal = Spacing.l),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Spacing.m),
-            ) {
-                val beat by pulse(active = state.level == 1 && !state.inProgress)
-                AppButton(
-                    stringResource(if (state.inProgress) Res.string.pause_resume else Res.string.home_play),
-                    { onEvent(HomeEvent.PlayClicked) },
-                    Modifier
-                        .widthIn(min = Dimens.buttonMinWidth, max = Dimens.menuMaxWidth)
-                        .fillMaxWidth()
-                        .testTag("jouer")
-                        .graphicsLayer {
-                            scaleX = 1f + beat * PLAY_GROW
-                            scaleY = 1f + beat * PLAY_GROW
-                        },
-                    ButtonStyle.PRIMARY,
-                    caption = stringResource(Res.string.game_challenge, state.level),
-                )
-                Modes(state, onEvent)
+            } else {
+                val buttonTop = maxHeight * BUTTON_AT
+                Column(Modifier.fillMaxWidth().height(buttonTop), horizontalAlignment = Alignment.CenterHorizontally) {
+                    TopRow(state, onEvent)
+                    Column(
+                        Modifier.weight(1f).fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
+                    ) {
+                        Embarcation(stringResource(Res.string.app_title))
+                        Journey(state)
+                    }
+                }
+                Column(
+                    Modifier.align(Alignment.TopCenter).offset(y = buttonTop).padding(horizontal = Spacing.l),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(Spacing.m),
+                ) {
+                    PlayPaddle(state, onEvent)
+                    Modes(state, onEvent)
+                }
             }
         }
     }
+}
+
+/** La grande pagaie : le prochain défi (ou la course en cours), qui bat doucement tant qu'on n'a jamais joué. */
+@Composable
+private fun PlayPaddle(
+    state: HomeUiState,
+    onEvent: (HomeEvent) -> Unit,
+) {
+    val beat by pulse(active = state.level == 1 && !state.inProgress)
+    AppButton(
+        stringResource(if (state.inProgress) Res.string.pause_resume else Res.string.home_play),
+        { onEvent(HomeEvent.PlayClicked) },
+        Modifier
+            .widthIn(min = Dimens.buttonMinWidth, max = Dimens.menuMaxWidth)
+            .fillMaxWidth()
+            .testTag("jouer")
+            .graphicsLayer {
+                scaleX = 1f + beat * PLAY_GROW
+                scaleY = 1f + beat * PLAY_GROW
+            },
+        ButtonStyle.PRIMARY,
+        caption = stringResource(Res.string.game_challenge, state.level),
+    )
 }
 
 /** Le fanion des étoiles à gauche ; carnet de route et réglages à droite. */
