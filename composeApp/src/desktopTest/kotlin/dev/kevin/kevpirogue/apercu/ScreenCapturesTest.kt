@@ -36,12 +36,14 @@ import dev.kevin.kit.save.MemoryStore
 import dev.kevin.kit.ui.NoHaptics
 import dev.kevin.kit.ui.NoSounds
 import dev.kevin.kit.ui.PlatformServices
+import org.jetbrains.skia.Bitmap
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
 import java.io.File
+import java.util.Base64
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -114,12 +116,24 @@ class ScreenCapturesTest {
         assertTrue(png != null, "$name : image non encodée")
         val dir = File(OUTPUT).apply { mkdirs() }
         File(dir, "$name.png").writeBytes(png!!.bytes)
-        // TEMPORAIRE : l'image passe aussi par le journal de la CI (les artefacts ne sont pas lisibles d'ici).
-        val jpeg = Image.makeFromBitmap(bitmap).encodeToData(EncodedImageFormat.JPEG, 88)!!.bytes
-        java.util.Base64
+        if (System.getenv(JOURNAL_ENV) == "1") printToLog(name, bitmap)
+    }
+
+    /**
+     * Copie l'image dans la sortie standard (JPEG en base64, par tranches, entre des marqueurs) : c'est le
+     * seul moyen de relire les captures quand on n'a que le journal de la CI. `outils/captures-du-journal.py`
+     * les reconstruit.
+     */
+    private fun printToLog(
+        name: String,
+        bitmap: Bitmap,
+    ) {
+        val jpeg = Image.makeFromBitmap(bitmap).encodeToData(EncodedImageFormat.JPEG, JPEG_QUALITY)
+        assertTrue(jpeg != null, "$name : JPEG non encodé")
+        Base64
             .getEncoder()
-            .encodeToString(jpeg)
-            .chunked(4000)
+            .encodeToString(jpeg!!.bytes)
+            .chunked(LOG_CHUNK)
             .forEachIndexed { i, part -> println("CAPTURE|$name|$i|$part") }
         println("CAPTURE-FIN|$name")
     }
@@ -205,6 +219,9 @@ class ScreenCapturesTest {
         const val SAMPLE = 8
         const val MIN_COLORS = 12
         const val OUTPUT = "build/reports/captures"
+        const val JOURNAL_ENV = "CAPTURES_JOURNAL"
+        const val JPEG_QUALITY = 88
+        const val LOG_CHUNK = 4000
         val PHONE = Size(780f, 1688f)
         val LANDSCAPE = Size(844f, 390f)
         val DESKTOP = Size(1280f, 800f)
