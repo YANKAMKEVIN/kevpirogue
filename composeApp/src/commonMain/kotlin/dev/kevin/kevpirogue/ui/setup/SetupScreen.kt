@@ -1,7 +1,5 @@
 package dev.kevin.kevpirogue.ui.setup
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,7 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -20,7 +17,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -51,11 +47,12 @@ import dev.kevin.kevpirogue.ui.components.FleuveIcons
 import dev.kevin.kevpirogue.ui.components.MenuScaffold
 import dev.kevin.kevpirogue.ui.components.Panel
 import dev.kevin.kevpirogue.ui.components.Portrait
+import dev.kevin.kevpirogue.ui.proue.rangee
 import dev.kevin.kevpirogue.ui.text.blurb
 import dev.kevin.kevpirogue.ui.text.label
 import dev.kevin.kevpirogue.ui.theme.Dimens
-import dev.kevin.kevpirogue.ui.theme.FleuveColors
 import dev.kevin.kevpirogue.ui.theme.FleuveTheme
+import dev.kevin.kevpirogue.ui.theme.ProueColors
 import dev.kevin.kevpirogue.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -139,13 +136,10 @@ private fun OpponentRow(
     enabled: Boolean,
     onToggle: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(Dimens.cardRadius)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(if (seated) FleuveColors.SandDeep else FleuveColors.Paper)
-            .border(Dimens.border, if (seated) FleuveColors.Action else FleuveColors.SandLine, shape)
+            .rangee(seated)
             .toggleable(seated, enabled = enabled, role = Role.Checkbox) { onToggle() }
             .padding(Spacing.s)
             .testTag("adversaire-${opponent.name.lowercase()}"),
@@ -155,9 +149,9 @@ private fun OpponentRow(
         Portrait(opponent, Modifier.size(Dimens.portraitSmall))
         Column(Modifier.weight(1f)) {
             Text(stringResource(opponent.label), style = FleuveTheme.type.bodyStrong)
-            Text(stringResource(opponent.blurb), style = FleuveTheme.type.label)
+            Text(stringResource(opponent.blurb), style = FleuveTheme.type.label.copy(color = ProueColors.Chaux))
         }
-        if (seated) Icon(FleuveIcons.Check, contentDescription = null, tint = FleuveColors.Action, modifier = Modifier.size(Dimens.icon))
+        if (seated) Icon(FleuveIcons.Check, contentDescription = null, tint = ProueColors.Frise, modifier = Modifier.size(Dimens.icon))
     }
 }
 
@@ -169,14 +163,11 @@ private fun LengthRow(
     pirogues: Int,
     onEvent: (SetupEvent) -> Unit,
 ) {
-    val shape = RoundedCornerShape(Dimens.cardRadius)
     Row(
         Modifier
             .fillMaxWidth()
             .heightIn(min = Dimens.minTarget)
-            .clip(shape)
-            .background(if (chosen) FleuveColors.SandDeep else FleuveColors.Paper)
-            .border(Dimens.border, if (chosen) FleuveColors.Action else FleuveColors.SandLine, shape)
+            .rangee(chosen)
             .selectable(chosen, role = Role.RadioButton) { onEvent(SetupEvent.PiroguesChosen(pirogues)) }
             .padding(horizontal = Spacing.s)
             .testTag("pirogues-$pirogues"),
@@ -184,6 +175,6 @@ private fun LengthRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Text(label, style = FleuveTheme.type.bodyStrong, modifier = Modifier.weight(1f))
-        if (chosen) Icon(FleuveIcons.Check, contentDescription = null, tint = FleuveColors.Action, modifier = Modifier.size(Dimens.icon))
+        if (chosen) Icon(FleuveIcons.Check, contentDescription = null, tint = ProueColors.Frise, modifier = Modifier.size(Dimens.icon))
     }
 }

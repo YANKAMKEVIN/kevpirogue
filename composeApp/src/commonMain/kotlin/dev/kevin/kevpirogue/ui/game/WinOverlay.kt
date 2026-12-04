@@ -24,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -60,22 +59,22 @@ import dev.kevin.kevpirogue.ui.components.LocalAnimated
 import dev.kevin.kevpirogue.ui.components.MAX_STARS
 import dev.kevin.kevpirogue.ui.components.Mascot
 import dev.kevin.kevpirogue.ui.components.Mood
-import dev.kevin.kevpirogue.ui.components.OutlinedText
 import dev.kevin.kevpirogue.ui.components.Panel
-import dev.kevin.kevpirogue.ui.components.ProgressPill
+import dev.kevin.kevpirogue.ui.components.ProgressGauge
+import dev.kevin.kevpirogue.ui.proue.LettrePeinte
 import dev.kevin.kevpirogue.ui.text.label
 import dev.kevin.kevpirogue.ui.text.stageName
 import dev.kevin.kevpirogue.ui.text.victoryTitle
 import dev.kevin.kevpirogue.ui.theme.Dimens
-import dev.kevin.kevpirogue.ui.theme.FleuveColors
 import dev.kevin.kevpirogue.ui.theme.FleuveTheme
+import dev.kevin.kevpirogue.ui.theme.ProueColors
 import dev.kevin.kevpirogue.ui.theme.Spacing
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Victoire. Le bouton « défi suivant » est là tout de suite, sous le pouce : la fête (titre, Bouba,
+ * Victoire. La pagaie du « défi suivant » est là tout de suite, sous le pouce : la fête (titre peint, Bouba,
  * étoiles qui tombent une à une, confettis aux couleurs des camps) se joue autour sans faire attendre.
  */
 @Composable
@@ -115,13 +114,10 @@ fun WinOverlay(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
             ) {
-                OutlinedText(
+                LettrePeinte(
                     stringResource(victoryTitle(overlay.title)),
                     FleuveTheme.type.display,
-                    FleuveColors.Ink,
                     Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(FleuveColors.White, FleuveColors.Sun)),
-                    outlineWidth = Dimens.titleOutline,
                 )
                 Mascot(Mood.CHEER, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
                 if (!duo) Stars(overlay.stars, shown)
@@ -198,7 +194,7 @@ private fun Stars(
             Icon(
                 FleuveIcons.Star,
                 contentDescription = null,
-                tint = if (lit) FleuveColors.Sun else FleuveColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) ProueColors.Frise else ProueColors.Chaux.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -241,7 +237,7 @@ private fun Rewards(overlay: Overlay.Won) {
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
         overlay.toChest > 0 -> {
-            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+            ProgressGauge((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
                 style = FleuveTheme.type.label,

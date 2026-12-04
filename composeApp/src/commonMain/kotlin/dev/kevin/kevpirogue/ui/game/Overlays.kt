@@ -51,8 +51,8 @@ import dev.kevin.kevpirogue.ui.components.Portrait
 import dev.kevin.kevpirogue.ui.text.label
 import dev.kevin.kevpirogue.ui.text.text
 import dev.kevin.kevpirogue.ui.theme.Dimens
-import dev.kevin.kevpirogue.ui.theme.FleuveColors
 import dev.kevin.kevpirogue.ui.theme.FleuveTheme
+import dev.kevin.kevpirogue.ui.theme.ProueColors
 import dev.kevin.kevpirogue.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
@@ -66,7 +66,7 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(FleuveColors.Scrim)
+            .background(ProueColors.Voile)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )

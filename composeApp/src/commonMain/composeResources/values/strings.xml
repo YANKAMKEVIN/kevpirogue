@@ -4,7 +4,7 @@
     <string name="back">Retour</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Reprendre le défi %1$d</string>
+    <string name="home_play">Pagayer</string>
     <string name="home_daily_locked">Course du jour après %1$d défis</string>
     <string name="home_daily_done">Course du jour gagnée</string>
     <string name="upcoming">Bientôt : %1$s (défi %2$d)</string>

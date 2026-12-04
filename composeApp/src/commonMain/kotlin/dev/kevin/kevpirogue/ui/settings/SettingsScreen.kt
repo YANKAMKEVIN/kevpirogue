@@ -47,8 +47,8 @@ import dev.kevin.kevpirogue.resources.settings_version
 import dev.kevin.kevpirogue.ui.components.AppButton
 import dev.kevin.kevpirogue.ui.components.MenuScaffold
 import dev.kevin.kevpirogue.ui.components.Panel
-import dev.kevin.kevpirogue.ui.theme.FleuveColors
 import dev.kevin.kevpirogue.ui.theme.FleuveTheme
+import dev.kevin.kevpirogue.ui.theme.ProueColors
 import dev.kevin.kevpirogue.ui.theme.Spacing
 import dev.kevin.kit.ui.i18n.LanguageChoices
 import org.jetbrains.compose.resources.stringResource
@@ -86,7 +86,15 @@ fun SettingsScreenContent(
                     Switch(
                         checked = state.haptics,
                         onCheckedChange = null,
-                        colors = SwitchDefaults.colors(checkedTrackColor = FleuveColors.Action, checkedThumbColor = FleuveColors.White),
+                        colors =
+                            SwitchDefaults.colors(
+                                checkedTrackColor = ProueColors.Coque,
+                                checkedThumbColor = ProueColors.Frise,
+                                checkedBorderColor = ProueColors.Frise,
+                                uncheckedTrackColor = ProueColors.Planche,
+                                uncheckedThumbColor = ProueColors.ChauxPassee,
+                                uncheckedBorderColor = ProueColors.ChauxPassee,
+                            ),
                     )
                 }
             }
@@ -96,7 +104,7 @@ fun SettingsScreenContent(
                     style = FleuveTheme.type.heading,
                     modifier = Modifier.semantics { heading() },
                 )
-                LanguageChoices(stringResource(Res.string.language_device), FleuveTheme.type.bodyStrong, FleuveColors.Action)
+                LanguageChoices(stringResource(Res.string.language_device), FleuveTheme.type.bodyStrong, ProueColors.Frise)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = FleuveTheme.type.heading, modifier = Modifier.semantics { heading() })
@@ -136,9 +144,9 @@ private fun Volume(
         onValueChange = onChange,
         colors =
             SliderDefaults.colors(
-                thumbColor = FleuveColors.Action,
-                activeTrackColor = FleuveColors.Action,
-                inactiveTrackColor = FleuveColors.SandLine,
+                thumbColor = ProueColors.Frise,
+                activeTrackColor = ProueColors.Frise,
+                inactiveTrackColor = ProueColors.Planche,
             ),
         modifier = Modifier.fillMaxWidth().testTag(tag).semantics { contentDescription = label },
     )

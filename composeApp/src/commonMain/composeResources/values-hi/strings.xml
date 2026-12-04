@@ -3,7 +3,7 @@
     <string name="back">वापस</string>
 
     <!-- Accueil -->
-    <string name="home_resume">चुनौती %1$d फिर से शुरू करो</string>
+    <string name="home_play">चप्पू चलाओ</string>
     <string name="home_daily_locked">आज की दौड़ %1$d चुनौतियों के बाद</string>
     <string name="home_daily_done">आज की दौड़ जीत ली</string>
     <string name="upcoming">जल्द आ रहा है: %1$s (चुनौती %2$d)</string>

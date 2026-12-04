@@ -3,13 +3,13 @@ package dev.kevin.kevpirogue.ui.theme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import dev.kevin.kevpirogue.resources.Res
-import dev.kevin.kevpirogue.resources.fredoka_bold
-import dev.kevin.kevpirogue.resources.fredoka_semibold
+import dev.kevin.kevpirogue.resources.bungee_regular
 import dev.kevin.kevpirogue.resources.nunito_bold
 import dev.kevin.kevpirogue.resources.nunito_extrabold
 import dev.kevin.kevpirogue.resources.nunito_regular
@@ -17,12 +17,13 @@ import dev.kevin.kit.ui.i18n.scriptAware
 import org.jetbrains.compose.resources.Font
 
 /**
- * Typographie : Fredoka, ronde et grasse, pour les titres, les boutons et les chiffres ;
- * Nunito pour le texte. Échelle courte : six tailles.
+ * Typographie : Bungee, la lettre d'enseigne peinte en capitales, pour les titres, les boutons et les
+ * chiffres ; Nunito pour le texte courant. Tout est écrit à la chaux, sur le fleuve ou sur le bois ;
+ * les surfaces claires (banderole jaune, pagaie de bois brut) donnent leur propre couleur d'encre.
  */
 @Immutable
 data class FleuveTypography(
-    /** Titres d'émotion (victoire, échec, logo) : dessinés avec contour et relief. */
+    /** Titres d'émotion (victoire, nom du jeu) : peints avec une ombre portée nette. */
     val display: TextStyle,
     val title: TextStyle,
     val heading: TextStyle,
@@ -36,71 +37,40 @@ data class FleuveTypography(
 
 @Composable
 fun fleuveTypography(): FleuveTypography {
-    val roundLatin =
-        FontFamily(
-            Font(Res.font.fredoka_semibold, FontWeight.SemiBold),
-            Font(Res.font.fredoka_bold, FontWeight.Bold),
-        )
+    val paintedLatin = FontFamily(Font(Res.font.bungee_regular, FontWeight.Normal))
     val sansLatin =
         FontFamily(
             Font(Res.font.nunito_regular, FontWeight.Normal),
             Font(Res.font.nunito_bold, FontWeight.Bold),
             Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
         )
-    val round = scriptAware(roundLatin)
+    val painted = scriptAware(paintedLatin)
     val sans = scriptAware(sansLatin)
+    // Hors de l'écriture latine, la police du système prend le relais : elle a besoin de son gras.
+    val paintedWeight = if (painted == paintedLatin) FontWeight.Normal else FontWeight.Bold
+
+    fun painted(
+        size: Int,
+        line: Int,
+        color: Color,
+    ) = TextStyle(fontFamily = painted, fontWeight = paintedWeight, fontSize = size.sp, lineHeight = line.sp, color = color)
+
+    fun sans(
+        weight: FontWeight,
+        size: Int,
+        line: Int,
+        color: Color,
+    ) = TextStyle(fontFamily = sans, fontWeight = weight, fontSize = size.sp, lineHeight = line.sp, color = color)
     return FleuveTypography(
-        display =
-            TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.Bold,
-                fontSize = 40.sp,
-                lineHeight = 44.sp,
-                color = FleuveColors.Sun,
-            ),
-        title =
-            TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.Bold,
-                fontSize = 28.sp,
-                lineHeight = 32.sp,
-                color = FleuveColors.Ink,
-            ),
-        heading =
-            TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 20.sp,
-                lineHeight = 24.sp,
-                color = FleuveColors.Ink,
-            ),
-        button = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = FleuveColors.White),
-        number = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = FleuveColors.Ink),
-        body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp, color = FleuveColors.Ink),
-        bodyStrong =
-            TextStyle(
-                fontFamily = sans,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = 16.sp,
-                lineHeight = 22.sp,
-                color = FleuveColors.Ink,
-            ),
-        label =
-            TextStyle(
-                fontFamily = sans,
-                fontWeight = FontWeight.Bold,
-                fontSize = 13.sp,
-                lineHeight = 16.sp,
-                color = FleuveColors.InkSoft,
-            ),
-        caption =
-            TextStyle(
-                fontFamily = sans,
-                fontWeight = FontWeight.Normal,
-                fontSize = 12.sp,
-                lineHeight = 15.sp,
-                color = FleuveColors.InkSoft,
-            ),
+        display = painted(32, 36, ProueColors.Frise),
+        title = painted(24, 28, ProueColors.Frise),
+        heading = painted(16, 20, ProueColors.Chaux),
+        button = painted(20, 22, ProueColors.Chaux),
+        number = painted(17, 20, ProueColors.Chaux),
+        body = sans(FontWeight.Normal, 16, 22, ProueColors.Chaux),
+        bodyStrong = sans(FontWeight.ExtraBold, 16, 22, ProueColors.Chaux),
+        label = sans(FontWeight.Bold, 13, 16, ProueColors.ChauxPassee),
+        caption = sans(FontWeight.Normal, 12, 15, ProueColors.ChauxPassee),
     )
 }
 

@@ -16,13 +16,13 @@ object Spacing {
 
 /** Tailles des éléments récurrents. */
 object Dimens {
-    /** Bouton principal : au moins 240 x 52 dp, sous le pouce. */
-    val buttonHeight = 60.dp
+    /** Pagaie principale : au moins 240 x 52 dp, sous le pouce. */
+    val buttonHeight = 64.dp
+    val buttonHeightMedium = 54.dp
     val buttonHeightSmall = 48.dp
     val buttonMinWidth = 240.dp
     val buttonLip = 5.dp
     val iconButton = 48.dp
-    val toolButton = 58.dp
     val icon = 24.dp
     val border = 2.dp
     val contentMaxWidth = 520.dp
@@ -34,15 +34,11 @@ object Dimens {
     val star = 22.dp
     val starBig = 54.dp
     val mascot = 150.dp
-    val mascotBig = 190.dp
     val stamp = 64.dp
-    val progressBar = 14.dp
     val hand = 54.dp
     val messageStrip = 56.dp
     val toolWidth = 76.dp
     val mascotSmall = 96.dp
-    val titleOutline = 6.dp
-    val logoOutline = 8.dp
     val chip = 36.dp
 
     /** Cible tactile minimale d'une pirogue ou du dé sur le fleuve. */
@@ -50,7 +46,6 @@ object Dimens {
     val portrait = 64.dp
     val portraitSmall = 52.dp
     val hullSwatch = 64.dp
-    val modeIcon = 60.dp
     val seatsRow = 52.dp
     val seatPortrait = 36.dp
     val seatEmblem = 18.dp

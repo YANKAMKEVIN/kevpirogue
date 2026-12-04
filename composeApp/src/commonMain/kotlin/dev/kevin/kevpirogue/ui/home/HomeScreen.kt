@@ -1,6 +1,5 @@
 package dev.kevin.kevpirogue.ui.home
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -10,26 +9,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.kevin.kevpirogue.domain.campaign.Campaign
 import dev.kevin.kevpirogue.presentation.home.HomeEvent
@@ -46,7 +37,8 @@ import dev.kevin.kevpirogue.resources.game_duo
 import dev.kevin.kevpirogue.resources.game_free
 import dev.kevin.kevpirogue.resources.home_daily_done
 import dev.kevin.kevpirogue.resources.home_daily_locked
-import dev.kevin.kevpirogue.resources.home_resume
+import dev.kevin.kevpirogue.resources.home_play
+import dev.kevin.kevpirogue.resources.pause_resume
 import dev.kevin.kevpirogue.resources.settings_title
 import dev.kevin.kevpirogue.resources.stars
 import dev.kevin.kevpirogue.resources.streak
@@ -54,18 +46,20 @@ import dev.kevin.kevpirogue.resources.upcoming
 import dev.kevin.kevpirogue.ui.components.AppButton
 import dev.kevin.kevpirogue.ui.components.ButtonStyle
 import dev.kevin.kevpirogue.ui.components.FleuveIcons
-import dev.kevin.kevpirogue.ui.components.Mascot
-import dev.kevin.kevpirogue.ui.components.Mood
-import dev.kevin.kevpirogue.ui.components.OutlinedText
-import dev.kevin.kevpirogue.ui.components.ProgressPill
-import dev.kevin.kevpirogue.ui.components.RoundIconButton
+import dev.kevin.kevpirogue.ui.components.IconButton
+import dev.kevin.kevpirogue.ui.components.LocalUiFeedback
+import dev.kevin.kevpirogue.ui.components.ProgressGauge
 import dev.kevin.kevpirogue.ui.components.ScreenBackground
 import dev.kevin.kevpirogue.ui.components.pulse
+import dev.kevin.kevpirogue.ui.proue.Embarcation
+import dev.kevin.kevpirogue.ui.proue.Fanion
+import dev.kevin.kevpirogue.ui.proue.PagaieDebout
+import dev.kevin.kevpirogue.ui.proue.Peinture
 import dev.kevin.kevpirogue.ui.text.label
 import dev.kevin.kevpirogue.ui.text.stageName
 import dev.kevin.kevpirogue.ui.theme.Dimens
-import dev.kevin.kevpirogue.ui.theme.FleuveColors
 import dev.kevin.kevpirogue.ui.theme.FleuveTheme
+import dev.kevin.kevpirogue.ui.theme.ProueColors
 import dev.kevin.kevpirogue.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -78,9 +72,10 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
 }
 
 /**
- * L'accueil : un seul gros bouton, sous le pouce, qui lance le prochain défi. Autour : le titre, Bouba,
- * l'étape en cours, le prochain coffre et la règle qui arrive. Les autres façons de jouer (défi du jour,
- * partie libre, à deux) sont de petites icônes sous le bouton.
+ * L'accueil : la pirogue peinte qui porte le nom du jeu et Bouba, l'étape en cours et sa corde à nœuds
+ * jusqu'au prochain coffre, puis une seule grande pagaie, sous le pouce, qui lance le prochain défi.
+ * Les autres façons de jouer (course du jour, course libre, à deux) sont trois petites pagaies plantées
+ * dessous.
  */
 @Composable
 fun HomeScreenContent(
@@ -89,24 +84,15 @@ fun HomeScreenContent(
 ) {
     ScreenBackground(Modifier.testTag("ecran-accueil")) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            val screen = maxHeight
-            val buttonTop = screen * BUTTON_AT
+            val buttonTop = maxHeight * BUTTON_AT
             Column(Modifier.fillMaxWidth().height(buttonTop), horizontalAlignment = Alignment.CenterHorizontally) {
                 TopRow(state, onEvent)
                 Column(
-                    Modifier.weight(1f).fillMaxWidth().padding(horizontal = Spacing.l),
+                    Modifier.weight(1f).fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
                 ) {
-                    OutlinedText(
-                        stringResource(Res.string.app_title),
-                        FleuveTheme.type.display,
-                        FleuveColors.Ink,
-                        Modifier.semantics { heading() },
-                        fill = Brush.verticalGradient(listOf(FleuveColors.White, FleuveColors.Sun)),
-                        outlineWidth = Dimens.logoOutline,
-                    )
-                    Mascot(Mood.HAPPY, Modifier.size(min(Dimens.mascotBig, screen * MASCOT_SHARE)))
+                    Embarcation(stringResource(Res.string.app_title))
                     Journey(state)
                 }
             }
@@ -117,16 +103,18 @@ fun HomeScreenContent(
             ) {
                 val beat by pulse(active = state.level == 1 && !state.inProgress)
                 AppButton(
-                    stringResource(if (state.inProgress) Res.string.home_resume else Res.string.game_challenge, state.level),
+                    stringResource(if (state.inProgress) Res.string.pause_resume else Res.string.home_play),
                     { onEvent(HomeEvent.PlayClicked) },
                     Modifier
-                        .widthIn(min = Dimens.buttonMinWidth)
+                        .widthIn(min = Dimens.buttonMinWidth, max = Dimens.menuMaxWidth)
+                        .fillMaxWidth()
                         .testTag("jouer")
                         .graphicsLayer {
                             scaleX = 1f + beat * PLAY_GROW
                             scaleY = 1f + beat * PLAY_GROW
                         },
                     ButtonStyle.PRIMARY,
+                    caption = stringResource(Res.string.game_challenge, state.level),
                 )
                 Modes(state, onEvent)
             }
@@ -134,7 +122,7 @@ fun HomeScreenContent(
     }
 }
 
-/** Étoiles à gauche ; carnet de route et réglages à droite. */
+/** Le fanion des étoiles à gauche ; carnet de route et réglages à droite. */
 @Composable
 private fun TopRow(
     state: HomeUiState,
@@ -146,26 +134,15 @@ private fun TopRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        Row(
-            Modifier
-                .clip(CircleShape)
-                .background(FleuveColors.Paper)
-                .padding(horizontal = Spacing.m, vertical = Spacing.xs)
-                .clearAndSetSemantics { contentDescription = starsLabel },
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
-        ) {
-            Icon(FleuveIcons.Star, contentDescription = null, tint = FleuveColors.SunDeep, modifier = Modifier.size(Dimens.star))
-            Text("${state.stars}", style = FleuveTheme.type.number)
-        }
+        Fanion(FleuveIcons.Star, "${state.stars}", Modifier.clearAndSetSemantics { contentDescription = starsLabel })
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.End)) {
-            RoundIconButton(
+            IconButton(
                 FleuveIcons.Album,
                 stringResource(Res.string.album_title),
                 { onEvent(HomeEvent.AlbumClicked) },
                 Modifier.testTag("carnet"),
             )
-            RoundIconButton(
+            IconButton(
                 FleuveIcons.Settings,
                 stringResource(Res.string.settings_title),
                 { onEvent(HomeEvent.SettingsClicked) },
@@ -175,23 +152,26 @@ private fun TopRow(
     }
 }
 
-/** Où en est la campagne : l'étape en cours, le chemin jusqu'au prochain coffre, la règle qui arrive. */
+/** Où en est la campagne : l'étape en cours, la corde à nœuds jusqu'au prochain coffre, la règle qui arrive. */
 @Composable
 private fun Journey(state: HomeUiState) {
     Column(
-        Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth(),
+        Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth().padding(horizontal = Spacing.l),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         val beyond = state.level > Campaign.LEVELS
         Text(
             stringResource(if (beyond) Res.string.game_beyond else stageName(state.stage)),
-            style = FleuveTheme.type.heading,
+            style = FleuveTheme.type.heading.copy(color = ProueColors.Frise),
             textAlign = TextAlign.Center,
         )
         if (!beyond) {
-            ProgressPill((Campaign.STAGE - state.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth(PILL_WIDTH))
-            Text(pluralStringResource(Res.plurals.chest_in, state.toChest, state.toChest), style = FleuveTheme.type.label)
+            ProgressGauge((Campaign.STAGE - state.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth(GAUGE_WIDTH))
+            Text(
+                pluralStringResource(Res.plurals.chest_in, state.toChest, state.toChest),
+                style = FleuveTheme.type.label.copy(color = ProueColors.Chaux),
+            )
         }
         state.nextRule?.let {
             Text(
@@ -203,7 +183,7 @@ private fun Journey(state: HomeUiState) {
     }
 }
 
-/** Les autres façons de jouer, en petites icônes : le défi du jour (fermé au début), la partie libre, à deux. */
+/** Les autres façons de jouer, en petites pagaies : la course du jour (fermée au début), la course libre, à deux. */
 @Composable
 private fun Modes(
     state: HomeUiState,
@@ -217,23 +197,25 @@ private fun Modes(
                 state.streak > 0 -> pluralStringResource(Res.plurals.streak, state.streak, state.streak)
                 else -> stringResource(Res.string.game_daily)
             }
-        ModeIcon(
+        Mode(
             if (state.dailyOpen) FleuveIcons.Calendar else FleuveIcons.Lock,
             daily,
             "jour",
+            if (state.dailyOpen) Peinture.JAUNE else Peinture.BRUTE,
             enabled = state.dailyOpen && !state.dailyDone,
         ) { onEvent(HomeEvent.DailyClicked) }
-        ModeIcon(FleuveIcons.Pirogue, stringResource(Res.string.game_free), "libre") { onEvent(HomeEvent.FreeClicked) }
-        ModeIcon(FleuveIcons.Duo, stringResource(Res.string.game_duo), "deux") { onEvent(HomeEvent.DuoClicked) }
+        Mode(FleuveIcons.Pirogue, stringResource(Res.string.game_free), "libre", Peinture.BLEUE) { onEvent(HomeEvent.FreeClicked) }
+        Mode(FleuveIcons.Duo, stringResource(Res.string.game_duo), "deux", Peinture.ROUGE) { onEvent(HomeEvent.DuoClicked) }
     }
 }
 
-/** Une petite icône de mode, son nom dessous (jamais l'icône seule). */
+/** Une petite pagaie de mode, son nom dessous (jamais l'icône seule). */
 @Composable
-private fun ModeIcon(
+private fun Mode(
     icon: ImageVector,
     label: String,
     tag: String,
+    paint: Peinture,
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
@@ -242,10 +224,21 @@ private fun ModeIcon(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
-        RoundIconButton(icon, label, onClick, Modifier.testTag(tag), enabled = enabled, size = Dimens.modeIcon)
+        val feedback = LocalUiFeedback.current
+        PagaieDebout(
+            icon,
+            label,
+            paint,
+            {
+                feedback()
+                onClick()
+            },
+            Modifier.testTag(tag),
+            enabled = enabled,
+        )
         Text(
             label,
-            style = FleuveTheme.type.label,
+            style = FleuveTheme.type.label.copy(color = ProueColors.Chaux),
             textAlign = TextAlign.Center,
             maxLines = 2,
             modifier = Modifier.clearAndSetSemantics {},
@@ -254,6 +247,5 @@ private fun ModeIcon(
 }
 
 private const val BUTTON_AT = 0.73f
-private const val MASCOT_SHARE = 0.24f
-private const val PILL_WIDTH = 0.7f
-private const val PLAY_GROW = 0.05f
+private const val GAUGE_WIDTH = 0.8f
+private const val PLAY_GROW = 0.04f
