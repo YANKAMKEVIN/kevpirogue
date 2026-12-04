@@ -114,6 +114,14 @@ class ScreenCapturesTest {
         assertTrue(png != null, "$name : image non encodée")
         val dir = File(OUTPUT).apply { mkdirs() }
         File(dir, "$name.png").writeBytes(png!!.bytes)
+        // TEMPORAIRE : l'image passe aussi par le journal de la CI (les artefacts ne sont pas lisibles d'ici).
+        val jpeg = Image.makeFromBitmap(bitmap).encodeToData(EncodedImageFormat.JPEG, 88)!!.bytes
+        java.util.Base64
+            .getEncoder()
+            .encodeToString(jpeg)
+            .chunked(4000)
+            .forEachIndexed { i, part -> println("CAPTURE|$name|$i|$part") }
+        println("CAPTURE-FIN|$name")
     }
 
     @Test
