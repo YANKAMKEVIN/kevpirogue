@@ -17,7 +17,7 @@ class ProuePaletteTest {
     }
 
     @Test
-    fun `la chaux se lit sur le fleuve, le bois et la coque`() {
+    fun `la chaux se lit sur le fleuve le bois et la coque`() {
         for (bg in listOf(ProuePalette.RIVER, ProuePalette.RIVER_DEEP, ProuePalette.WOOD, ProuePalette.WOOD_RAISED)) {
             assertContrast("chaux sur ${bg.toString(16)}", ProuePalette.LIME, bg)
             assertContrast("chaux passée sur ${bg.toString(16)}", ProuePalette.LIME_SOFT, bg)
