@@ -3,7 +3,7 @@
     <string name="back">Voltar</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Retomar o desafio %1$d</string>
+    <string name="home_play">Remar</string>
     <string name="home_daily_locked">Corrida do dia após %1$d desafios</string>
     <string name="home_daily_done">Corrida do dia vencida</string>
     <string name="upcoming">Em breve: %1$s (desafio %2$d)</string>

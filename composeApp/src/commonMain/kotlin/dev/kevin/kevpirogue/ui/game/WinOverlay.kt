@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,15 +26,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.min
 import dev.kevin.kevpirogue.domain.campaign.Campaign
 import dev.kevin.kevpirogue.game.GameEvent
 import dev.kevin.kevpirogue.game.GameMode
@@ -58,25 +57,27 @@ import dev.kevin.kevpirogue.ui.components.ButtonStyle
 import dev.kevin.kevpirogue.ui.components.FleuveIcons
 import dev.kevin.kevpirogue.ui.components.LocalAnimated
 import dev.kevin.kevpirogue.ui.components.MAX_STARS
-import dev.kevin.kevpirogue.ui.components.Mascot
 import dev.kevin.kevpirogue.ui.components.Mood
-import dev.kevin.kevpirogue.ui.components.OutlinedText
 import dev.kevin.kevpirogue.ui.components.Panel
-import dev.kevin.kevpirogue.ui.components.ProgressPill
+import dev.kevin.kevpirogue.ui.components.ProgressGauge
+import dev.kevin.kevpirogue.ui.components.isLowLandscape
+import dev.kevin.kevpirogue.ui.proue.Embarcation
 import dev.kevin.kevpirogue.ui.text.label
 import dev.kevin.kevpirogue.ui.text.stageName
 import dev.kevin.kevpirogue.ui.text.victoryTitle
 import dev.kevin.kevpirogue.ui.theme.Dimens
-import dev.kevin.kevpirogue.ui.theme.FleuveColors
 import dev.kevin.kevpirogue.ui.theme.FleuveTheme
+import dev.kevin.kevpirogue.ui.theme.ProueColors
 import dev.kevin.kevpirogue.ui.theme.Spacing
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Victoire. Le bouton « défi suivant » est là tout de suite, sous le pouce : la fête (titre, Bouba,
- * étoiles qui tombent une à une, confettis aux couleurs des camps) se joue autour sans faire attendre.
+ * Victoire. La pagaie du « défi suivant » est là tout de suite, sous le pouce : la fête (la pirogue de
+ * l'accueil revient, le titre gagné peint sur sa coque et Bouba bras levés dedans ; étoiles qui tombent
+ * une à une, confettis aux couleurs des camps) se joue autour sans faire attendre. Téléphone couché :
+ * la pirogue à gauche, le bilan et les pagaies à droite.
  */
 @Composable
 fun WinOverlay(
@@ -104,43 +105,63 @@ fun WinOverlay(
     Scrim(Modifier.testTag("victoire")) {
         if (animated) Confetti(Modifier.fillMaxSize())
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            val screen = maxHeight
-            val buttonTop = screen * BUTTON_AT
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .height(buttonTop)
-                    .padding(horizontal = Spacing.l)
-                    .padding(top = Spacing.l),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
-            ) {
-                OutlinedText(
-                    stringResource(victoryTitle(overlay.title)),
-                    FleuveTheme.type.display,
-                    FleuveColors.Ink,
-                    Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(FleuveColors.White, FleuveColors.Sun)),
-                    outlineWidth = Dimens.titleOutline,
-                )
-                Mascot(Mood.CHEER, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
-                if (!duo) Stars(overlay.stars, shown)
-                Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) {
-                    if (duo) {
-                        Text(
-                            stringResource(Res.string.win_duo, overlay.human + 1),
-                            style = FleuveTheme.type.bodyStrong,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    } else {
-                        Rewards(overlay)
+            val title = stringResource(victoryTitle(overlay.title))
+            if (isLowLandscape(maxWidth, maxHeight)) {
+                Row(
+                    Modifier.fillMaxSize().padding(Spacing.l),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.l),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Embarcation(title, Modifier.weight(1f), Mood.CHEER)
+                    Column(
+                        Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+                    ) {
+                        if (!duo) Stars(overlay.stars, shown)
+                        Summary(overlay, duo)
+                        WinButtons(mode, onEvent, Modifier)
                     }
-                    SeedLine(overlay.seed, overlay.fingerprint)
                 }
+            } else {
+                val buttonTop = maxHeight * BUTTON_AT
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(buttonTop)
+                        .padding(horizontal = Spacing.l)
+                        .padding(top = Spacing.l),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
+                ) {
+                    Embarcation(title, mood = Mood.CHEER)
+                    if (!duo) Stars(overlay.stars, shown)
+                    Summary(overlay, duo)
+                }
+                WinButtons(mode, onEvent, Modifier.align(Alignment.TopCenter).offset(y = buttonTop))
             }
-            WinButtons(mode, onEvent, Modifier.align(Alignment.TopCenter).offset(y = buttonTop))
         }
+    }
+}
+
+/** Le bilan sur une planche : qui a gagné à deux, sinon ce que la victoire rapporte ; puis la graine. */
+@Composable
+private fun Summary(
+    overlay: Overlay.Won,
+    duo: Boolean,
+) {
+    Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) {
+        if (duo) {
+            Text(
+                stringResource(Res.string.win_duo, overlay.human + 1),
+                style = FleuveTheme.type.bodyStrong,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        } else {
+            Rewards(overlay)
+        }
+        SeedLine(overlay.seed, overlay.fingerprint)
     }
 }
 
@@ -198,7 +219,7 @@ private fun Stars(
             Icon(
                 FleuveIcons.Star,
                 contentDescription = null,
-                tint = if (lit) FleuveColors.Sun else FleuveColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) ProueColors.Frise else ProueColors.Chaux.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -241,7 +262,7 @@ private fun Rewards(overlay: Overlay.Won) {
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
         overlay.toChest > 0 -> {
-            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+            ProgressGauge((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
                 style = FleuveTheme.type.label,
@@ -270,7 +291,6 @@ private fun Rewards(overlay: Overlay.Won) {
 
 private const val STAGGER_MS = 300L
 private const val BUTTON_AT = 0.73f
-private const val MASCOT_SHARE = 0.2f
 private const val POP_FROM = 0.2f
 private const val EMPTY_STAR = 0.35f
 private const val SIDE_STAR = 0.8f

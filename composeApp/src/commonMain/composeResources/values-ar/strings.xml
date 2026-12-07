@@ -3,7 +3,7 @@
     <string name="back">رجوع</string>
 
     <!-- Accueil -->
-    <string name="home_resume">متابعة التحدي %1$d</string>
+    <string name="home_play">جدّف</string>
     <string name="home_daily_locked">سباق اليوم بعد التحديات: %1$d</string>
     <string name="home_daily_done">فزت بسباق اليوم</string>
     <string name="upcoming">قريبًا: %1$s (التحدي %2$d)</string>

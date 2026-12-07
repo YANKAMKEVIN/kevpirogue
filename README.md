@@ -73,6 +73,18 @@ iPhone. Les contrôles d'ergonomie sont automatisés : un seul écran avant de j
 moins de dix secondes, bouton principal sous le pouce, cibles d'au moins 44 dp, contraste des textes,
 simulation des daltonismes.
 
+Captures d'écran sans téléphone : `ScreenCapturesTest` (bureau) rend l'accueil, les menus, une course,
+la pause, le journal et la victoire en téléphone debout (390 × 844 dp, densité 2), couché et sur
+ordinateur, dans `composeApp/build/reports/captures`. Quand seuls les journaux de la CI sont lisibles,
+lancer le travail « Captures dans le journal » (CI lancée à la main avec `captures` = vrai ; les autres
+travaux ne partent pas), puis reconstruire les images :
+
+```bash
+gh api -X POST repos/yankamkevin/kevpirogue/actions/workflows/ci.yml/dispatches -f ref=<branche> -F 'inputs[captures]=true'
+gh api repos/yankamkevin/kevpirogue/actions/jobs/<id>/logs > journal.txt
+python3 outils/captures-du-journal.py journal.txt captures/
+```
+
 La version est dans le fichier `VERSION`. Pour signer l'APK avec la clé de Kevin, ajouter les secrets
 `ANDROID_KEYSTORE_BASE64` et `ANDROID_KEYSTORE_PASSWORD` au dépôt ; sans eux, l'APK est signé avec une
 clé de debug.
